@@ -1,0 +1,17 @@
+{
+  "name": "gradation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Verification tooling for the Gradation course. Nothing here ships.",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "check:content": "node tools/validate-content.mjs",
+    "check:rules": "node tools/lint-rules.mjs",
+    "check:smoke": "playwright test",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}
