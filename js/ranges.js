@@ -23,8 +23,12 @@ import { RANGES } from './components/estimate-control.js';
 import { intervalRuleFor } from './estimator.js';
 
 /* The decimal prefixes this course uses, with the ones a learner meets first
- * at the top. `da` is two characters and has to be tested before `d`. */
-const PREFIXES = [
+ * at the top. `da` is two characters and has to be tested before `d`.
+ *
+ * Exported because the prefix ladder exploration teaches this table directly
+ * rather than using it to parse a symbol, and two copies of it would be two
+ * things to keep in step. */
+export const PREFIXES = [
   ['da', 1e1],
   ['µ', 1e-6],
   ['m', 1e-3],

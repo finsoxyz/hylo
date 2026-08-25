@@ -1351,3 +1351,277 @@
 [data-view-head]:focus-visible {
   outline: none;
 }
+
+/* ---- The interactive explorations ----
+ *
+ * BUILD.md section 6 gives the unit page five of these, and section 10 gives
+ * them the same visual language as everything else: no gradients, no shadows
+ * beyond the single task surface, and every measured value in the monospace
+ * face. The drawings are inline SVG built against the tokens, so they follow
+ * the mode without a second copy of anything.
+ *
+ * Nothing here restates the range chip, the button or the reference rules
+ * above. An exploration borrows those and adds only what it needs. */
+
+.exploration {
+  display: grid;
+  gap: var(--space-10);
+  border-top: var(--border-hairline) solid var(--hairline);
+  padding-top: var(--space-16);
+}
+
+.exploration__title {
+  font-family: var(--font-display);
+  font-size: var(--t-reference-size);
+  font-weight: var(--t-question-weight);
+  line-height: var(--t-question-line);
+  color: var(--ink);
+}
+
+/* An exploration is built on its first open, so the region is empty until then
+ * and must not leave a gap in the flow of the page while it is closed. */
+.exploration__region[hidden] {
+  display: none;
+}
+
+.exploration__region:focus,
+.exploration__region:focus-visible {
+  outline: none;
+}
+
+.explore {
+  display: grid;
+  gap: var(--space-16);
+  border: var(--border-hairline) solid var(--hairline);
+  background: var(--surface);
+  padding: var(--space-16);
+}
+
+.explore__head {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Every live reading in every exploration. BUILD.md section 10: measured
+ * values render in the monospace face, without exception. */
+.explore__reading {
+  font-family: var(--font-mono);
+  font-size: var(--t-readout-size);
+  font-weight: var(--t-readout-weight);
+  line-height: var(--t-readout-line);
+  letter-spacing: var(--t-readout-track);
+  color: var(--ink);
+}
+
+.explore__reading .unit {
+  padding-left: var(--space-6);
+  font-size: var(--t-chip-size);
+  color: var(--muted);
+}
+
+/* Capped to the same width as the drawing above it. The temperature scrubber
+ * puts a marker on the band bar and a thumb on the slider for the same value,
+ * and if the two carry different widths the same reading lands in two places. */
+.explore__control {
+  display: grid;
+  gap: var(--space-8);
+  max-width: 640px;
+}
+
+.explore__pickers {
+  display: grid;
+  gap: var(--space-12);
+}
+
+/* The slider keeps the native appearance of a range input's behaviour and
+ * none of its look. The track is the hairline, the thumb is the marker, and
+ * the hit target stays at the full 44px the touch rule asks for. */
+.explore__slider {
+  width: 100%;
+  height: var(--hit-target);
+  margin: 0;
+  background: transparent;
+  accent-color: var(--accent);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.explore__slider::-webkit-slider-runnable-track {
+  height: var(--bar-height);
+  background: var(--bar-track);
+}
+
+.explore__slider::-webkit-slider-thumb {
+  width: var(--space-12);
+  height: var(--space-24);
+  margin-top: calc((var(--bar-height) - var(--space-24)) / 2);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.explore__slider::-moz-range-track {
+  height: var(--bar-height);
+  background: var(--bar-track);
+}
+
+.explore__slider::-moz-range-thumb {
+  width: var(--space-12);
+  height: var(--space-24);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+}
+
+.explore__select {
+  min-height: var(--hit-target);
+  border: var(--border-hairline) solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0 var(--space-10);
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
+  color: var(--ink);
+}
+
+/* ---- The drawings ---- */
+
+/* The drawing is capped rather than left to fill a wide screen. An SVG scales
+ * its whole geometry with its box, so a bar sized to read at 402px becomes a
+ * slab at 1280, and nothing in these drawings gains from being larger. */
+.explore__figure {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  overflow: visible;
+}
+
+.explore__marker {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+/* The accent rather than the solid fill. In dark mode `--accent-solid` is a
+ * near black meant to sit under `--on-accent` text, and a bar drawn in it
+ * disappears against the track beside it. */
+.explore__bar,
+.explore__chunk {
+  fill: var(--accent);
+}
+
+.explore__chunk {
+  stroke: var(--surface);
+  stroke-width: 1;
+  transition: opacity var(--motion-panel) var(--ease);
+}
+
+.explore__target {
+  fill: var(--accent-tint);
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+/* The temperature bands are separate blocks with a hairline between them.
+ * BUILD.md section 10 bans gradients, and a gradient would be wrong here in
+ * any case: the bands have edges and blurring them teaches the opposite of
+ * what the unit teaches. */
+.explore__band {
+  fill: var(--bar-track);
+  stroke: var(--surface);
+  stroke-width: 1;
+}
+
+.explore__band.is-current {
+  fill: var(--accent);
+}
+
+/* ---- Readouts under a drawing ---- */
+
+.explore__detail {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.explore__band-name {
+  font-family: var(--font-display);
+  font-size: var(--t-reference-size);
+  font-weight: var(--t-question-weight);
+  line-height: var(--t-question-line);
+  color: var(--ink);
+}
+
+.explore__list,
+.explore__ladder {
+  display: grid;
+  gap: var(--space-6);
+  list-style: none;
+}
+
+.explore__list-item,
+.explore__ladder-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+  border-top: var(--border-hairline) solid var(--hairline);
+  padding-top: var(--row-pad-y);
+}
+
+.explore__ladder-row .value,
+.explore__list-item .value {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  color: var(--ink);
+}
+
+.explore__ladder-row .unit,
+.explore__list-item .unit {
+  padding-left: var(--space-6);
+  color: var(--muted);
+}
+
+/* The rung the learner is standing on. A left border rather than a fill, so
+ * the row still reads as part of one list. */
+.explore__ladder-row.is-current {
+  border-left: var(--border-reference) solid var(--accent);
+  padding-left: var(--space-8);
+}
+
+.explore__list-label {
+  font-size: var(--t-reference-size);
+  line-height: var(--t-reference-line);
+  color: var(--ink);
+}
+
+.explore__list-note {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  color: var(--muted);
+}
+
+/* The sandbox's feedback. The same line the session shows, and it can carry no
+ * more than the session does: metric only, and no correction panel behind it. */
+.explore__feedback {
+  border-top: var(--border-reference) solid var(--accent);
+  padding-top: var(--space-12);
+}
+
+.explore__feedback[hidden] {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .explore {
+    padding: var(--space-24);
+  }
+
+  .explore__pickers {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+  }
+}

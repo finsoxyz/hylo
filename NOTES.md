@@ -438,6 +438,55 @@ deviate from the tree. `tests/transfer.spec.js` was repointed from the page to t
 every assertion unchanged. `tests/smoke.spec.js` and its `SEL` contract were not touched and
 pass as they stand.
 
+## Step 8: the five interactive explorations
+
+**They are panels on the unit page, not a route.** BUILD.md section 6 asks for them to be
+reachable at any time from the unit page and does not ask for a screen each. A sub route would
+have meant a seventh entry in `js/router.js` and a back button that lands somewhere other than
+where the learner started.
+
+**Each one is collapsed and built on its first open.** `length` claims four of the five, and
+four live widgets on one page at 402px is a page nobody reaches the bottom of. Building on
+open also means an exploration nobody asks for costs nothing, which matters most on the unit
+whose page is already the longest.
+
+**They are declared in the content, not mapped in code.** A unit claims an exploration with an
+`explore` lesson naming one of five ids, and carries the objects, bands, examples or targets it
+draws from. `tools/validate-content.mjs` checks the name against the registry and also fails if
+one of the five is claimed by no unit at all, which turns the acceptance criterion in section 14
+into something the check decides.
+
+**No explorer receives the store.** The rule in section 6 is that these are unscored with no
+effect on scheduling, and the way to keep that true is to hand them no way to write. The
+sandbox reuses `createEstimateControl` and `scoreEstimate`, builds its drill block with
+`unitStatus: 'done'`, and never calls `record` or `close`, so no diagnostic exists to defer,
+let alone to show.
+
+**There is no text inside any of the drawings.** SVG type scales with its box, so a label set
+to read at 402px stands two centimetres tall at 1280. The scale traveller's list and the
+chunking demonstrator's sentence carry the labels instead, and both were already on screen.
+
+**`js/motion.js` now answers the reduced motion question for everything.** The private copy in
+`js/components/estimate-control.js` read only the media query, so the setting in the interface
+switched off CSS transitions and left the script driven count running. Both sources are read in
+one place now and the estimate control uses it.
+
+**`midSentence` moved to `js/text.js`.** The chunking demonstrator writes an anchor label into
+the middle of a sentence, which is the same rule `js/session.js` had privately for the
+correction panel. One copy, imported by both.
+
+**One test was repaired rather than the code it covers.** `tests/navigation.spec.js`, the paused
+tier case, read `activeSession` out of storage the instant the begin click resolved, which is a
+race with the route change that writes it. It now polls for the plan. Nothing about the session
+was wrong.
+
+**`explore` stays out of `TEACHING_TYPES` in `js/content.js`.** That list decides what a session
+may put on screen, and an exploration must never be pulled into one: it is unscored, and a
+session step that cannot be answered would sit in the middle of a drill block. The consequence
+for later: BUILD.md section 12 asks for teaching content to be at least half the total counted
+against drills, and `explore` counts as teaching there. Whatever does that counting at step 10
+has to add it separately rather than reading `teaching`.
+
 ## Proposed, not built
 
 **One shared value formatter.** `estimator.js`, `estimate-control.js` and `js/ranges.js` each
@@ -453,6 +502,15 @@ which is what section 11 asks of it, and marks a paused tier as paused. Whether 
 should collapse on that screen is a design question rather than a bug, and it is not worth
 answering before the other seventeen units exist.
 
-**The five interactive explorations have no home on the unit page yet.** They arrive at the
-next step. Nothing is stubbed for them, because a link to a screen that does not exist is
-worse than no link.
+**The five interactive explorations now have a home on the unit page.** Built at step 8; the
+section above records how and why.
+
+
+**The prefix ladder belongs to the foundation sequence.** It sits on `length` because the
+foundation unit does not exist yet, and mm to km is its clearest case in any event. When the
+foundation sequence arrives, moving it is a change to two content files and nothing else.
+
+**The scale traveller draws from its own object list rather than from the course.** Every unit's
+anchors could feed it, which would mean the drawing grew as the course did. It was left alone
+because the span it needs runs from a pencil lead to the edge of space and the anchors of one
+unit do not cover that.

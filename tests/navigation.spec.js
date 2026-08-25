@@ -310,9 +310,16 @@ test.describe('navigation', () => {
     await page.locator(SEL.navToday).click();
     await page.locator(SEL.begin).click();
 
-    const state = await storedState(page);
-    const planned = state.activeSession.stepIds;
-    expect(planned.length, 'the session came out empty').toBeGreaterThan(0);
+    /* The plan is written by the session screen once it is on, so reading the
+     * state the instant the click resolves is a race with the route change.
+     * Wait for what is being asserted about rather than for a duration. */
+    await expect
+      .poll(async () => (await storedState(page))?.activeSession?.stepIds?.length ?? 0, {
+        message: 'the session came out empty, or was never written to the state',
+      })
+      .toBeGreaterThan(0);
+
+    const planned = (await storedState(page)).activeSession.stepIds;
     expect(
       planned.filter((id) => id.startsWith('altitude.')),
       'a paused tier still turned up in the session',

@@ -203,6 +203,14 @@
       ]
     },
     {
+      "type": "explore",
+      "id": "altitude.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The unit's questions with the record switched off. Nothing here moves a review date or counts towards this unit being done. This tier is the one place in the course where mixed units are the real operating environment rather than a habit to be replaced, so the useful thing to practise is moving between them without stopping to work anything out. Answer a run of questions and watch how long it takes before you stop translating and start reading."
+    },
+    {
       "type": "field",
       "id": "altitude.cloud-base-check",
       "title": "Estimate a cloud base, then read the METAR",

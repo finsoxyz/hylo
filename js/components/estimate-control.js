@@ -17,6 +17,12 @@
  * States and motion follow docs/DESIGN.md sections 4 and 5.
  */
 
+/* Both sources of the reduced motion answer, the device setting and the
+ * learner's own, live in js/motion.js. This module used to read only the media
+ * query, which left the count in `setReading` running when the setting was
+ * turned on in the interface rather than in the operating system. */
+import { prefersReducedMotion } from '../motion.js';
+
 /* The four ranges, contiguous across the span the course covers, from a
  * centimetre to twelve kilometres. `min` and `max` are in the range's own
  * display unit; `metres` converts one of those values to the base unit that
@@ -71,12 +77,6 @@ const COARSE_STEP = 10;
 /* Mirrors --motion-marker in css/tokens.css. The marker eases in CSS; the live
  * value counts in script, so the duration is needed in both places. */
 const COUNT_MS = 160;
-
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
-
-function prefersReducedMotion() {
-  return typeof matchMedia === 'function' && matchMedia(REDUCED_MOTION).matches;
-}
 
 function clamp(value, low, high) {
   return Math.min(high, Math.max(low, value));

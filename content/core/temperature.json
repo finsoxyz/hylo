@@ -199,6 +199,80 @@
       ]
     },
     {
+      "type": "explore",
+      "id": "temperature.explore-scrubber",
+      "explorer": "temperature-scrubber",
+      "title": "Scrub the whole range you will ever stand in",
+      "estimatedMinutes": 6,
+      "intro": "Drag from the coldest morning you are likely to meet to the hottest afternoon, one degree at a time, and read what each value means rather than what it equals. The bands are the point. A person raised on this scale does not hold a number for the weather, they hold a decision about a jacket, and the number is only how they say it out loud. Pay attention to where the boundaries fall, because those are the places a wrong guess actually costs you something.",
+      "bands": [
+        {
+          "from": -10,
+          "to": 0,
+          "label": "Below freezing",
+          "feel": "Cold that gets through a jacket. Your face registers it first, then your hands.",
+          "wear": "A coat, not a jacket. Something on your hands if you are outside for more than a few minutes.",
+          "where": "A winter morning almost anywhere north of you. Not Florida, which is exactly why it is worth learning deliberately."
+        },
+        {
+          "from": 0,
+          "to": 10,
+          "label": "Cold",
+          "feel": "Cold, and unambiguous about it. Standing still is unpleasant, walking is fine.",
+          "wear": "A coat, or a jacket with something under it.",
+          "where": "A Florida January morning sits near the top of this band at about 9.7. Most of the country spends months in it."
+        },
+        {
+          "from": 10,
+          "to": 17,
+          "label": "Jacket weather",
+          "feel": "Cool. Comfortable moving, cool standing, and the difference between the two is the whole band.",
+          "wear": "A jacket. This is the band people get wrong by the widest margin, in both directions.",
+          "where": "Spring and autumn across most of the United States, and the temperature of a great many airport terminals."
+        },
+        {
+          "from": 17,
+          "to": 24,
+          "label": "Comfortable",
+          "feel": "Nothing. That is the definition: the band where you stop thinking about temperature at all.",
+          "wear": "Whatever you were already wearing.",
+          "where": "A room held for comfort sits at 22. If a building is doing its job you should not be able to tell you are in this band."
+        },
+        {
+          "from": 24,
+          "to": 30,
+          "label": "Warm",
+          "feel": "Warm in the sun, pleasant in the shade. You notice it, and it does not bother you.",
+          "wear": "Short sleeves. Nothing you have to think about.",
+          "where": "A Florida evening, or a summer afternoon almost anywhere else in the country."
+        },
+        {
+          "from": 30,
+          "to": 36,
+          "label": "Hot",
+          "feel": "Hot. Shade matters, and so does what you are doing. Working in it takes planning.",
+          "wear": "As little as the situation allows, plus water.",
+          "where": "A Florida August afternoon reads about 33. Add the humidity and the number understates the day considerably."
+        },
+        {
+          "from": 36,
+          "to": 45,
+          "label": "Dangerous with effort",
+          "feel": "Above your own body temperature, so your skin stops shedding heat and sweat is doing all the work.",
+          "wear": "Shade, water, and a shorter plan than the one you had.",
+          "where": "The desert southwest in summer, and the inside of a parked car within minutes on a mild day."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "temperature.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The unit's own questions, with the record switched off. Nothing you answer here moves a review date or counts towards this unit being done. Temperature rewards this more than most units do, because the misses are small and numerous rather than large and rare, and the only way to find your own bias is to answer a lot of questions in a row and look at which side you land on."
+    },
+    {
       "type": "field",
       "id": "temperature.three-day-log",
       "title": "Guess before you look",

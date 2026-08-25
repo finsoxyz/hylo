@@ -184,6 +184,85 @@
       ]
     },
     {
+      "type": "explore",
+      "id": "length.explore-scale",
+      "explorer": "scale-traveller",
+      "title": "Travel from a millimetre to a hundred kilometres",
+      "estimatedMinutes": 6,
+      "intro": "Eight factors of ten, on one control. Drag slowly and watch what arrives and what leaves: a sedan is enormous next to a credit card and invisible next to a runway, and the only thing that changed is where you are standing. Most people can hold two or three scales in mind at once. This is a way of feeling the ones in between, which is where estimates go wrong.",
+      "objects": [
+        { "label": "Mechanical pencil lead", "value": 0.7, "unit": "mm", "note": "The common size, sold as 0.7 mm." },
+        { "label": "A grain of coarse sand", "value": 1, "unit": "mm", "note": "The top of the coarse sand grade, which runs 0.5 to 1 mm." },
+        { "label": "Credit card, short side", "value": 5.4, "unit": "cm", "note": "ISO/IEC 7810 ID-1, 53.98 mm." },
+        { "label": "Credit card, long side", "value": 8.6, "unit": "cm", "note": "ISO/IEC 7810 ID-1, 85.60 mm." },
+        { "label": "Kitchen worktop height", "value": 90, "unit": "cm", "note": "The reliable anchor below a metre." },
+        { "label": "Door opening, clear height", "value": 1.98, "unit": "m", "note": "The code minimum, and almost every door is built to it." },
+        { "label": "Ceiling in an American house", "value": 2.4, "unit": "m", "note": "Set by the framing lumber, not by taste." },
+        { "label": "Storey, floor to floor", "value": 3, "unit": "m", "note": "The ceiling plus the floor structure above it." },
+        { "label": "Mid-size sedan", "value": 4.69, "unit": "m", "note": "Civic 4.68, Corolla 4.63, Camry 4.89." },
+        { "label": "Basketball court", "value": 28.65, "unit": "m", "note": "The full court, baseline to baseline." },
+        { "label": "Boeing 737-800", "value": 39.5, "unit": "m", "note": "Length overall, 39.47 m." },
+        { "label": "Football field, goal line to goal line", "value": 91.44, "unit": "m", "note": "109.7 m with both end zones." },
+        { "label": "Running track, one lap", "value": 400, "unit": "m", "note": "Measured 0.30 m out from the kerb in lane 1." },
+        { "label": "A long airline runway", "value": 3, "unit": "km", "note": "Major runways run roughly 2.5 to 4 km." },
+        { "label": "A five kilometre run", "value": 5, "unit": "km", "note": "The distance itself, exactly." },
+        { "label": "Everest above sea level", "value": 8.849, "unit": "km", "note": "8848.86 m, the 2020 joint survey figure." },
+        { "label": "Airline cruise, FL350", "value": 10.7, "unit": "km", "note": "10 668 m in the standard atmosphere." },
+        { "label": "Marathon", "value": 42.195, "unit": "km", "note": "Fixed by the IAAF in 1921 and unchanged since." },
+        { "label": "The Karman line", "value": 100, "unit": "km", "note": "The conventional edge of space, chosen as a round number." }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "length.explore-ladder",
+      "explorer": "prefix-ladder",
+      "title": "The prefix ladder",
+      "estimatedMinutes": 5,
+      "intro": "Pick a unit, pick a prefix, and read what comes out. The list underneath shows the same quantity written on every step of the ladder, and the number is the only thing that moves. This is the property the whole course rests on: within the system there is nothing to work out. A kilometre is not a new unit standing beside the metre and needing to be reconciled with it. It is the same unit with the decimal point somewhere else, and once that lands you stop treating cm and m as two things to hold apart.",
+      "bases": [
+        { "label": "m", "value": "m" },
+        { "label": "g", "value": "g" },
+        { "label": "L", "value": "L" }
+      ],
+      "examples": [
+        { "unit": "mm", "text": "A millimetre is the thickness of a credit card, near enough. It is the smallest step you will ever be asked to judge by eye." },
+        { "unit": "cm", "text": "A centimetre is roughly the width of your little fingernail. Check yours; if it is 1.2, use 1.2." },
+        { "unit": "dm", "text": "A decimetre is ten centimetres. Nobody says it out loud, but it is the edge of a litre cube, which is why the litre is the size it is." },
+        { "unit": "m", "text": "A metre is a long step, a door opening laid flat with a little to spare, or the height of a kitchen worktop plus your hand." },
+        { "unit": "km", "text": "A kilometre is about twelve minutes of ordinary walking, or two and a half laps of a running track." },
+        { "unit": "mg", "text": "A milligram is a grain of table salt. Every medicine label in the house is written in it." },
+        { "unit": "g", "text": "A gram is a paperclip, or a banknote. Small enough that you meet it mostly in food packaging." },
+        { "unit": "kg", "text": "A kilogram is a litre of water, near enough, which is not a coincidence. It is also a bag of sugar." },
+        { "unit": "mL", "text": "A millilitre is a cubic centimetre, and every syringe is marked in millilitres. A teaspoon holds about five of them." },
+        { "unit": "cL", "text": "A centilitre shows up on European drink labels and almost nowhere else. 33 cL is a can." },
+        { "unit": "L", "text": "A litre is a large drink bottle, or the water a kettle holds when you fill it for two." },
+        { "unit": "hL", "text": "A hectolitre is a hundred litres. Breweries and grain merchants use it; you will not." }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "length.explore-chunking",
+      "explorer": "chunking-demonstrator",
+      "title": "Lay an anchor along something and count",
+      "estimatedMinutes": 6,
+      "intro": "The technique lesson describes this operation. Here you run it. Pick something to judge and something to lay against it, then add copies one at a time and watch the count arrive somewhere useful. Two things are worth noticing. The count is never exact and it does not need to be, and the anchor you choose changes how hard the counting is: a ceiling against a football field is a long afternoon, and a car against it is four or five copies you can hold in your head.",
+      "targets": [
+        { "label": "A basketball court", "value": 28.65, "unit": "m" },
+        { "label": "A football field", "value": 91.44, "unit": "m" },
+        { "label": "A running track lap", "value": 400, "unit": "m" },
+        { "label": "A mid-size sedan", "value": 4.69, "unit": "m" }
+      ],
+      "anchors": ["ceiling", "doorway-height", "sedan", "counter"]
+    },
+    {
+      "type": "explore",
+      "id": "length.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The same questions the course asks in a session, with the machinery switched off. Answers here do not move a review date, do not count towards this unit being done, and are not written down anywhere. Use it when you want repetitions without the record, which is most of the time when you are learning something new."
+    },
+    {
       "type": "field",
       "id": "length.pace-measure",
       "title": "Measure your own step",

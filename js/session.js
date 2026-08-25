@@ -19,6 +19,7 @@
  */
 
 import { loadContent } from './content.js';
+import { midSentence } from './text.js';
 import {
   createDrillBlock,
   isUnitDone,
@@ -41,19 +42,6 @@ const ACTIVE_KEY = 'activeSession';
 
 function dayOf(date) {
   return date.toISOString().slice(0, 10);
-}
-
-/* An anchor label is written to head a row, so it starts with a capital. The
- * correction panel drops it into the middle of a sentence, where "Start from
- * the Ceiling in an American house" reads as a proper noun. An initialism such
- * as RVSM keeps its capitals, since only the first letter is touched and only
- * when the second one is lower case. */
-function midSentence(label) {
-  const text = String(label ?? '');
-  if (text.length < 2) return text;
-  const second = text[1];
-  if (second !== second.toLowerCase()) return text;
-  return text[0].toLowerCase() + text.slice(1);
 }
 
 function unitRecord(state, unitId) {

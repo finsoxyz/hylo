@@ -66,6 +66,28 @@ const SCHEMA = {
 
   // BUILD.md section 6. The marker for a figure that could not be sourced.
   unverifiedSource: 'UNVERIFIED',
+
+  // BUILD.md section 6, "interactive explorations". The same five names the
+  // registry in js/explore/index.js holds. An `explore` lesson names one of
+  // these and carries the data that explorer draws from, so the content stays
+  // hand editable and no copy lives in a module.
+  explorerIds: [
+    'scale-traveller',
+    'temperature-scrubber',
+    'prefix-ladder',
+    'chunking-demonstrator',
+    'sandbox',
+  ],
+
+  // What each explorer cannot be built without, and the least of it that is
+  // worth putting on screen. The sandbox is absent on purpose: it draws its
+  // questions from the unit's own drills and carries no data of its own.
+  explorerData: {
+    'scale-traveller': { field: 'objects', min: 6, needs: ['label', 'value', 'unit'] },
+    'temperature-scrubber': { field: 'bands', min: 5, needs: ['label', 'from', 'to', 'feel', 'wear', 'where'] },
+    'prefix-ladder': { field: 'examples', min: 5, needs: ['unit', 'text'] },
+    'chunking-demonstrator': { field: 'targets', min: 2, needs: ['label', 'value', 'unit'] },
+  },
 };
 
 // Metric-first comparison factors, used only to check that a bracketing pair
@@ -193,6 +215,8 @@ for (const path of unitFiles) {
 
 const anchorIndex = new Map(); // fully qualified anchor id -> {value, unit, file}
 const seenIds = new Map(); // unit id -> first file that used it
+const claimedExplorers = new Set(); // explorer ids some unit puts on its page
+const chunkingAnchors = []; // anchors a chunking demonstrator names, checked below
 
 for (const { file, unit } of units) {
   const id = isNonEmptyString(unit?.id) ? unit.id : '-';
@@ -328,6 +352,54 @@ for (const { file, unit } of units) {
       }
     });
   }
+
+  // BUILD.md section 6. An exploration names one of the five and carries what
+  // that one needs to draw. The name is checked against the registry rather
+  // than against a shape, because a lesson naming an explorer that does not
+  // exist renders as an apology on the unit page and is invisible until
+  // somebody opens it.
+  for (const { lesson, index } of byType.explore) {
+    const where = `lessons[${index}]`;
+    if (!isNonEmptyString(lesson.id)) fail(file, id, `${where} explore lesson has no id`);
+    if (!isNonEmptyString(lesson.title)) fail(file, id, `${where} explore lesson has no title`);
+    if (!isNonEmptyString(lesson.intro)) {
+      fail(file, id, `${where} explore lesson has no intro saying what it is for`);
+    }
+    if (!SCHEMA.explorerIds.includes(lesson.explorer)) {
+      fail(file, id, `${where} names the exploration ${JSON.stringify(lesson.explorer)}, which is not one of ${SCHEMA.explorerIds.join(', ')} (BUILD.md 6)`);
+      continue;
+    }
+    claimedExplorers.add(lesson.explorer);
+
+    const shape = SCHEMA.explorerData[lesson.explorer];
+    if (!shape) continue;
+    const rows = lesson[shape.field];
+    if (!Array.isArray(rows) || rows.length < shape.min) {
+      fail(file, id, `${where} "${lesson.explorer}" needs at least ${shape.min} entries in "${shape.field}", found ${Array.isArray(rows) ? rows.length : 'none'}`);
+      continue;
+    }
+    rows.forEach((row, rowIdx) => {
+      for (const key of shape.needs) {
+        const value = row?.[key];
+        const ok = typeof value === 'number' ? isFiniteNumber(value) : isNonEmptyString(value);
+        if (!ok) fail(file, id, `${where}.${shape.field}[${rowIdx}] has no usable "${key}"`);
+      }
+      if (isNonEmptyString(row?.unit) && shape.needs.includes('value') && !dimensionOf(row.unit)) {
+        fail(file, id, `${where}.${shape.field}[${rowIdx}] uses unknown unit ${JSON.stringify(row.unit)}`);
+      }
+    });
+
+    // The chunking demonstrator lays an anchor along its target, so the
+    // anchors it names have to exist. They are resolved after every unit has
+    // been read, below, because a unit may borrow one from another.
+    if (lesson.explorer === 'chunking-demonstrator') {
+      const named = Array.isArray(lesson.anchors) ? lesson.anchors : [];
+      if (named.length === 0) fail(file, id, `${where} chunking demonstrator names no anchors to lay`);
+      for (const anchorId of named) {
+        chunkingAnchors.push({ file, id, where, anchorId: String(anchorId).includes('.') ? String(anchorId) : `${unit.id}.${anchorId}` });
+      }
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -346,6 +418,23 @@ for (const { file, unit } of units) {
     if (!isNonEmptyString(prerequisite)) fail(file, id, 'prerequisite entries must be non-empty strings');
     else if (!seenIds.has(prerequisite)) fail(file, id, `prerequisite "${prerequisite}" does not name any unit`);
     else if (prerequisite === unit.id) fail(file, id, 'unit lists itself as a prerequisite');
+  }
+}
+
+// BUILD.md section 6 and section 14. Every one of the five explorations has to
+// be reachable from a unit page, which means some unit has to claim it. This
+// turns that acceptance criterion into something the check decides rather than
+// something a later session has to remember to look at.
+if (units.length > 0) {
+  for (const explorer of SCHEMA.explorerIds) {
+    if (claimedExplorers.has(explorer)) continue;
+    fail(rel(contentDir), '-', `no unit carries the "${explorer}" exploration, so it is built but unreachable (BUILD.md 14)`);
+  }
+}
+
+for (const { file, id, where, anchorId } of chunkingAnchors) {
+  if (!anchorIndex.has(anchorId)) {
+    fail(file, id, `${where} chunking demonstrator names anchor "${anchorId}", which is not defined anywhere`);
   }
 }
 

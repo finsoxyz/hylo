@@ -14,6 +14,7 @@
 import { toHash } from '../router.js';
 import { progressBar, sparkline } from '../components/progress-bar.js';
 import { formatValue } from '../estimator.js';
+import { buildExploration } from '../explore/index.js';
 import { fieldTasksFor, unitProgress } from '../progress.js';
 import { button, el, link, measured } from './dom.js';
 
@@ -29,6 +30,7 @@ const LESSON_LABEL = {
   strategy: 'Technique',
   band: 'Judgement',
   field: 'Out in the world',
+  explore: 'Something to play with',
 };
 
 function objectives(unit) {
@@ -100,6 +102,88 @@ function anchorList(unit) {
   return panel;
 }
 
+/* The interactive explorations. BUILD.md section 6 asks for five, each
+ * unscored and reachable at any time from the unit page, which is this
+ * section.
+ *
+ * Each one is collapsed until it is asked for, and built on the first open
+ * rather than on the paint. Two reasons, both from section 10. Every screen
+ * needs more room than feels necessary at 402px, and `length` claims four of
+ * the five, which open all at once is a page nobody reaches the bottom of.
+ * And an exploration is a thing you go to on purpose; one that is already
+ * running when you arrive is chrome.
+ *
+ * `built` is handed in by the caller so the page can tear every exploration
+ * down when the route changes. Only the chunking demonstrator holds anything
+ * that needs it today, and a teardown that exists once is better than one
+ * added in a hurry later.
+ */
+function explorations(unit, content, built) {
+  const lessons = unit.lessons.filter((lesson) => lesson.type === 'explore');
+  if (lessons.length === 0) return null;
+
+  const panel = el('section', 'panel');
+  panel.dataset.testid = 'unit-explorations';
+  panel.append(el('p', 'section-label', LESSON_LABEL.explore));
+  panel.append(el('h2', 'panel__title', 'Things to try, with nothing riding on them'));
+  panel.append(el(
+    'p',
+    'prose',
+    'None of these is scored. Nothing you do in them changes a review date, moves a unit towards done, or is written down anywhere. They are here to be played with.',
+  ));
+
+  for (const lesson of lessons) {
+    const block = el('div', 'exploration');
+    block.dataset.testid = 'exploration';
+    block.dataset.explorer = lesson.explorer;
+
+    const title = el('h3', 'exploration__title', lesson.title ?? lesson.explorer);
+    block.append(title);
+    if (lesson.intro) block.append(el('p', 'prose', lesson.intro));
+    if (typeof lesson.estimatedMinutes === 'number') {
+      block.append(el('p', 'action-note', `About ${lesson.estimatedMinutes} minutes, or as long as you want.`));
+    }
+
+    const region = el('div', 'exploration__region');
+    region.id = `exploration-${lesson.id.replace(/[^a-zA-Z0-9-]/g, '-')}`;
+    region.hidden = true;
+    region.setAttribute('role', 'group');
+    region.setAttribute('aria-label', lesson.title ?? lesson.explorer);
+    region.tabIndex = -1;
+
+    const open = button('Open', { testid: 'exploration-open', variant: 'button--secondary' });
+    open.setAttribute('aria-expanded', 'false');
+    open.setAttribute('aria-controls', region.id);
+
+    open.addEventListener('click', () => {
+      const opening = region.hidden;
+      if (opening && region.childElementCount === 0) {
+        const made = buildExploration({ lesson, unit, content });
+        if (!made) {
+          region.append(el('p', 'prose', 'This exploration could not be built. The console names the lesson.'));
+        } else {
+          built.push(made);
+          region.append(made.element);
+        }
+      }
+      region.hidden = !opening;
+      open.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      open.textContent = opening ? 'Close' : 'Open';
+      /* Opening moves focus into the exploration, so a keyboard run lands on
+       * the control rather than having to travel to it. Closing leaves focus
+       * on the button that closed it. */
+      if (opening) region.focus();
+    });
+
+    const row = el('div', 'panel__actions');
+    row.append(open);
+    block.append(row, region);
+    panel.append(block);
+  }
+
+  return panel;
+}
+
 function lessonList(unit, state) {
   const seen = new Set(state.units?.[unit.id]?.lessonsSeen ?? []);
   const panel = el('section', 'panel');
@@ -108,7 +192,10 @@ function lessonList(unit, state) {
 
   const list = el('ul', 'lesson-list');
   for (const lesson of unit.lessons) {
-    if (lesson.type === 'field') continue;
+    /* Field tasks and explorations both have a section of their own further
+     * down the page, and a second mention here would be a list of things the
+     * learner has already been shown. */
+    if (lesson.type === 'field' || lesson.type === 'explore') continue;
     const item = el('li', 'lesson-list__item');
     item.append(el('p', 'lesson-list__kind', LESSON_LABEL[lesson.type] ?? lesson.type));
     item.append(el('p', 'lesson-list__title', lesson.title ?? lesson.id));
@@ -223,6 +310,10 @@ export function mountUnit({ mount, content, store, params, clock = () => new Dat
     return;
   }
 
+  /* Every exploration the learner has opened on this visit, so they can all be
+   * closed when the route changes. */
+  const built = [];
+
   const paint = () => {
     const state = store.read();
     const progress = unitProgress(unit, state, clock());
@@ -247,10 +338,24 @@ export function mountUnit({ mount, content, store, params, clock = () => new Dat
     head.append(link('Back to the course map', toHash('rail'), { className: 'link', testid: 'unit-back' }));
 
     const nodes = [head, objectives(unit), accuracy(record.rollingAccuracy, progress)];
-    nodes.push(anchorList(unit), lessonList(unit, state), fieldTasks(unit, store), closing(unit));
+    nodes.push(anchorList(unit), explorations(unit, content, built));
+    nodes.push(lessonList(unit, state), fieldTasks(unit, store), closing(unit));
 
     mount.replaceChildren(...nodes.filter(Boolean));
   };
 
   paint();
+
+  /* Leaving the route tears down whatever was opened. `js/router.js` runs this
+   * before the next screen is built, so an exploration holding a timer cannot
+   * outlive the page it was opened on. */
+  return () => {
+    for (const exploration of built.splice(0)) {
+      try {
+        exploration.destroy?.();
+      } catch (error) {
+        console.error(`gradation: an exploration threw while closing. ${error.message}`);
+      }
+    }
+  };
 }
