@@ -16,6 +16,33 @@
     "ASHRAE Standard 55, Thermal Environmental Conditions for Human Occupancy. The source of the comfort zone rather than a rule of thumb about it.",
     "NOAA NCEI, U.S. Climate Normals 1991 to 2020, monthly normals. Station USW00012815 is Orlando International."
   ],
+  "glossary": [
+    {
+      "term": "Degree Celsius",
+      "symbol": "°C",
+      "definition": "The everyday temperature unit. A degree Celsius and a kelvin are the same size; they begin counting from different places."
+    },
+    {
+      "term": "Kelvin",
+      "symbol": "K",
+      "definition": "The base unit of temperature, counted from absolute zero. Zero degrees Celsius is 273.15 K."
+    },
+    {
+      "term": "Interval scale",
+      "symbol": "",
+      "definition": "A scale whose zero is a convention rather than an absence. Twenty degrees is not twice ten degrees, which is why temperature is scored differently from every other unit in this course."
+    },
+    {
+      "term": "Comfort band",
+      "symbol": "",
+      "definition": "The range a person is comfortable in without adjusting clothing, roughly 18 to 24 degrees indoors."
+    },
+    {
+      "term": "Ambient",
+      "symbol": "",
+      "definition": "The temperature of the surrounding air, as distinct from the temperature of a surface you touch."
+    }
+  ],
   "lessons": [
     {
       "type": "explain",
@@ -28,12 +55,37 @@
         "kind": "band-spectrum",
         "note": "A single horizontal scale from 0 to 100 °C, with the lived range from minus 10 to 45 marked as an inset band that is visibly a minority of the whole. The point of the drawing is the smallness of the lived range against the full scale.",
         "elements": [
-          { "label": "ice point", "value": 0, "unit": "°C" },
-          { "label": "lived range", "value": [-10, 45], "unit": "°C", "treatment": "band, accent" },
-          { "label": "body landmark", "value": 37, "unit": "°C" },
-          { "label": "steam point", "value": 100, "unit": "°C" }
+          {
+            "label": "ice point",
+            "value": 0,
+            "unit": "°C"
+          },
+          {
+            "label": "lived range",
+            "value": [
+              -10,
+              45
+            ],
+            "unit": "°C",
+            "treatment": "band, accent"
+          },
+          {
+            "label": "body landmark",
+            "value": 37,
+            "unit": "°C"
+          },
+          {
+            "label": "steam point",
+            "value": 100,
+            "unit": "°C"
+          }
         ],
-        "monospaceValues": ["0 °C", "37 °C", "100 °C", "-10 to 45 °C"]
+        "monospaceValues": [
+          "0 °C",
+          "37 °C",
+          "100 °C",
+          "-10 to 45 °C"
+        ]
       }
     },
     {
@@ -47,13 +99,41 @@
         "kind": "detail-scale",
         "note": "A zoomed scale from 35 to 42 °C only, showing how compressed the survivable range is. Must sit visually inside the wider band spectrum from the first segment so the reader sees it is a magnification, not a second scale.",
         "elements": [
-          { "label": "modern central estimate", "value": 36.6, "unit": "°C", "treatment": "solid marker" },
-          { "label": "Wunderlich convention", "value": 37, "unit": "°C", "treatment": "outline marker" },
-          { "label": "unwell", "value": 38, "unit": "°C" },
-          { "label": "needs help", "value": 40, "unit": "°C" },
-          { "label": "failing", "value": 42, "unit": "°C" }
+          {
+            "label": "modern central estimate",
+            "value": 36.6,
+            "unit": "°C",
+            "treatment": "solid marker"
+          },
+          {
+            "label": "Wunderlich convention",
+            "value": 37,
+            "unit": "°C",
+            "treatment": "outline marker"
+          },
+          {
+            "label": "unwell",
+            "value": 38,
+            "unit": "°C"
+          },
+          {
+            "label": "needs help",
+            "value": 40,
+            "unit": "°C"
+          },
+          {
+            "label": "failing",
+            "value": 42,
+            "unit": "°C"
+          }
         ],
-        "monospaceValues": ["36.6 °C", "37.0 °C", "38 °C", "40 °C", "42 °C"]
+        "monospaceValues": [
+          "36.6 °C",
+          "37.0 °C",
+          "38 °C",
+          "40 °C",
+          "42 °C"
+        ]
       }
     },
     {
@@ -292,60 +372,109 @@
       "type": "drill",
       "id": "temperature.d1",
       "question": "A swimming pool that feels pleasant to get into in summer.",
-      "answer": { "value": 28, "unit": "°C" },
-      "references": ["temperature.indoor-comfort", "temperature.florida-august-afternoon"]
+      "answer": {
+        "value": 28,
+        "unit": "°C"
+      },
+      "references": [
+        "temperature.indoor-comfort",
+        "temperature.florida-august-afternoon"
+      ]
     },
     {
       "type": "drill",
       "id": "temperature.d2",
       "question": "A cold, wet January morning in north Florida.",
-      "answer": { "value": 8, "unit": "°C" },
-      "references": ["temperature.fridge", "temperature.florida-january-morning"]
+      "answer": {
+        "value": 8,
+        "unit": "°C"
+      },
+      "references": [
+        "temperature.fridge",
+        "temperature.florida-january-morning"
+      ]
     },
     {
       "type": "drill",
       "id": "temperature.d3",
       "question": "Hot water straight from a domestic tap.",
-      "answer": { "value": 49, "unit": "°C" },
-      "references": ["temperature.body-conventional", "temperature.water-boiling"]
+      "answer": {
+        "value": 49,
+        "unit": "°C"
+      },
+      "references": [
+        "temperature.body-conventional",
+        "temperature.water-boiling"
+      ]
     },
     {
       "type": "drill",
       "id": "temperature.d4",
       "question": "A mild spring afternoon, the kind where nobody comments on the weather.",
-      "answer": { "value": 25, "unit": "°C" },
-      "references": ["temperature.indoor-comfort", "temperature.florida-august-afternoon"]
+      "answer": {
+        "value": 25,
+        "unit": "°C"
+      },
+      "references": [
+        "temperature.indoor-comfort",
+        "temperature.florida-august-afternoon"
+      ]
     },
     {
       "type": "drill",
       "id": "temperature.d5",
       "question": "The outside air at 1 km above sea level on a standard day.",
-      "answer": { "value": 8.5, "unit": "°C" },
-      "references": ["temperature.fridge", "temperature.florida-january-morning"]
+      "answer": {
+        "value": 8.5,
+        "unit": "°C"
+      },
+      "references": [
+        "temperature.fridge",
+        "temperature.florida-january-morning"
+      ]
     },
     {
       "type": "drill",
       "id": "temperature.d6",
       "question": "A fever high enough to keep you home from school.",
-      "answer": { "value": 38.5, "unit": "°C" },
+      "answer": {
+        "value": 38.5,
+        "unit": "°C"
+      },
       "references": [
         "temperature.body-conventional",
-        { "label": "the point at which a fever needs medical help", "value": 40, "unit": "°C" }
+        {
+          "label": "the point at which a fever needs medical help",
+          "value": 40,
+          "unit": "°C"
+        }
       ]
     },
     {
       "type": "drill",
       "id": "temperature.d7",
       "question": "The inside of a parked car after an hour in the Florida sun.",
-      "answer": { "value": 60, "unit": "°C" },
-      "references": ["temperature.florida-august-afternoon", "temperature.water-boiling"]
+      "answer": {
+        "value": 60,
+        "unit": "°C"
+      },
+      "references": [
+        "temperature.florida-august-afternoon",
+        "temperature.water-boiling"
+      ]
     },
     {
       "type": "drill",
       "id": "temperature.d8",
       "question": "Where a household thermostat is usually set in summer.",
-      "answer": { "value": 24, "unit": "°C" },
-      "references": ["temperature.indoor-comfort", "temperature.florida-august-afternoon"]
+      "answer": {
+        "value": 24,
+        "unit": "°C"
+      },
+      "references": [
+        "temperature.indoor-comfort",
+        "temperature.florida-august-afternoon"
+      ]
     }
   ]
 }

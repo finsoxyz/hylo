@@ -131,10 +131,17 @@ test.describe('foundation, syllabus and glossary', () => {
     expect(Object.keys(state?.anchors ?? {})).toEqual([]);
 
     // And it is outside unitOrder, so it cannot appear in the units count.
+    // The expected total is read from the manifest rather than written here,
+    // so adding a unit to a tier does not break this test.
+    const tierUnits = await page.evaluate(async () => {
+      const response = await fetch('./content/manifest.json');
+      const manifest = await response.json();
+      return Object.values(manifest.tiers).flatMap((tier) => tier.units ?? tier).length;
+    });
     const unitsTotal = await page.locator('dt', { hasText: 'Units started' })
       .locator('xpath=following-sibling::dd[1]')
       .innerText();
-    expect(unitsTotal).toMatch(/of 3$/);
+    expect(unitsTotal).toMatch(new RegExp(`of ${tierUnits}$`));
   });
 
   test('the syllabus lists every unit in the manifest', async ({ page }) => {
@@ -179,8 +186,29 @@ test.describe('foundation, syllabus and glossary', () => {
 
     // BUILD.md section 3 rule 1. A glossary is where a conversion table would
     // try to appear, so this is the screen most worth checking for one.
-    const text = await page.locator(SEL.glossaryList).innerText();
-    expect(findImperialTokens(text)).toEqual([]);
+    //
+    // The aviation tier is exempt under section 3 rule 5, and its terms do
+    // carry feet and flight levels, correctly: suppressing them would leave
+    // the glossary incomplete for the tier that most needs it. So the scan is
+    // over the entries every other tier introduced, and the aviation unit ids
+    // come from the manifest rather than being listed here.
+    const aviationUnits = await page.evaluate(async () => {
+      const response = await fetch('./content/manifest.json');
+      const manifest = await response.json();
+      return manifest.tiers.aviation?.units ?? [];
+    });
+    const exempt = new Set(aviationUnits);
+
+    const nonAviation = await entries.evaluateAll((nodes) => nodes.map((node) => ({
+      text: node.innerText,
+      units: [...node.querySelectorAll('a[href^="#/unit/"]')]
+        .map((link) => decodeURIComponent(link.getAttribute('href').split('/').pop())),
+    })));
+
+    for (const entry of nonAviation) {
+      if (entry.units.every((unitId) => exempt.has(unitId))) continue;
+      expect(findImperialTokens(entry.text)).toEqual([]);
+    }
     expect(errors).toEqual([]);
   });
 

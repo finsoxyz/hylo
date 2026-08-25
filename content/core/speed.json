@@ -1,0 +1,319 @@
+{
+  "id": "speed",
+  "tier": "core",
+  "title": "Speed",
+  "estimatedMinutes": 54,
+  "objectives": [
+    "Say how fast something is moving in km/h from watching it, to within 25%, without timing it.",
+    "Move between km/h and m/s in your head, in both directions, without writing anything down.",
+    "Judge how long a journey takes from its distance and the kind of road it uses."
+  ],
+  "summary": "Speed is a length divided by a time, and it is the first unit in this course that is built from two others rather than measured directly. That makes it the easiest one to reason your way into: if you know the distance and you know the time, the speed follows, and you already have both. Two symbols are in use and they are worth holding separately rather than converting between. Metres per second is the physicist's unit and the one that makes the arithmetic of falling and stopping work. Kilometres per hour is the unit of roads, weather and travel, and it is the unit that carries almost every speed you meet. The bridge between them is a factor of 3.6, exactly, and the useful shortcut is that m/s times 3.6 is km/h, or more roughly, km/h divided by 4 and then a bit added back. The anchors that matter are the ones your body knows: walking at 5, running at 10, cycling at 20. Almost every speed judgement you will make is one of those three scaled up.",
+  "furtherReading": [
+    "World Health Organization, Global Status Report on Road Safety, on the relationship between impact speed and pedestrian survival. It is the evidence behind the 30 km/h urban limit movement.",
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019, table 4, on coherent derived units. The metre per second is one; the kilometre per hour is not, which is why one is used in physics and the other on signs.",
+    "World Athletics, official records for the 100 m and the marathon, which bound human running speed at both ends more precisely than any other source.",
+    "Textron Aviation, Cessna 172S Skyhawk specification, for cruise and stall speeds. Note that the document quotes knots, which the aviation tier of this course takes up properly."
+  ],
+  "glossary": [
+    { "term": "Speed", "symbol": "m/s", "definition": "Distance divided by time. The coherent unit is the metre per second; the kilometre per hour is accepted alongside it and is what roads use." },
+    { "term": "Kilometre per hour", "symbol": "km/h", "definition": "The unit of roads, weather and travel. Exactly 3.6 times the metre per second." },
+    { "term": "Metre per second", "symbol": "m/s", "definition": "The coherent unit of speed, and the one that makes acceleration and stopping distance arithmetic work without a correction factor." },
+    { "term": "Velocity", "symbol": "", "definition": "Speed with a direction attached. A crosswind has a velocity; a speedometer reads a speed." },
+    { "term": "Ground speed", "symbol": "", "definition": "How fast something moves across the ground, as opposed to through the air surrounding it. The distinction becomes load bearing in the aviation tier." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "speed.two-symbols",
+      "title": "Two symbols, one quantity, and the factor between them",
+      "estimatedMinutes": 7,
+      "prose": "There are two ways to write a speed and you will meet both constantly, so it is worth being clear about which is which and why both survive.\n\nMetres per second is the coherent unit. It is built straight out of the base units with no factor attached, which means it is the one that works when a speed has to be combined with anything else. Acceleration, energy, stopping distance, the force of an impact: every one of those comes out right in metres per second and needs a correction in anything else.\n\nKilometres per hour is not coherent, and it is the one the world actually uses. Roads, weather forecasts, train timetables, car speedometers. It survives because it produces numbers in a range people find comfortable for travel: an hour is the unit of time journeys are planned in, and a kilometre is the unit distances are quoted in, so a speed in km/h answers the question people actually ask, which is how long this is going to take.\n\nThe factor between them is 3.6, exactly, and it is exact because there are 3600 seconds in an hour and 1000 metres in a kilometre. That is a relationship inside the metric system rather than between systems, so nothing here is a conversion in the sense this course keeps warning about. It is the same ladder move you already know, applied to two ladders at once.\n\nWhat you want is not the arithmetic, which is trivial, but a feel for both. So carry two versions of the same anchors.\n\nWalking is 5 km/h, which is about 1.4 m/s. Running is 10 km/h, which is about 3 m/s. Cycling is 20 km/h, which is about 5.5 m/s. A car in town is 50 km/h, which is about 14 m/s. On a highway, 110 km/h, which is about 30 m/s.\n\nThat last pair is the one worth memorising outright, because 100 km/h is almost exactly 28 m/s and highway speeds are where the two units meet most often. Sitting on either one, you should be able to produce the other without pausing."
+      ,
+      "visual": "speed.two-scales",
+      "visualSpec": {
+        "kind": "dual-scale",
+        "note": "One horizontal scale with two rows of labels, km/h above and m/s below, aligned so the same physical speed sits at the same position. Observable events marked along it. The point is that these are two labellings of one line, not two lines.",
+        "elements": [
+          { "label": "walking", "detail": "5 km/h, 1.4 m/s" },
+          { "label": "running", "detail": "10 km/h, 2.8 m/s" },
+          { "label": "cycling", "detail": "20 km/h, 5.6 m/s" },
+          { "label": "town driving", "detail": "50 km/h, 14 m/s" },
+          { "label": "highway", "detail": "110 km/h, 31 m/s" },
+          { "label": "the factor", "detail": "3.6 marked once between the two rows, not repeated at every tick" }
+        ],
+        "monospaceValues": ["3.6", "5 km/h", "1.4 m/s", "110 km/h", "31 m/s"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "speed.body-anchors",
+      "title": "Your own speeds are the ones to build on",
+      "estimatedMinutes": 6,
+      "prose": "You have direct physical experience of a narrow band of speeds and almost none outside it, and the useful move is to lean hard on the band you have.\n\nWalking is around 5 km/h. That figure turns up everywhere: pedestrian crossing timings are designed around roughly 1.2 m/s to make sure slower walkers get across, and street planning generally assumes something near 1.4 m/s for a healthy adult, which is 5 km/h. It is the most reliable speed anchor in existence because you have performed it tens of thousands of times.\n\nIt also gives you distance for free. If you walk at 5 km/h, then a kilometre is twelve minutes, and that is the single most useful travel fact in the metric system. Somebody says a place is 2 km away and you know it is twenty-five minutes of walking without any arithmetic that feels like arithmetic.\n\nRunning is around 10 km/h for an ordinary steady run, which is six minutes to a kilometre. A trained distance runner holds 15 to 16. The marathon world record sits above 20 km/h sustained for over two hours, which is worth pausing on: that is cycling speed, produced by running, held for the length of a morning.\n\nAt the other end, the fastest a human has been recorded running is about 44 km/h, over a few metres in the middle of a 100 m race. So the entire range of unassisted human speed spans about a factor of nine, from a stroll to Usain Bolt, and almost everything you will ever watch a person do falls in the bottom third of that.\n\nCycling is around 20 km/h on the flat without trying hard, and this one is worth having because it is the fastest most people ever travel under their own power, and it is the speed at which the world starts to feel fast. That perception matters: at 20 km/h an ordinary person feels quick, and 20 km/h is a quarter of a highway speed. Your sense of fast is built from your own body and it undersells vehicles enormously."
+      ,
+      "visual": "speed.human-band",
+      "visualSpec": {
+        "kind": "range-band",
+        "note": "A speed scale from 0 to 50 km/h with the human-powered band shaded across the bottom third and vehicle speeds continuing off the shaded region. The drawing must make the narrowness of direct human experience visible against the range of speeds we routinely travel at.",
+        "elements": [
+          { "label": "strolling", "detail": "3 km/h" },
+          { "label": "walking", "detail": "5 km/h, marked as the anchor" },
+          { "label": "steady running", "detail": "10 km/h" },
+          { "label": "marathon record pace", "detail": "over 20 km/h, sustained" },
+          { "label": "cycling", "detail": "20 km/h" },
+          { "label": "sprint peak", "detail": "44 km/h, marked as the human ceiling" },
+          { "label": "town driving", "detail": "50 km/h, drawn just past the shaded band" }
+        ],
+        "monospaceValues": ["5 km/h", "10 km/h", "20 km/h", "44 km/h", "50 km/h"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "speed.thirty",
+      "title": "Why so much of the world is switching to 30",
+      "estimatedMinutes": 6,
+      "prose": "Urban speed limits cluster at 50 km/h across most of the world, and a growing number of cities have dropped theirs to 30. The reason is one of the sharpest relationships in road safety and it is worth knowing precisely, because it is a case where a number that sounds like a small change is not one.\n\nIf a car hits a pedestrian at 30 km/h, the pedestrian very probably survives. At 50 km/h, the probability of death rises steeply, and by 60 or 70 it is the likely outcome. The curve is not a straight line, it is a steep climb over a narrow band, and 30 to 50 km/h is exactly where the climb happens.\n\nThe physics behind it is the reason this belongs in a unit about speed rather than in a lesson about traffic. Energy goes up with the square of speed. Going from 30 to 50 km/h is a factor of about 1.7 in speed and a factor of about 2.8 in energy, and the human body absorbing that energy does not care about the first figure at all.\n\nStopping distance behaves the same way. The braking part of a stop also goes with the square of speed, so at 50 km/h a car covers far more than 1.7 times the distance it needs at 30, and the reaction time on the front of that is a fixed number of metres that grows linearly with speed on top.\n\nThis is one of the places where having a real feel for a quantity changes a decision rather than just an answer. Somebody who thinks of 30 and 50 as two similar numbers on two similar signs has no way to see why one city would pay to change all its signs. Somebody who knows that the difference is roughly a factor of three in energy understands it immediately.\n\nHold on to that squaring relationship, because it comes back. It is why an aircraft's stall speed and its landing distance are connected the way they are, and it is why a wind at 40 knots is not twice as much trouble as one at 20."
+      ,
+      "visual": "speed.energy-curve",
+      "visualSpec": {
+        "kind": "curve-with-bands",
+        "note": "Kinetic energy against speed as a curve, with the 30 and 50 km/h points marked and the vertical gap between them shaded. Alongside, on the same horizontal scale, a stopping distance drawn as an actual length: reaction distance as a fixed bar growing linearly and braking distance growing as the square.",
+        "elements": [
+          { "label": "energy curve", "detail": "proportional to speed squared, unlabelled on the vertical axis because the ratio is the point rather than the value" },
+          { "label": "30 km/h", "detail": "marked on the curve, annotated as very probably survivable" },
+          { "label": "50 km/h", "detail": "marked on the curve at about 2.8 times the energy" },
+          { "label": "stopping distance", "detail": "reaction and braking components drawn separately at both speeds, to scale in metres" }
+        ],
+        "monospaceValues": ["30 km/h", "50 km/h", "2.8x"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "speed.journey-time",
+      "title": "Turning a speed into a journey",
+      "estimatedMinutes": 6,
+      "prose": "Most of the time you do not want a speed. You want to know how long something will take, and the speed is only the machinery for getting there.\n\nThe arithmetic is easy in metric and this is one of the places the system quietly earns its keep. Time is distance divided by speed, and because both are written in powers of ten the division rarely produces anything awkward.\n\nCarry these four and you can plan almost any journey without thinking:\n\nWalking, 5 km/h, so 12 minutes per kilometre. Cycling, 20 km/h, so 3 minutes per kilometre. Driving in town, an effective 30 km/h once you count junctions and lights, so 2 minutes per kilometre. Driving on a highway, 100 km/h, so 36 seconds per kilometre, or more usefully, 100 km in an hour.\n\nThe town figure is the one people get wrong, and it is worth being blunt about. The limit may be 50 but the effective speed across a town journey is nothing like 50, because a substantial fraction of the time is spent stopped. Anyone who has watched a cyclist keep pace with traffic across a city has seen this: over a few kilometres in a dense town, 20 km/h on a bicycle and 50 km/h in a car produce roughly the same journey time.\n\nThe same reasoning is what makes flight planning work, and you will do it properly in the aviation tier. An aircraft's cruise speed is a number in a specification, and the time it takes to get somewhere depends on that number, the distance, and the wind, which either adds to your speed across the ground or subtracts from it. The idea is exactly what you are doing here with a bicycle and a hill."
+      ,
+      "visual": "speed.minutes-per-km",
+      "visualSpec": {
+        "kind": "rate-table-as-bars",
+        "note": "One kilometre drawn once as a fixed length, with the time each mode takes to cover it drawn as a bar beneath at true relative duration. The town driving bar is drawn split into moving and stopped so the effective speed is shown rather than asserted.",
+        "elements": [
+          { "label": "walking", "detail": "12 minutes per km" },
+          { "label": "cycling", "detail": "3 minutes per km" },
+          { "label": "town driving", "detail": "2 minutes per km, split into moving and waiting" },
+          { "label": "highway driving", "detail": "36 seconds per km" }
+        ],
+        "monospaceValues": ["12 min", "3 min", "2 min", "36 s"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "speed.anchors-body",
+      "title": "Speeds you have felt",
+      "estimatedMinutes": 6,
+      "intro": "Four references you have personally performed or watched from a metre away. These carry more weight than any figure you could look up, because you have the physical memory to check them against.",
+      "anchors": [
+        {
+          "id": "walking",
+          "label": "Walking, ordinary pace",
+          "value": 5,
+          "unit": "km/h",
+          "note": "The most useful speed anchor there is, because it converts distance into minutes for free: a kilometre is twelve minutes. Crossing signals are timed for slower walkers at about 1.2 m/s, so the design figure you meet in the street is a little below this.",
+          "source": "Mean adult walking speed of about 1.4 m/s, which is 5.0 km/h, used in street and transport planning. Pedestrian crossing timings are designed to about 1.2 m/s to include slower walkers."
+        },
+        {
+          "id": "running",
+          "label": "Running, steady and unhurried",
+          "value": 10,
+          "unit": "km/h",
+          "note": "Six minutes to a kilometre. A trained distance runner sustains 15 to 16, and the marathon world record is held above 20 for more than two hours.",
+          "source": "A 6 minute kilometre is the conventional description of an ordinary steady run. World Athletics marathon records bound the trained end above 20 km/h sustained."
+        },
+        {
+          "id": "cycling",
+          "label": "Cycling on the flat, not pushing hard",
+          "value": 20,
+          "unit": "km/h",
+          "note": "The fastest most people ever travel under their own power, and the speed at which the world begins to feel fast. Worth noticing that it feels quick and is a fifth of a highway speed.",
+          "source": "A commonly measured recreational cycling speed on level ground. Cycling infrastructure design in several countries assumes 20 km/h for capacity and sight line calculations."
+        },
+        {
+          "id": "urban-limit",
+          "label": "Urban speed limit, the world default",
+          "value": 50,
+          "unit": "km/h",
+          "note": "The near-universal built-up-area limit. A growing number of cities have dropped to 30, and the reason is the steep rise in pedestrian fatality between those two figures rather than a change of policy fashion.",
+          "source": "The 50 km/h built-up area limit is the default in most national road traffic codes. WHO road safety guidance recommends 30 km/h where motor vehicles and pedestrians mix."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "speed.anchors-machines",
+      "title": "Speeds you can only watch",
+      "estimatedMinutes": 6,
+      "intro": "Four references above anything a body can produce. The two aviation figures are worth carrying now, because you will meet them again in a tier where they are quoted in a different unit and the number will look unfamiliar.",
+      "anchors": [
+        {
+          "id": "highway",
+          "label": "Highway cruising",
+          "value": 110,
+          "unit": "km/h",
+          "note": "About 30 m/s, which is the pairing worth memorising outright. At this speed a car covers its own length in about a sixth of a second.",
+          "source": "Typical rural motorway and interstate limits, which run 100 to 130 km/h across most countries. 110 km/h is 30.6 m/s."
+        },
+        {
+          "id": "cessna-cruise",
+          "label": "Cessna 172 at cruise",
+          "value": 226,
+          "unit": "km/h",
+          "note": "About twice a highway speed, which surprises people who expect a light aircraft to be much faster than a car. Its advantage is a straight line and no traffic, not speed.",
+          "source": "Textron Aviation, Cessna 172S Skyhawk specification: maximum cruise 124 knots, which is 230 km/h. Typical cruise settings give about 122 knots, 226 km/h."
+        },
+        {
+          "id": "airliner-cruise",
+          "label": "Airliner at cruise",
+          "value": 840,
+          "unit": "km/h",
+          "note": "Roughly four times a light aircraft and eight times a highway. Worth holding because it makes flight times predictable: a 1700 km sector is about two hours in the air.",
+          "source": "Boeing 737-800 typical cruise of Mach 0.785 at flight level 350, which is about 840 km/h true airspeed in the standard atmosphere."
+        },
+        {
+          "id": "sound",
+          "label": "The speed of sound at sea level",
+          "value": 1225,
+          "unit": "km/h",
+          "note": "340 m/s, and it changes with temperature rather than with pressure. This is the ceiling ordinary aviation works beneath, and the reason airliner cruise speeds cluster where they do.",
+          "source": "The standard atmosphere at sea level, 15 degrees Celsius, gives a speed of sound of 340.3 m/s, which is 1225 km/h."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "speed.unit-iteration",
+      "title": "Unit iteration",
+      "estimatedMinutes": 8,
+      "strategy": "unit-iteration",
+      "prose": "Unit iteration for speed means counting a known distance against a known time and reading the rate off the count. It works because a speed is not something you can look at directly. What you can look at is a thing crossing a gap, and a gap and a clock is all a speed is.\n\nThe useful trick is to pick a distance you already have an anchor for. A sedan is 4.7 m. A storey is 3 m. A track lap is 400 m. Then count seconds properly, saying a full three-syllable count rather than counting fast, and divide.\n\nThe reason this beats guessing is that people are poor at judging speed directly and quite good at judging both distance and time separately. Splitting the question into the two things you are good at is the whole technique.",
+      "workedExample": {
+        "setup": "You are standing at the side of a road and you want to know how fast the traffic is actually moving, rather than what the sign says.",
+        "steps": [
+          "Pick a gap with two ends you can see. Two lamp posts. Street lighting on a road like this is spaced around 30 m, and you can check that against sedans: about six car lengths, which agrees.",
+          "Time a car across it. Count deliberately: one thousand, two thousand. Two seconds.",
+          "That is 30 m in 2 s, which is 15 m/s.",
+          "Move it onto the unit the sign uses. 15 times 3.6 is 54.",
+          "Sanity check against an anchor. 54 km/h is just above a town limit, and this is a town road with traffic flowing freely, which fits."
+        ],
+        "result": "About 54 km/h. Notice that the hardest part was the distance rather than the time, which is usually the case. If you are unsure of the gap, pace it out afterwards and the whole estimate improves at once."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "speed.bracketing",
+      "title": "Bracketing",
+      "estimatedMinutes": 7,
+      "strategy": "bracketing",
+      "prose": "Bracketing for speed uses the fact that you can almost always answer whether one thing is faster than another, even when you have no idea how fast either is.\n\nThe body anchors are what make it work. Faster than walking. Slower than a bicycle. Faster than a car in town. Each of those is an instant judgement, and three of them in sequence pin a speed to within a factor that is usually good enough.\n\nWhat to avoid is bracketing against a speed you have never observed. Bracketing an aircraft between a car and the speed of sound is technically true and useless, because the gap is a factor of twelve. Brackets have to be things you have actually watched.",
+      "workedExample": {
+        "setup": "You watch a light aircraft on final approach over your school and want to know how fast it is going.",
+        "steps": [
+          "Lower bound first. Is it faster than a car on a highway? It looks slow, but everything in the air looks slow. It is crossing the sky visibly quicker than a car crosses a road at the same apparent distance, so yes, above 110 km/h.",
+          "Upper bound. Is it as fast as its own cruise? No, plainly not, it is about to land. So below 226 km/h.",
+          "Close from the top using what you know about aircraft. An approach is flown well below cruise, roughly half of it, because the aircraft has to be slow enough to stop on the runway.",
+          "That puts it near the bottom of the bracket rather than the middle: somewhere around 110 to 130 km/h."
+        ],
+        "result": "About 120 km/h. The right answer for a Cessna 172 on a normal approach is close to that. The step that did the work was knowing that an approach is flown at roughly half of cruise, which is a piece of domain knowledge rather than an estimation technique, and that is normal: bracketing narrows the range and knowledge picks the point inside it."
+      }
+    },
+    {
+      "type": "band",
+      "id": "speed.feel-bands",
+      "title": "How fast does that feel",
+      "estimatedMinutes": 5,
+      "question": "Speed is judged categorically far more often than numerically. Nobody asks how many kilometres per hour the wind is; they ask whether it is worth cycling. Sort each situation into the band that describes what it feels like to be in it.",
+      "bands": [
+        {
+          "label": "Comfortable, sustainable",
+          "range": "under about 8 km/h",
+          "guidance": "Walking, jogging, a very slow cycle. You can hold a conversation and keep it up for hours. Almost all human movement through history has happened here."
+        },
+        {
+          "label": "Working at it",
+          "range": "about 8 to 25 km/h",
+          "guidance": "Running, cycling, a scooter. Effort is involved, wind becomes noticeable on your face, and you are aware of your own speed at every moment."
+        },
+        {
+          "label": "Fast, but the world is still legible",
+          "range": "about 25 to 60 km/h",
+          "guidance": "Town driving, a fast descent on a bicycle. You can still read signs, recognise faces, and react to something appearing at the roadside. This is the band urban limits sit in and the reason they do."
+        },
+        {
+          "label": "Committed",
+          "range": "over about 60 km/h",
+          "guidance": "Highway driving and everything above it. Detail at the roadside is gone, stopping takes a distance you cannot see the end of, and the decisions have to be made much earlier than they feel like they should be."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "speed.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The speed questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. Speed is worth practising in bursts because the two symbols have to become interchangeable, and the only way there is producing both of them often enough that the factor stops being a step."
+    },
+    {
+      "type": "field",
+      "id": "speed.time-your-walk",
+      "title": "Time your own walking speed",
+      "estimatedMinutes": 20,
+      "task": "Find a distance you know exactly. A running track is ideal, because a lap in lane 1 is 400 m by definition. Walk it at your normal pace, not a demonstration pace, and time it. Divide to get metres per second, then multiply by 3.6 for kilometres per hour. Do a second lap deliberately brisk and time that too. Most people walk somewhere between 4.5 and 5.5 km/h and the difference between ordinary and brisk is larger than they expect. Once you have your own figure, every distance you ever hear becomes a number of minutes.",
+      "report": "Enter your ordinary walking speed and your brisk walking speed in km/h. The course will use your ordinary figure in any question about walking time."
+    },
+    {
+      "type": "field",
+      "id": "speed.clock-the-traffic",
+      "title": "Clock the traffic on a road you know",
+      "estimatedMinutes": 20,
+      "task": "Pick a safe place well back from a road, and pick two fixed points you can see, a pair of lamp posts or the ends of a parked car. Pace out the gap afterwards using the step length you measured in the length unit. Time ten vehicles across it, write down each time, and work out each speed. Then compare the spread against the posted limit. What you are looking for is two things: whether your estimates before timing were high or low, and how wide the spread of real traffic actually is, which is almost always wider than people assume.",
+      "report": "Enter the posted limit, your estimated average speed before timing, and your measured average speed, all in km/h."
+    },
+    {
+      "type": "drill",
+      "id": "speed.d1",
+      "question": "A person jogging comfortably, the pace you would hold for half an hour.",
+      "answer": { "value": 9, "unit": "km/h" },
+      "references": ["speed.walking", "speed.cycling"]
+    },
+    {
+      "type": "drill",
+      "id": "speed.d2",
+      "question": "A good club runner's pace over a full marathon.",
+      "answer": { "value": 16, "unit": "km/h" },
+      "references": ["speed.running", "speed.cycling"]
+    },
+    {
+      "type": "drill",
+      "id": "speed.d3",
+      "question": "A car on a residential street, driven the way you would want somebody to drive past your house.",
+      "answer": { "value": 30, "unit": "km/h" },
+      "references": ["speed.cycling", "speed.urban-limit"]
+    },
+    {
+      "type": "drill",
+      "id": "speed.d4",
+      "question": "A Cessna 172 on final approach, a minute from touchdown.",
+      "answer": { "value": 120, "unit": "km/h" },
+      "references": ["speed.urban-limit", "speed.cessna-cruise"]
+    },
+    {
+      "type": "drill",
+      "id": "speed.d5",
+      "question": "A high-speed train at full running speed on a dedicated line.",
+      "answer": { "value": 300, "unit": "km/h" },
+      "references": ["speed.cessna-cruise", "speed.airliner-cruise"]
+    }
+  ]
+}

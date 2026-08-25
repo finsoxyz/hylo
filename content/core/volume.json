@@ -1,0 +1,313 @@
+{
+  "id": "volume",
+  "tier": "core",
+  "title": "Volume",
+  "estimatedMinutes": 56,
+  "objectives": [
+    "Judge the capacity of any container in a kitchen or bathroom to within 25%, without filling it.",
+    "Work out a volume from three lengths you can see, and give the answer in litres rather than in cubic metres.",
+    "Say how much water an ordinary household activity uses, to the nearest factor of two."
+  ],
+  "summary": "Volume is the unit you already half know, because every bottle and carton in the house has its capacity printed on the side. What is missing is the step from a shape to a number: a container has three dimensions you can see, and the volume is their product, which lands in cubic metres and has to be moved onto litres before it means anything. The bridge is that one cubic metre is a thousand litres and one millilitre is a cubic centimetre. The references worth memorising are the ones with a figure moulded into them: a can at 355 mL, a bottle at 500 mL, a bucket at 10 L, a car's tank near 47 L. Volume also grows faster than your eye expects. Double every dimension of a box and it holds eight times as much, which is why a slightly larger suitcase swallows so much more than it looks like it should, and why nobody ever estimates a swimming pool correctly on the first try.",
+  "furtherReading": [
+    "Resolution 6 of the 12th General Conference on Weights and Measures, 1964, which made the litre exactly one cubic decimetre and ended sixty-three years of it being 1.000028 of one.",
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019, table 8, on units accepted for use with the SI. The litre is on it rather than in the system proper.",
+    "United States Geological Survey, Water Science School, on domestic water use per activity. The figures are published per household and per fixture and are worth checking against your own.",
+    "Textron Aviation, Cessna 172S Skyhawk specification, for fuel capacity by volume alongside the mass figures the same document gives."
+  ],
+  "glossary": [
+    { "term": "Volume", "symbol": "L", "definition": "How much space something occupies or holds. Three lengths multiplied together." },
+    { "term": "Millilitre", "symbol": "mL", "definition": "A thousandth of a litre, and exactly one cubic centimetre. The unit marked on every syringe and every medicine spoon." },
+    { "term": "Cubic metre", "symbol": "m³", "definition": "A thousand litres. The unit water utilities and concrete suppliers bill by." },
+    { "term": "Capacity", "symbol": "", "definition": "The volume a container holds, which is always a little less than the volume it occupies." },
+    { "term": "Displacement", "symbol": "", "definition": "The volume an object pushes aside when submerged, and the way to measure the volume of something with no flat sides." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "volume.cube-and-the-litre",
+      "title": "Where the litre gets its size",
+      "estimatedMinutes": 6,
+      "prose": "A litre is a cube 10 cm on each side. That is the whole definition, and it is worth holding as a picture rather than as a sentence, because it is the thing that converts a shape you can see into a number you can say.\n\n10 by 10 by 10 centimetres is 1000 cubic centimetres, and a cubic centimetre is a millilitre. So a litre is a thousand millilitres, which you knew, and it is also a specific box about the size of a small tissue carton, which you probably did not have as a picture.\n\nScale that up. A cube one metre on each side is ten of those boxes along each edge, which is a thousand of them altogether. A cubic metre is a thousand litres.\n\nThat pair of relationships covers essentially every volume you will ever estimate. Small things get measured in millilitres and you think in cubic centimetres. Large things get measured in cubic metres and you think in thousands of litres. The litre sits in the middle and is the unit you actually speak.\n\nThere is a detail here that catches people, and it is worth being clear about because it is not a rounding error. A cubic metre is a thousand litres, not a hundred. Each dimension goes up by a factor of ten, and there are three dimensions, so the volume goes up by ten times ten times ten. People who reach for a factor of a hundred are thinking of area, where there are only two.\n\nThat same arithmetic is why the litre is not an SI unit at all. It is on the list of units accepted for use alongside the system rather than part of it, because the coherent unit of volume is the cubic metre and always has been. The litre survives because a cubic metre is far too large for a bottle and a cubic centimetre is far too small for a bath, and human life happens in between."
+      ,
+      "visual": "volume.litre-cube",
+      "visualSpec": {
+        "kind": "cube-decomposition",
+        "note": "A litre cube drawn with its 10 cm edges dimensioned, and one cubic centimetre picked out inside it at true relative size so the thousandfold relationship is visible rather than asserted. A metre cube alongside, with the litre cube shown inside it at true scale.",
+        "elements": [
+          { "label": "1 cm cube", "detail": "1 mL, drawn inside the litre cube at true relative size" },
+          { "label": "1 dm cube", "detail": "edges dimensioned 10 cm, labelled 1 L and 1000 mL" },
+          { "label": "1 m cube", "detail": "edges dimensioned 1 m, labelled 1000 L, with the litre cube in one corner" }
+        ],
+        "monospaceValues": ["1 mL", "10 cm", "1 L", "1 m", "1000 L"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "volume.cube-law",
+      "title": "Volume grows faster than it looks",
+      "estimatedMinutes": 7,
+      "prose": "Take a box and make every dimension twice as big. It now holds eight times as much.\n\nThis is the single most common source of volume estimation errors, and it is not a failure of arithmetic. It is a failure of vision. Your eye reports the change in the outline, which doubled, and the quantity you are being asked about changed by a factor of eight.\n\nRun it the other way and it is just as counterintuitive. A container that is 20% bigger in each dimension holds 73% more. A container 20% smaller in each dimension holds only half as much. Small changes in size are large changes in capacity, and the world is full of objects designed around exactly that.\n\nIt explains a set of things that otherwise look unrelated. A slightly larger suitcase takes far more than the extra centimetres suggest. Two small pizzas are considerably less food than one large one, even when the numbers on the menu look close. A tall glass and a wide glass that hold the same amount look nothing alike, and people consistently pour more into the wide one because the height dropped less than they expected.\n\nThe practical consequence for estimating is a rule: never adjust a volume by eye. If you know a reference container and the thing in front of you is bigger, do not scale the number by how much bigger it looks. Work out the three dimensions, multiply, and compare the products. Your eye is a good instrument for length and a poor one for volume, and the whole skill in this unit is knowing when to stop trusting it.\n\nThere is a version of this that matters in aviation and it is worth planting now. Fuel is loaded by volume and the aircraft cares about mass. If the volume estimate is out by the factor your eye introduces, the mass is out by the same factor, and mass is the number the aircraft is actually limited by."
+      ,
+      "visual": "volume.cube-law",
+      "visualSpec": {
+        "kind": "scaling-comparison",
+        "note": "Two boxes, one twice the other in each dimension, drawn at true relative size. The larger one is subdivided into eight copies of the smaller so the factor is counted rather than read. A second pair at a 20% difference, where the eye reports almost nothing and the volume changes by nearly three quarters.",
+        "elements": [
+          { "label": "the reference box", "detail": "1 unit each way, drawn once" },
+          { "label": "double each dimension", "detail": "2 units each way, subdivided into eight copies of the reference" },
+          { "label": "20% larger", "detail": "1.2 units each way, with the 73% capacity gain marked as a shaded remainder" }
+        ],
+        "monospaceValues": ["8x", "1.73x", "0.51x"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "volume.household-water",
+      "title": "How much water a life uses",
+      "estimatedMinutes": 6,
+      "prose": "Almost nobody can estimate household water use, and the reason is that it is invisible. The tap runs, the water goes away, and no number appears anywhere until a bill arrives quoting cubic metres, which is a unit nothing in the house is labelled with.\n\nSo here are the figures, and they are worth knowing because they are the volumes you interact with most often and understand least.\n\nA shower uses something near 10 litres a minute through an ordinary head, and less through a restricted one. So a ten minute shower is around 100 litres, which is most of a bath. A bath is around 150 to 200 litres filled normally. A modern toilet uses about 6 litres a flush, and an older one nearer 13. A washing machine cycle is around 50 litres. A dishwasher, surprisingly, is around 12, which is far less than washing the same load by hand under a running tap.\n\nThe shower figure is the one that changes behaviour, because a shower feels like a small event and a bath feels like a large one, and at ten minutes they are the same volume.\n\nThese numbers vary by fixture and by country, and the useful skill is not memorising them precisely. It is having the right decade. Domestic water events are tens to low hundreds of litres. Drinking is a couple of litres a day. Nothing in a house except a swimming pool reaches a thousand litres in one go, and the moment you find yourself estimating a household volume in thousands, something has gone wrong in the reasoning.\n\nGo and check the shower figure yourself. It is the field task at the end of this unit and it takes a bucket and a phone timer, and almost everyone who does it finds their own shower is not the ten litres a minute the guidance assumes."
+      ,
+      "visual": "volume.water-events",
+      "visualSpec": {
+        "kind": "stacked-volumes",
+        "note": "Household water events drawn as volumes at true relative size against a common reference, the 10 L bucket, so the shower and the bath are compared as areas rather than as figures in a list. The ten minute shower sits deliberately beside the bath.",
+        "elements": [
+          { "label": "a glass of water", "detail": "0.25 L" },
+          { "label": "a toilet flush", "detail": "6 L modern, 13 L older, shown as a band" },
+          { "label": "a dishwasher cycle", "detail": "12 L" },
+          { "label": "a washing machine cycle", "detail": "50 L" },
+          { "label": "a ten minute shower", "detail": "100 L" },
+          { "label": "a bath", "detail": "170 L" }
+        ],
+        "monospaceValues": ["0.25 L", "6 L", "12 L", "50 L", "100 L", "170 L"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "volume.awkward-shapes",
+      "title": "What to do about a shape that is not a box",
+      "estimatedMinutes": 6,
+      "prose": "Everything above assumes you can multiply three dimensions. Most real containers are not boxes.\n\nFor a cylinder, which covers cans, bottles, buckets, tanks and pipes, the useful approximation is that a cylinder holds about 80% of the box it fits inside. The exact figure is a little under 79%, and 80% is close enough that using it will never be the largest error in your estimate. So a bucket 30 cm across and 35 cm deep sits in a box of 30 by 30 by 35 centimetres, which is 31 500 cubic centimetres, which is 31.5 litres, and 80% of that is about 25 litres. A real bucket that size holds around 20 to 25 litres, so the method lands.\n\nFor a sphere, the figure is about 52% of its box, which is close enough to a half to use directly.\n\nFor a shape that is genuinely irregular, a rock, a shoe, a chicken, there is a technique that beats every estimate: put it in water and measure how much the level rises. The volume of the water it pushes aside is exactly its own volume, to whatever precision your container allows. Archimedes is supposed to have worked this out in a bath, and whether or not that story is true, the method is the only one in this unit that gives an exact answer with no geometry at all.\n\nThe habit to build is asking which case you are in before reaching for a number. Box, multiply three dimensions. Cylinder, multiply three dimensions and take 80%. Sphere, take a half. Anything else, displace it or give up and bracket it against a container you know.\n\nThe last option is not a failure. An honest bracket beats a confident calculation on a shape the calculation does not fit."
+      ,
+      "visual": "volume.shape-fractions",
+      "visualSpec": {
+        "kind": "inscribed-shapes",
+        "note": "Three shapes each drawn inside the box that bounds it, with the wasted corner space shaded so the fraction is seen as a leftover rather than quoted as a percentage. The irregular case is drawn as a displacement instead, with a level rise marked on a measuring jug.",
+        "elements": [
+          { "label": "cylinder in its box", "detail": "about 79% of the box, the corners shaded as waste" },
+          { "label": "sphere in its box", "detail": "about 52%, the corners shaded" },
+          { "label": "irregular object", "detail": "a jug with the level before and after, the rise dimensioned" }
+        ],
+        "monospaceValues": ["79%", "52%"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "volume.anchors-small",
+      "title": "Containers you handle every day",
+      "estimatedMinutes": 6,
+      "intro": "Four references with their capacity printed or moulded on them. This is the easiest anchor set in the course to verify: go and read the label.",
+      "anchors": [
+        {
+          "id": "teaspoon",
+          "label": "Teaspoon",
+          "value": 5,
+          "unit": "mL",
+          "note": "Exactly 5 mL as a defined measure, which is why every medicine dosing spoon and syringe is marked with it. A spoon from a cutlery drawer is not this and can be out by half.",
+          "source": "The metric teaspoon is defined as exactly 5 mL and is the basis of medicine dosing devices worldwide. A US customary teaspoon is 4.93 mL, close enough that the two are used interchangeably in dosing."
+        },
+        {
+          "id": "can",
+          "label": "Drink can",
+          "value": 355,
+          "unit": "mL",
+          "note": "The North American standard can. Most of the rest of the world uses 330 mL, and the two look nearly identical on a shelf, so read the side rather than trusting the shape.",
+          "source": "Standard North American beverage can, nominal fill 355 mL, printed on every can. The European standard is 330 mL."
+        },
+        {
+          "id": "bottle",
+          "label": "Single-serve water bottle",
+          "value": 500,
+          "unit": "mL",
+          "note": "Half a litre, and therefore half a kilogram of water, which makes this the anchor that links this unit to mass. Two of them is a litre, which is the daily drinking volume most guidance points at.",
+          "source": "Nominal fill of the standard single-serve PET water bottle, 500 mL, printed on the label."
+        },
+        {
+          "id": "large-bottle",
+          "label": "Large drink bottle",
+          "value": 2,
+          "unit": "L",
+          "note": "The reference for a couple of litres, and useful because you have carried one and know what 2 kg of water feels like even if you never thought of it that way.",
+          "source": "Nominal fill of the standard large soft drink bottle, 2 L, printed on the label."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "volume.anchors-large",
+      "title": "Containers you fill rather than carry",
+      "estimatedMinutes": 6,
+      "intro": "Four references from a bucket to an aircraft. Two of them have a published specification behind them, and the bucket has its capacity moulded into the base, which almost nobody has ever looked at.",
+      "anchors": [
+        {
+          "id": "bucket",
+          "label": "Household bucket",
+          "value": 10,
+          "unit": "L",
+          "note": "Look at the underside of yours. Most domestic buckets are moulded 10 L or 12 L and the figure is on the base. This is the best mid-range volume anchor available because you can pick it up and know what 10 kg of water feels like.",
+          "source": "Nominal capacity moulded into the base of standard domestic buckets, commonly 10 or 12 L."
+        },
+        {
+          "id": "fuel-tank",
+          "label": "Car fuel tank",
+          "value": 47,
+          "unit": "L",
+          "note": "Sedans cluster here as tightly as they do in length and mass. A pickup or a large SUV runs to 80 L or more, so this is a sedan figure rather than a vehicle figure.",
+          "source": "Honda Civic sedan, eleventh generation, manufacturer fuel tank capacity 47 L. Toyota Corolla sedan 50 L bounds the same band."
+        },
+        {
+          "id": "bath",
+          "label": "Bath, filled normally",
+          "value": 170,
+          "unit": "L",
+          "note": "Filled to a normal depth rather than to the overflow, which would be nearer 250 L. The variation between baths is wide, so treat this as the middle of a band rather than as a figure.",
+          "source": "A standard 1500 mm rectangular domestic bath holds roughly 150 to 200 L at normal filling depth. Manufacturer capacity figures quote the volume to the overflow, which is higher."
+        },
+        {
+          "id": "cessna-fuel",
+          "label": "Cessna 172S usable fuel",
+          "value": 201,
+          "unit": "L",
+          "note": "Worth carrying because it is a volume you will one day be responsible for. The aircraft is limited by the mass of that fuel rather than its volume, and the two are connected by a density that moves with temperature.",
+          "source": "Textron Aviation, Cessna 172S Skyhawk specification: total fuel capacity 212 L, usable fuel 201 L."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "volume.subdivision",
+      "title": "Subdivision",
+      "estimatedMinutes": 8,
+      "strategy": "subdivision",
+      "prose": "Subdivision is cutting the thing in front of you into parts whose volume you already know, then adding them up. It is the technique for containers that are not one clean shape, which is most of them.\n\nIt is the opposite move from chunking. Chunking copies a unit you trust along something larger. Subdivision breaks something larger into pieces small enough to recognise. Both end in a count, and both work because comparison is easy and valuation is hard.\n\nThe part people get wrong is subdividing into pieces they do not actually have a value for. Cutting a sink into two halves has achieved nothing, because you cannot value half a sink either. Cut it into things you can name: a bucket, a large bottle, a can.",
+      "workedExample": {
+        "setup": "You want to know how much a kitchen sink holds, filled to the overflow.",
+        "steps": [
+          "Get the dimensions by eye against something known. The bowl is about a forearm across, so call it 40 cm, about 35 cm front to back, and the water sits about 15 cm deep before it reaches the overflow.",
+          "Treat it as a box first. 40 by 35 by 15 centimetres is 21 000 cubic centimetres.",
+          "Move that onto litres. A thousand cubic centimetres is a litre, so 21 000 is 21 litres.",
+          "Correct for the shape. A sink bowl has curved corners and sloping sides, so it holds a bit less than its box. Take off about 10%, which lands near 19 litres.",
+          "Sanity check against a container you know. Two household buckets is 20 litres, and yes, filling a sink from a bucket takes about two, which matches."
+        ],
+        "result": "About 20 litres. The check at the end is the important step and the one people skip. A product of three estimated dimensions can be out by a lot, and comparing the answer against a container you have physically carried catches an error the arithmetic will not."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "volume.personal-referent",
+      "title": "Personal referent",
+      "estimatedMinutes": 7,
+      "strategy": "personal-referent",
+      "prose": "A personal referent is a quantity you carry in your own body or your own routine, rather than one you looked up. For volume the strongest one available is a cupped handful, because it goes with you everywhere and it is remarkably consistent for a given person.\n\nAn adult's two cupped hands hold somewhere near 150 mL, but the spread between people is wide enough that inheriting an average would be a mistake. Measure your own, once, and it becomes an instrument you always have.\n\nThe reason a personal referent beats a memorised figure is that you can apply it physically. You cannot hold a litre up against a jug, but you can look at a jug and ask how many handfuls it would take, and your hands know the answer in a way your memory does not.",
+      "workedExample": {
+        "setup": "Somebody hands you an unmarked travel mug and asks whether it holds enough for the coffee you want.",
+        "steps": [
+          "Start from your own measured referent. Say your two cupped hands hold 140 mL, which you established with a measuring jug.",
+          "Look at the mug and ask how many handfuls would fill it. Two, and not much more.",
+          "That puts it near 280 mL, so call it 300 mL.",
+          "Cross-check against a printed reference. A drink can is 355 mL, and the mug is visibly a little smaller than a can, which agrees."
+        ],
+        "result": "About 300 mL. Note that the referent did the work and the printed reference only confirmed it. That is the right relationship between the two: your hands make the estimate and a known figure tells you whether to trust it."
+      }
+    },
+    {
+      "type": "band",
+      "id": "volume.container-bands",
+      "title": "What kind of container is it",
+      "estimatedMinutes": 5,
+      "question": "Volume decisions are usually about whether something fits or whether it is worth the trip. Sort each container into a band by what it is for rather than by its exact capacity.",
+      "bands": [
+        {
+          "label": "One serving",
+          "range": "under about 500 mL",
+          "guidance": "A can, a glass, a mug, a small bottle. Designed to be drunk in one sitting, and the reason they cluster is that people do not want more than this at once."
+        },
+        {
+          "label": "A day, or a household meal",
+          "range": "about 0.5 to 5 L",
+          "guidance": "A large bottle, a kettle, a saucepan, a jug. This is the band a kitchen operates in, and almost every vessel in the cupboard sits inside it."
+        },
+        {
+          "label": "A job of work",
+          "range": "about 5 to 100 L",
+          "guidance": "A bucket, a bin, a fuel tank, a washing machine cycle. Carrying it full is either awkward or impossible, so containers in this band get wheels, taps, or a hose."
+        },
+        {
+          "label": "Plumbed, pumped or delivered",
+          "range": "over about 100 L",
+          "guidance": "A bath, a water heater, an aircraft's fuel load, a pool. Nobody moves this by hand and the volume arrives through a pipe. This is where the units switch to cubic metres."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "volume.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The volume questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. Volume rewards repetition more than most units, because the cube relationship has to become automatic before an estimate arrives quickly, and this is the place to grind it down."
+    },
+    {
+      "type": "field",
+      "id": "volume.measure-your-shower",
+      "title": "Measure your own shower",
+      "estimatedMinutes": 15,
+      "task": "Put a bucket under your shower with the water at the temperature and pressure you actually use. Run it for exactly fifteen seconds, timed on a phone. Measure what you collected, either against the moulded marks on the bucket or by pouring it into a jug. Multiply by four for the rate per minute, then multiply by the length of your usual shower. Write down what you guessed before you started. The published figure is around 10 litres a minute and real showers vary from about 6 to about 20, so yours is almost certainly not the guidance figure.",
+      "report": "Enter your estimated rate and your measured rate in litres per minute, and the length of your usual shower in minutes."
+    },
+    {
+      "type": "field",
+      "id": "volume.displacement",
+      "title": "Measure something awkward by displacement",
+      "estimatedMinutes": 20,
+      "task": "Find three objects with no flat sides: a stone, a shoe, a piece of fruit, a toy. Estimate the volume of each one first and write the estimates down. Then part-fill a measuring jug with water, note the level, lower each object in until it is fully covered, and note the new level. The difference is the volume, exactly. If an object floats, hold it under with a fork and accept that the fork adds a little. What you are testing is not the method, which is exact. It is your estimates, and specifically whether they were all high or all low.",
+      "report": "Enter the three estimates and the three measured volumes in millilitres."
+    },
+    {
+      "type": "drill",
+      "id": "volume.d1",
+      "question": "A mug of coffee, filled the way you would actually drink it.",
+      "answer": { "value": 250, "unit": "mL" },
+      "references": ["volume.teaspoon", "volume.can"]
+    },
+    {
+      "type": "drill",
+      "id": "volume.d2",
+      "question": "The total blood volume of an adult.",
+      "answer": { "value": 5, "unit": "L" },
+      "references": ["volume.large-bottle", "volume.bucket"]
+    },
+    {
+      "type": "drill",
+      "id": "volume.d3",
+      "question": "A kitchen sink bowl, filled to the overflow.",
+      "answer": { "value": 20, "unit": "L" },
+      "references": ["volume.bucket", "volume.fuel-tank"]
+    },
+    {
+      "type": "drill",
+      "id": "volume.d4",
+      "question": "The fuel a Cessna 172 burns in one hour at cruise power.",
+      "answer": { "value": 32, "unit": "L" },
+      "references": ["volume.bucket", "volume.fuel-tank"]
+    },
+    {
+      "type": "drill",
+      "id": "volume.d5",
+      "question": "The water a washing machine uses across one full cycle.",
+      "answer": { "value": 50, "unit": "L" },
+      "references": ["volume.fuel-tank", "volume.bath"]
+    }
+  ]
+}

@@ -3,7 +3,9 @@
   "tier": "aviation",
   "title": "Altitude",
   "estimatedMinutes": 66,
-  "prerequisites": ["length"],
+  "prerequisites": [
+    "length"
+  ],
   "objectives": [
     "Say what an altimeter is actually measuring, and name the two conditions under which its reading is higher than your true height.",
     "Move between flight levels, feet and metres for the levels you will actually work in, without treating either unit as a translation of the other.",
@@ -17,6 +19,38 @@
     "ICAO Annex 5, Units of Measurement to be Used in Air and Ground Operations, which is where the mixed-unit system is actually written down.",
     "SKYbrary, Metric Altitude Reference. A current summary of which states assign levels in metres, and better maintained than most textbook accounts."
   ],
+  "glossary": [
+    {
+      "term": "Altitude",
+      "symbol": "ft",
+      "definition": "Height above mean sea level. In most of the world aviation quotes it in feet, and this tier teaches that as first-class content rather than as a crutch."
+    },
+    {
+      "term": "Flight level",
+      "symbol": "FL",
+      "definition": "An altitude flown against the standard pressure setting rather than the local one, written in hundreds of feet. FL350 is 35 000 ft on a standard altimeter."
+    },
+    {
+      "term": "Height",
+      "symbol": "",
+      "definition": "Distance above a specific point on the ground, usually an airfield, as opposed to above sea level."
+    },
+    {
+      "term": "Transition altitude",
+      "symbol": "",
+      "definition": "The altitude at which an aircraft switches from the local pressure setting to the standard one, and altitudes become flight levels."
+    },
+    {
+      "term": "Tropopause",
+      "symbol": "",
+      "definition": "The top of the layer of atmosphere weather happens in, at about 11 km in the standard atmosphere. The lapse rate stops there."
+    },
+    {
+      "term": "Lapse rate",
+      "symbol": "",
+      "definition": "How fast temperature falls with height. The standard figure is 6.5 degrees Celsius per kilometre, which is roughly 2 degrees per 1000 ft."
+    }
+  ],
   "lessons": [
     {
       "type": "explain",
@@ -29,15 +63,55 @@
         "kind": "vertical-section",
         "note": "A single column from ground to 20 km, drawn to true vertical scale so the compression of everyday flying against the full column is visible. The transition altitude is drawn as the boundary where the labelling convention changes from feet AMSL to flight levels, not as a physical feature.",
         "elements": [
-          { "label": "traffic pattern", "value": 1000, "unit": "ft", "qualifier": "AGL" },
-          { "label": "typical cumulus base, Florida summer", "value": 4000, "unit": "ft" },
-          { "label": "maximum cabin altitude", "value": 8000, "unit": "ft" },
-          { "label": "transition altitude, United States", "value": 18000, "unit": "ft", "treatment": "boundary line, labelling convention changes here" },
-          { "label": "RVSM band", "value": [29000, 41000], "unit": "ft", "treatment": "band" },
-          { "label": "FL350", "value": 10668, "unit": "m" },
-          { "label": "ISA tropopause", "value": 11000, "unit": "m" }
+          {
+            "label": "traffic pattern",
+            "value": 1000,
+            "unit": "ft",
+            "qualifier": "AGL"
+          },
+          {
+            "label": "typical cumulus base, Florida summer",
+            "value": 4000,
+            "unit": "ft"
+          },
+          {
+            "label": "maximum cabin altitude",
+            "value": 8000,
+            "unit": "ft"
+          },
+          {
+            "label": "transition altitude, United States",
+            "value": 18000,
+            "unit": "ft",
+            "treatment": "boundary line, labelling convention changes here"
+          },
+          {
+            "label": "RVSM band",
+            "value": [
+              29000,
+              41000
+            ],
+            "unit": "ft",
+            "treatment": "band"
+          },
+          {
+            "label": "FL350",
+            "value": 10668,
+            "unit": "m"
+          },
+          {
+            "label": "ISA tropopause",
+            "value": 11000,
+            "unit": "m"
+          }
         ],
-        "monospaceValues": ["1 000 ft", "18 000 ft", "FL350", "10 668 m", "11 km"]
+        "monospaceValues": [
+          "1 000 ft",
+          "18 000 ft",
+          "FL350",
+          "10 668 m",
+          "11 km"
+        ]
       }
     },
     {
@@ -51,12 +125,33 @@
         "kind": "quantity-to-unit-map",
         "note": "Each measured quantity in aviation against the unit it is expressed in, with the two split cases marked. Deliberately not a conversion figure: no quantity appears twice in two units side by side.",
         "elements": [
-          { "quantity": "altitude and flight levels", "unit": "ft", "exception": "China assigns metric levels" },
-          { "quantity": "horizontal distance", "unit": "NM" },
-          { "quantity": "airspeed and wind", "unit": "kt" },
-          { "quantity": "runway visual range and cloud base reporting", "unit": "m" },
-          { "quantity": "altimeter setting", "unit": "hPa", "exception": "inHg in the United States and a few others" },
-          { "quantity": "fuel and payload", "unit": "kg", "exception": "operator dependent" }
+          {
+            "quantity": "altitude and flight levels",
+            "unit": "ft",
+            "exception": "China assigns metric levels"
+          },
+          {
+            "quantity": "horizontal distance",
+            "unit": "NM"
+          },
+          {
+            "quantity": "airspeed and wind",
+            "unit": "kt"
+          },
+          {
+            "quantity": "runway visual range and cloud base reporting",
+            "unit": "m"
+          },
+          {
+            "quantity": "altimeter setting",
+            "unit": "hPa",
+            "exception": "inHg in the United States and a few others"
+          },
+          {
+            "quantity": "fuel and payload",
+            "unit": "kg",
+            "exception": "operator dependent"
+          }
         ]
       }
     },
@@ -230,60 +325,109 @@
       "type": "drill",
       "id": "altitude.d1",
       "question": "The base of the cumulus on an ordinary Florida summer afternoon.",
-      "answer": { "value": 4000, "unit": "ft" },
-      "references": ["altitude.pattern-altitude", "altitude.cabin-max"]
+      "answer": {
+        "value": 4000,
+        "unit": "ft"
+      },
+      "references": [
+        "altitude.pattern-altitude",
+        "altitude.cabin-max"
+      ]
     },
     {
       "type": "drill",
       "id": "altitude.d2",
       "question": "A sensible cruise altitude for a Cessna 172 on a 150 NM cross country.",
-      "answer": { "value": 6500, "unit": "ft" },
-      "references": ["altitude.pattern-altitude", "altitude.cabin-max"]
+      "answer": {
+        "value": 6500,
+        "unit": "ft"
+      },
+      "references": [
+        "altitude.pattern-altitude",
+        "altitude.cabin-max"
+      ]
     },
     {
       "type": "drill",
       "id": "altitude.d3",
       "question": "The field elevation at Denver International.",
-      "answer": { "value": 5434, "unit": "ft" },
-      "references": ["altitude.pattern-altitude", "altitude.cabin-max"]
+      "answer": {
+        "value": 5434,
+        "unit": "ft"
+      },
+      "references": [
+        "altitude.pattern-altitude",
+        "altitude.cabin-max"
+      ]
     },
     {
       "type": "drill",
       "id": "altitude.d4",
       "question": "The cruising level of a Boeing 737 on a two hour domestic sector.",
-      "answer": { "value": 37000, "unit": "ft" },
-      "references": ["altitude.rvsm-floor", "altitude.rvsm-ceiling"]
+      "answer": {
+        "value": 37000,
+        "unit": "ft"
+      },
+      "references": [
+        "altitude.rvsm-floor",
+        "altitude.rvsm-ceiling"
+      ]
     },
     {
       "type": "drill",
       "id": "altitude.d5",
       "question": "The altitude at which the standard atmosphere reaches 0 °C.",
-      "answer": { "value": 2308, "unit": "m" },
-      "references": ["altitude.pattern-altitude", "altitude.cabin-max"]
+      "answer": {
+        "value": 2308,
+        "unit": "m"
+      },
+      "references": [
+        "altitude.pattern-altitude",
+        "altitude.cabin-max"
+      ]
     },
     {
       "type": "drill",
       "id": "altitude.d6",
       "question": "The height of the tropopause over the equator.",
-      "answer": { "value": 17000, "unit": "m" },
+      "answer": {
+        "value": 17000,
+        "unit": "m"
+      },
       "references": [
         "altitude.tropopause-isa",
-        { "label": "the top of the ISA isothermal layer", "value": 20000, "unit": "m" }
+        {
+          "label": "the top of the ISA isothermal layer",
+          "value": 20000,
+          "unit": "m"
+        }
       ]
     },
     {
       "type": "drill",
       "id": "altitude.d7",
       "question": "The reported base of an overcast on a rainy Florida morning.",
-      "answer": { "value": 1500, "unit": "ft" },
-      "references": ["altitude.pattern-altitude", "altitude.cabin-max"]
+      "answer": {
+        "value": 1500,
+        "unit": "ft"
+      },
+      "references": [
+        "altitude.pattern-altitude",
+        "altitude.cabin-max"
+      ]
     },
     {
       "type": "drill",
       "id": "altitude.d8",
       "question": "FL240, given in metres.",
-      "answer": { "value": 7315, "unit": "m" },
-      "references": ["altitude.cabin-max", "altitude.everest"]
+      "answer": {
+        "value": 7315,
+        "unit": "m"
+      },
+      "references": [
+        "altitude.cabin-max",
+        "altitude.everest"
+      ]
     }
   ]
 }

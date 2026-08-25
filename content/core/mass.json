@@ -1,0 +1,320 @@
+{
+  "id": "mass",
+  "tier": "core",
+  "title": "Mass",
+  "estimatedMinutes": 58,
+  "objectives": [
+    "Judge the mass of anything you can pick up to within 20%, without a scale and without lifting it twice.",
+    "Say which of two similar-sized objects is heavier from what they are made of, and by roughly how much.",
+    "Give the mass of your own loaded school bag from your own measurement, and say what fraction of you that is."
+  ],
+  "summary": "Mass is the unit where your eyes are least useful and your hands are most useful, because two objects of the same size can differ in mass by a factor of twenty depending on what they are made of. The anchors that carry a beginner are the ones with a published figure behind them: a five-cent piece at exactly 5 g, a tennis ball between 56 and 59 g, a size 7 basketball between 567 and 650 g, a litre of water at very close to 1 kg. Above that the useful references are the ones the world has standardised for the sake of the people who lift them, the 23 kg checked bag above all, which is a figure about human backs rather than about luggage. The technique to practise is bracketing: name something lighter and something heavier that you are sure about, then narrow the gap. The trap to avoid is assuming a litre of anything is a kilogram. It is true for water, near enough for milk, and badly wrong for cooking oil, petrol and honey.",
+  "furtherReading": [
+    "United States Mint, Coin Specifications, published at usmint.gov. Every circulating coin's mass is given to the milligram, which makes them the most precisely known objects in most people's pockets.",
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019, section 2.3.1 on the kilogram and the 2019 redefinition.",
+    "Terry Quinn, From Artefacts to Atoms: The BIPM and the Search for Ultimate Measurement Standards (2011), on the century the world's mass scale spent resting on one cylinder.",
+    "International Tennis Federation, Rules of Tennis, Appendix I, which specifies ball mass between 56.0 and 59.4 g.",
+    "FIBA Official Basketball Rules, Basketball Equipment, on the size 7 ball at 567 to 650 g."
+  ],
+  "glossary": [
+    { "term": "Mass", "symbol": "kg", "definition": "How much matter something contains. Unchanged by where it is; a scale in an aircraft reads the same mass as a scale on the ground." },
+    { "term": "Weight", "symbol": "N", "definition": "The force gravity exerts on a mass. Measured in newtons, not kilograms, though almost nobody says so outside a physics classroom." },
+    { "term": "Gram", "symbol": "g", "definition": "A thousandth of a kilogram. A paperclip, a banknote, a fifth of a coin." },
+    { "term": "Tonne", "symbol": "t", "definition": "A thousand kilograms. A cubic metre of water, or roughly two thirds of a small car." },
+    { "term": "Density", "symbol": "", "definition": "Mass divided by volume. The number that explains why a bag of feathers and a bag of sand behave differently." },
+    { "term": "Net mass", "symbol": "", "definition": "The contents alone, with the packaging excluded. What a food label states." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "mass.water-and-the-prefix",
+      "title": "The only base unit with a prefix in its name",
+      "estimatedMinutes": 7,
+      "prose": "Every other base unit is a bare word. Metre. Second. Kelvin. The unit of mass is the kilogram, which has a thousand built into the name, and that is not tidy at all. A milligram is a millionth of a kilogram, which means the prefix on the base unit and the prefix you are adding have to be reconciled every time anybody writes the definition down.\n\nIt happened because the original unit was the gram, defined in 1795 as the mass of a cubic centimetre of pure water at the melting point of ice. A cubic centimetre is about the size of a sugar cube, and a standard that small could not be made or compared accurately with the balances available. So four years later the physical standard was cast at a thousand times the size, from water at its point of maximum density rather than at melting point, and the kilogram was what got deposited in the archives.\n\nThe name was never fixed afterwards. Two centuries later the base unit of mass still carries a prefix, and the 2019 redefinition did not touch it, because renaming it now would break every document ever written.\n\nWhat you should take from this is the water relationship, which survives the mess and is the single most useful fact in this unit. A litre of water is a kilogram. A millilitre of water is a gram. A cubic metre of water is a tonne.\n\nThose are not exact any more. Water at 20 degrees is 998 g to the litre rather than 1000, and the litre stopped being defined by water in 1964. But they are within a fifth of a percent, which is far better than you will ever estimate, and the chain from a length you can see to a mass you cannot is worth more than the rounding costs.\n\nYou will use it constantly. A full kettle is about one and a half litres, so about one and a half kilograms of water plus the kettle. A bathtub holds something near 150 litres, so a filled bath is around 150 kg of water sitting on your floor, which is why floors are built the way they are."
+      ,
+      "visual": "mass.water-chain",
+      "visualSpec": {
+        "kind": "nested-volumes",
+        "note": "The same relationship at three scales, each drawn at true relative volume: a cubic centimetre, a litre cube, a cubic metre. Each labelled with its volume and the mass of water it holds. The point is that one relationship spans a factor of a million without changing shape.",
+        "elements": [
+          { "label": "1 cm cube", "detail": "1 mL of water, 1 g" },
+          { "label": "1 dm cube", "detail": "1 L of water, 1 kg" },
+          { "label": "1 m cube", "detail": "1000 L of water, 1 t" }
+        ],
+        "monospaceValues": ["1 g", "1 kg", "1 t"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "mass.density",
+      "title": "Why your eyes are the wrong instrument",
+      "estimatedMinutes": 7,
+      "prose": "Two objects the same size. One is pine, one is steel. The steel one is about sixteen times heavier, and nothing about looking at them tells you that.\n\nThis is what makes mass harder than length. With length, what you see is what you are judging. With mass, what you see is the volume, and the mass is the volume multiplied by a property of the material that your eyes have no access to at all.\n\nSo the working method has two steps rather than one. Judge the volume, which you already know how to do. Then multiply by a density you carry in memory.\n\nThe list worth carrying is short, and it is written against water at 1000 kg per cubic metre so the ratios are easy to hold:\n\nDry softwood, roughly half of water. Ice, just under water, which is why it floats and why the part above the surface is the small part. Water, 1000. Concrete, about two and a half times water. Aluminium, about two and three quarter times. Steel, about eight times. Lead, about eleven times.\n\nThat is enough for almost everything. A concrete paving slab a metre square and 50 mm thick is 0.05 cubic metres, times 2400, which is about 120 kg, and now you know why two people carry it.\n\nThe fact worth stopping on is aluminium against steel. Aluminium is a bit less than three times water and steel is about eight, so an aluminium part is roughly a third the mass of the same part in steel. That ratio is the entire reason aircraft are built out of it, and it is why a light aircraft you can push by hand on a level apron has a structure that would be immovable in steel.\n\nOne caution about wood, because it is the material people misjudge most. Density varies enormously by species and by how wet it is: balsa is around 150 kg per cubic metre and lignum vitae is over 1200, so it sinks. Wood is not a material with a density. It is a category."
+      ,
+      "visual": "mass.density-strip",
+      "visualSpec": {
+        "kind": "equal-volume-comparison",
+        "note": "One volume, drawn once at a fixed size, repeated across a row with a different material each time and the resulting mass beside it. The volume never changes across the row, which is the whole content of the drawing: only the number under it moves.",
+        "elements": [
+          { "label": "pine", "detail": "about 500 kg per cubic metre" },
+          { "label": "ice", "detail": "917 kg per cubic metre, with the flotation line marked" },
+          { "label": "water", "detail": "1000 kg per cubic metre, the reference" },
+          { "label": "concrete", "detail": "about 2400" },
+          { "label": "aluminium", "detail": "2700" },
+          { "label": "steel", "detail": "7850" },
+          { "label": "lead", "detail": "11340" }
+        ],
+        "monospaceValues": ["500", "917", "1000", "2400", "2700", "7850", "11340"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "mass.litre-trap",
+      "title": "A litre of anything is not a kilogram",
+      "estimatedMinutes": 6,
+      "prose": "The water relationship is so useful that people over-extend it, and the over-extension is one of the more expensive mistakes available in this unit.\n\nA litre of water is a kilogram. A litre of milk is about 1.03 kg, which is close enough that nobody is harmed. A litre of cooking oil is about 0.92 kg. A litre of petrol is about 0.75 kg. A litre of honey is about 1.4 kg.\n\nSo across the liquids in an ordinary kitchen the relationship is already out by nearly a factor of two at the ends, and the error is not random. Almost everything you pour is lighter than water except the sugary things, which are heavier.\n\nThis matters far beyond a kitchen and you will meet it again properly in the aviation tier. Fuel is bought and pumped by volume and it is loaded and balanced by mass, and the number connecting them moves with temperature. Treating a nominal density as a fixed constant is precisely the mistake that unit is built to train against, and it is worth meeting the idea here first, on cooking oil, where getting it wrong costs nothing.\n\nThe useful habit is to ask what the substance is before reaching for the water figure. Water and things that are mostly water, which includes milk, juice, soup, and a person, sit close enough to 1 kg per litre to use directly. Anything oily is lighter. Anything syrupy is heavier. Anything with air whipped into it, cream, bread dough, foam, is much lighter and the water figure is not even the right starting point."
+      ,
+      "visual": "mass.litre-spread",
+      "visualSpec": {
+        "kind": "deviation-scale",
+        "note": "One litre drawn once, with each liquid's mass plotted against the 1 kg line so the spread either side is visible as a distance rather than as a table of figures. Water sits on the line and is drawn as the reference rather than as another entry.",
+        "elements": [
+          { "label": "petrol", "detail": "about 0.75 kg per litre" },
+          { "label": "cooking oil", "detail": "about 0.92" },
+          { "label": "water", "detail": "1.00, drawn as the reference line" },
+          { "label": "milk", "detail": "about 1.03" },
+          { "label": "honey", "detail": "about 1.4" }
+        ],
+        "monospaceValues": ["0.75 kg", "0.92 kg", "1.00 kg", "1.03 kg", "1.4 kg"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "mass.human-limits",
+      "title": "The round numbers are about people, not about things",
+      "estimatedMinutes": 6,
+      "prose": "A checked bag is limited to 23 kg on most airlines in the world. It is a strikingly specific number and it has nothing to do with aircraft.\n\nIt is about the backs of the people who load them. Baggage handlers lift bags one after another, at awkward angles, inside a cargo hold they cannot stand up in, and national workplace rules on manual handling put limits on what a person can be asked to lift repeatedly in those conditions. The airlines converged on 23 kg as the figure that keeps a bag inside those limits, and the number then travelled around the world with the industry.\n\nOnce you see that pattern you find it everywhere. A sack of cement is sized so one person can move it. A crate of drinks is sized so one person can carry it up stairs. The upper limit on almost every object designed to be handled is a statement about human bodies rather than about the contents.\n\nThat makes those figures unusually good anchors, because they cluster. Objects meant for one person to lift repeatedly land between about 15 and 25 kg. Objects meant for one person to lift occasionally go to about 40. Above that the world assumes two people or a machine, and you can read that assumption off the object itself: if it has handles on two ends, somebody decided it was too heavy for one.\n\nThe guidance on school bags runs the same way and is worth acting on. Paediatric advice is that a loaded bag should stay under about 10 to 20% of the person carrying it, which for most people your age is somewhere between 6 and 12 kg. One of the tasks at the end of this unit is to weigh yours. Most people are surprised, and the surprise is the useful part, because it means your sense of what a kilogram feels like on your shoulders is out."
+      ,
+      "visual": "mass.handling-bands",
+      "visualSpec": {
+        "kind": "range-band",
+        "note": "A vertical mass scale from 1 kg to 100 kg with the human handling bands shaded across it and everyday objects placed at their true value. The bands are the subject; the objects are there to show the clustering.",
+        "elements": [
+          { "label": "one hand, repeatedly", "detail": "up to about 5 kg" },
+          { "label": "two hands, repeatedly", "detail": "about 15 to 25 kg, with the checked bag limit marked inside it" },
+          { "label": "one person, occasionally", "detail": "up to about 40 kg" },
+          { "label": "two people or a machine", "detail": "above about 40 kg" },
+          { "label": "objects", "detail": "school bag, checked bag, sack of cement, washing machine, placed at their values" }
+        ],
+        "monospaceValues": ["5 kg", "23 kg", "40 kg", "78 kg"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "mass.anchors-hand",
+      "title": "Things you can hold",
+      "estimatedMinutes": 6,
+      "intro": "Four references you can put in your hand today, three of them specified to the milligram by an organisation that had to write the number down. A coin is the most precisely known object most people own.",
+      "anchors": [
+        {
+          "id": "nickel",
+          "label": "Five-cent piece",
+          "value": 5,
+          "unit": "g",
+          "note": "Exactly 5 g by specification, which makes it the best small reference in existence: you can carry it, and you can put five of them on a kitchen scale to check the scale rather than the coins.",
+          "source": "United States Mint, Coin Specifications: five-cent piece, mass 5.000 g, 75% copper and 25% nickel."
+        },
+        {
+          "id": "tennis-ball",
+          "label": "Tennis ball",
+          "value": 58,
+          "unit": "g",
+          "note": "Specified as a range rather than a figure, and the range is narrow. Useful because the size is familiar enough that it doubles as a volume reference.",
+          "source": "International Tennis Federation, Rules of Tennis, Appendix I: mass between 56.0 and 59.4 g."
+        },
+        {
+          "id": "basketball",
+          "label": "Basketball, size 7",
+          "value": 0.62,
+          "unit": "kg",
+          "note": "The size 7 ball is the men's competition ball and the one in most gyms. Size 6 is lighter at 510 to 567 g, so check which one you are holding before using it as a reference.",
+          "source": "FIBA Official Basketball Rules, Basketball Equipment: size 7 ball, mass 567 to 650 g, circumference 749 to 780 mm."
+        },
+        {
+          "id": "water-litre",
+          "label": "A litre of water",
+          "value": 1,
+          "unit": "kg",
+          "note": "The anchor that connects this unit to volume. At 20 degrees it is 998 g rather than 1000, which is a fifth of a percent and beneath anything you will estimate. Do not extend it to other liquids.",
+          "source": "Water density 998.2 kg per cubic metre at 20 degrees Celsius, 999.97 at maximum density. The 1 kg figure is the relationship the 1795 definition of the gram established."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "mass.anchors-lift",
+      "title": "Things you lift, and things you do not",
+      "estimatedMinutes": 6,
+      "intro": "Four references spanning from a school bag to a car. Two of them are limits somebody set deliberately, which makes them steadier than any average.",
+      "anchors": [
+        {
+          "id": "school-bag",
+          "label": "Loaded school bag",
+          "value": 6,
+          "unit": "kg",
+          "note": "This one is yours to verify rather than to accept. The figure is the bottom of the recommended band for a person of about 60 kg. Weigh your own; the point of the anchor is the number you find, not this one.",
+          "source": "American Academy of Pediatrics guidance that a loaded backpack should not exceed 10 to 20% of the carrier's body mass. For a 60 kg student that is 6 to 12 kg."
+        },
+        {
+          "id": "checked-bag",
+          "label": "Checked bag, standard allowance",
+          "value": 23,
+          "unit": "kg",
+          "note": "A figure about the people who load bags rather than about aircraft. It is nearly universal across carriers, which makes it one of the most widely shared mass references in the world.",
+          "source": "IATA and the published allowances of most scheduled carriers: 23 kg per checked bag in economy. The figure derives from national manual handling limits for baggage handlers."
+        },
+        {
+          "id": "washing-machine",
+          "label": "Front-loading washing machine",
+          "value": 78,
+          "unit": "kg",
+          "note": "Heavy for its size because of the concrete counterweight bolted inside it, which is there to stop it walking across the floor when the drum spins. A good reminder that mass lives in the material, not the outline.",
+          "source": "Manufacturer specifications for full-size front-loading domestic machines, which run 70 to 90 kg unloaded. Whirlpool and LG published figures both sit near 78 kg."
+        },
+        {
+          "id": "sedan",
+          "label": "Mid-size sedan, unloaded",
+          "value": 1350,
+          "unit": "kg",
+          "note": "Sedans cluster as tightly in mass as they do in length. Add roughly 75 kg per person and whatever is in the boot before using it for anything that matters.",
+          "source": "Honda Civic sedan, eleventh generation, manufacturer curb mass 1338 kg. Toyota Corolla sedan 1315 kg bounds the same band from below."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "mass.bracketing",
+      "title": "Bracketing",
+      "estimatedMinutes": 8,
+      "strategy": "bracketing",
+      "prose": "Bracketing is naming something you are certain is lighter and something you are certain is heavier, then closing the gap until the two nearly meet. It is the technique to reach for when you have no idea, which with mass is most of the time.\n\nThe reason it works is that people are far better at comparing than at valuing. Asked what a cat weighs, most people freeze. Asked whether a cat is heavier than a basketball, everyone answers instantly and correctly. Bracketing turns the question you cannot answer into a sequence of questions you can.\n\nThe discipline is to make each bracket honest. If you are not sure the object is heavier than your lower bound, the bound is wrong and you must move it down. A bracket you are only fairly confident about will collapse in the wrong direction and take the estimate with it.",
+      "workedExample": {
+        "setup": "Somebody hands you a full 2 litre bottle of soft drink and asks what it weighs.",
+        "steps": [
+          "Start wide and certain. Heavier than a basketball, which is 0.62 kg. Lighter than a loaded school bag, which is around 6 kg. That bracket is a factor of ten across and you are sure of both ends.",
+          "Close from the top. Would you rather carry this bottle or your school bag? The bag, comfortably. So the bottle is well under 6, call it under 3.",
+          "Close from the bottom. It is obviously more than one basketball. Two basketballs, about 1.2 kg? Still feels light. So above 1.2.",
+          "Now use what you know rather than what you feel. It holds 2 litres, and the contents are mostly water, so the contents alone are close to 2 kg. The bottle itself is a few tens of grams.",
+          "Check that against the bracket. 2.1 kg sits between 1.2 and 3, which is where the comparisons put it."
+        ],
+        "result": "About 2.1 kg. The bracket got you to the right decade and the water relationship supplied the digit. That is the usual division of labour: comparison finds the range, and a known relationship finds the value inside it."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "mass.unit-iteration",
+      "title": "Unit iteration",
+      "estimatedMinutes": 7,
+      "strategy": "unit-iteration",
+      "prose": "Unit iteration is counting a known mass over and over until you have covered the thing you are judging. Where chunking lays a length along a length, this stacks a mass onto a mass.\n\nIt is the right technique when the object is made of a single obvious material or is clearly composed of parts you know. It is the wrong technique when the object is a mixture of a dense thing and a light thing, because you will count the volume and miss the mass, which is the failure the density lesson describes.\n\nThe count has to stay small for the same reason it does with length. If your chosen unit needs you to count past about ten, pick a bigger one.",
+      "workedExample": {
+        "setup": "A crate of twelve half-litre water bottles, the kind sold shrink-wrapped.",
+        "steps": [
+          "Pick the unit. One half-litre bottle of water: half a litre of water is 0.5 kg, plus a bottle of a few tens of grams. Call it 0.52 kg.",
+          "Count them. Twelve, which is on the edge of too many, so count in threes: four groups of three.",
+          "One group of three is about 1.6 kg. Four of those is about 6.4 kg.",
+          "Add what you left out. The shrink wrap and the tray are light, under 100 g, which is inside the rounding you have already done."
+        ],
+        "result": "About 6.5 kg, which is the same as a school bag and is why a crate of water is genuinely awkward to carry up stairs. Notice that the count never touched the plastic: the mass is the water, and the packaging is noise."
+      }
+    },
+    {
+      "type": "band",
+      "id": "mass.carry-bands",
+      "title": "Can you carry it",
+      "estimatedMinutes": 5,
+      "question": "Mass questions in real life are almost never numeric. Nobody asks how many kilograms the box is; they ask whether you can get it up the stairs on your own. Sort each object into the band that describes what handling it takes.",
+      "bands": [
+        {
+          "label": "One hand, all day",
+          "range": "under about 2 kg",
+          "guidance": "A laptop, a full drink bottle, a hardback book. You stop noticing it. This is the band most objects designed to be held continuously are kept inside."
+        },
+        {
+          "label": "Two hands, or one hand briefly",
+          "range": "about 2 to 10 kg",
+          "guidance": "A school bag, a cat, a crate of drinks. Carryable across a room without thinking and unpleasant across a car park."
+        },
+        {
+          "label": "One person, deliberately",
+          "range": "about 10 to 25 kg",
+          "guidance": "A checked bag, a sack of cement, a small child. You lift with your legs and you plan where you are putting it down. The world caps most single-person objects at the top of this band."
+        },
+        {
+          "label": "Two people or a machine",
+          "range": "over about 25 to 40 kg",
+          "guidance": "A washing machine, a full water container, a motorcycle. Handles on both ends are the designer telling you which band the object belongs to."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "mass.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The mass questions from this unit with the machinery switched off. Nothing here moves a review date or counts towards the unit being done, and nothing is written down. Mass is the unit where most people need the most repetitions before the numbers start arriving on their own, and this is the place to take them."
+    },
+    {
+      "type": "field",
+      "id": "mass.weigh-your-bag",
+      "title": "Weigh your school bag",
+      "estimatedMinutes": 10,
+      "task": "Before you weigh it, write down what you think it is. Then stand on a bathroom scale holding the bag, stand on it again without the bag, and subtract. Do this on a day the bag is loaded normally rather than on a light day. Then work out what fraction of your own mass it is. The guidance is that a loaded bag should stay under about 10 to 20% of you, and most people find theirs is heavier than they guessed and closer to the top of that band than they expected.",
+      "report": "Enter your estimate and the measured mass, both in kilograms, and your own mass. The course records the direction of the miss, because with mass almost everyone misses the same way."
+    },
+    {
+      "type": "field",
+      "id": "mass.kitchen-scale",
+      "title": "Check five things against a kitchen scale",
+      "estimatedMinutes": 20,
+      "task": "Pick five objects that fit on a kitchen scale and that are made of different materials: something metal, something plastic, something wooden, something full of water, something full of air. Write your estimate for each one, then weigh all five. Keep the sheet. What you are looking for is not how close you were, it is whether your misses have a pattern by material, because they almost certainly do and that pattern is exactly the density intuition this unit is trying to install.",
+      "report": "Enter the five estimates and the five measured masses in grams, and name the material of each. The course records where the misses cluster."
+    },
+    {
+      "type": "drill",
+      "id": "mass.d1",
+      "question": "A smartphone, on its own with no case.",
+      "answer": { "value": 190, "unit": "g" },
+      "references": ["mass.tennis-ball", "mass.basketball"]
+    },
+    {
+      "type": "drill",
+      "id": "mass.d2",
+      "question": "A laptop of the size you would carry to school.",
+      "answer": { "value": 1.6, "unit": "kg" },
+      "references": ["mass.water-litre", "mass.school-bag"]
+    },
+    {
+      "type": "drill",
+      "id": "mass.d3",
+      "question": "A domestic cat, fully grown and in normal condition.",
+      "answer": { "value": 4.5, "unit": "kg" },
+      "references": ["mass.water-litre", "mass.school-bag"]
+    },
+    {
+      "type": "drill",
+      "id": "mass.d4",
+      "question": "An adult bicycle of the ordinary sort, not a racing frame.",
+      "answer": { "value": 12, "unit": "kg" },
+      "references": ["mass.school-bag", "mass.checked-bag"]
+    },
+    {
+      "type": "drill",
+      "id": "mass.d5",
+      "question": "A concrete paving slab, one metre square and 50 mm thick.",
+      "answer": { "value": 120, "unit": "kg" },
+      "references": ["mass.washing-machine", "mass.sedan"]
+    }
+  ]
+}

@@ -11,7 +11,12 @@
       "title": "Core",
       "units": [
         "length",
-        "temperature"
+        "mass",
+        "volume",
+        "temperature",
+        "speed",
+        "area",
+        "human-scale"
       ]
     },
     "aviation": {

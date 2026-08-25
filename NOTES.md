@@ -620,6 +620,80 @@ seventeen more units: never end a sentence with the word "in".
 copy, which rules out "order of magnitude" and "in order to" throughout the teaching content.
 "Factor of ten" and "step of the ladder" carry the first, and the second is always removable.
 
+## Step 10, stage 2: the rest of the core tier
+
+Five units written: `mass`, `volume`, `speed`, `area`, `human-scale`. The tier is now the
+seven units BUILD.md section 6 specifies and the audit passes on it.
+
+**The per-unit shape settled at four explain, two strategy, one exploration, two anchor
+lessons, one band, two field tasks and five drills.** Seventeen lessons, seven teaching against
+five practice. The shape came out of the audit rather than out of taste: the three units that
+existed ran 43% and 33% teaching, so every new unit has to run a surplus to pull the course
+above half. Five drills against eight anchors is enough to cover a unit's references without
+the tier tipping back into a drilling app.
+
+**Only the sandbox is claimable by an arbitrary unit.** Of the five explorations, the scale
+traveller and the chunking demonstrator draw lengths, the temperature scrubber is one unit's
+own, and the prefix ladder belongs to the foundation. So a new unit claims the sandbox, and
+`human-scale` also claims the scale traveller because a person is a length. This is a real
+constraint on the teaching count and it is why the explain segments carry the surplus.
+
+**Drill references must live in the unit that uses them.** `tools/validate-content.mjs`
+resolves a reference against every anchor in the course, but `buildDrill` in `js/content.js`
+resolves it against the unit's own anchor map only. A cross-unit reference therefore passes the
+check and throws at runtime. Nothing exercised this before because all three existing units
+happened to stay local. Worth fixing properly one day; for now every drill brackets against its
+own unit and the aviation and extended units follow the same rule.
+
+**A drill's answer and both its references must share one decimal family.** `toBaseUnit` splits
+a prefix off a bare symbol, so `kg` and `g` are one family and `t` is its own. A reference
+written in tonnes against an answer in kilograms resolves to a base value a thousand times
+wrong, silently, because nothing in the pipeline compares families. So mass drills stay on the
+`g` ladder and tonnes appear in prose and anchors only. Area is worse and is covered below.
+
+**Two defects in `js/ranges.js`, both found by writing content rather than by reading code.**
+
+The first: `decadeChips` labelled every chip on the family's base symbol, so a mass unit offered
+"10000 to 100000 g" where it meant 10 to 100 kg. Chips now pick the rung of the ladder that
+keeps their own numbers between 1 and 1000, and `toBase` carries the factor, so the value the
+control reports is unchanged. Only the prefixes that step by a thousand are used: a chip reading
+"10 to 100 dag" would be correct and nobody would say it.
+
+The second, and the worse of the two: the loop collecting decades stopped at the chip budget
+before the slice that was supposed to do the trimming, so a span wider than four decades lost
+its **top** rather than its bottom. An area unit running from a mattress to a supermarket floor
+offered a highest range of 1000 and a 4000 m² answer could not be dialled at all. The comment
+above the slice already described the intended behaviour; the loop simply did not implement it.
+
+`tests/ranges.spec.js` is new and pins both, plus the cases that must not change: a symbol off
+the decimal ladder keeps its own name, and the named length chips are untouched.
+
+**Squared symbols are not on the prefix ladder and must never be put on it.** A km² is a million
+m², not a thousand, because the prefix applies to both dimensions. So `m²` stays out of
+`BARE_UNITS`, area chips keep the base symbol, and every area drill is written in `m²`
+throughout. The hectare and the square kilometre exist as anchors, for the map and for the
+prose, and are never used as drill references.
+
+**`t` must not be added to `BARE_UNITS` either, for an unrelated reason.** `kt` is knots and the
+aviation tier uses it. Adding the tonne would make `kt` parse as kilo-tonnes.
+
+**Two content rules shaped the prose more than any style guide would.** The imperial scan fires
+on `in.`, which catches every sentence ending in the word "in", and it fires on "foot" in "on
+foot". The banned vocabulary rule catches "calibrated" and "order", which rules out both "order
+of magnitude" and "in order to". Eleven findings across the five units, all of them prose about
+the metric system with no imperial content whatsoever. The rules are right to be blunt and the
+fix each time was to rewrite the sentence.
+
+**The glossary carries feet, and that is correct.** The aviation tier is exempt under section 3
+rule 5, its glossary entries define flight levels and altitude in the units the tier teaches,
+and suppressing them would leave the glossary incomplete for the tier that most needs it. The
+spec in `tests/foundation.spec.js` scans only the entries that non-aviation units introduce, and
+reads the aviation unit list out of the manifest rather than naming it.
+
+**`.claude/launch.json` is new.** It points the preview browser at `npm run serve`, which serves
+the site under `/gradation/` deliberately so the Pages subpath is what gets exercised rather
+than a domain root. Dev only, like everything else under `tools/` and `tests/`.
+
 ## Known gap at this stage
 
 **The teaching visuals do not exist.** BUILD.md step 9 asks for one inline SVG per `explain`

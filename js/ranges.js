@@ -98,14 +98,49 @@ function label(min, max, unit) {
   return `${readable(min)} to ${readable(max)} ${unit}`;
 }
 
+/* The prefixes a chip may be written in, largest first. Only the ones that step
+ * by a thousand, which is what keeps a chip's own numbers between 1 and 1000
+ * however far up or down the ladder it sits. centi, deci, deca and hecto are
+ * left out on purpose: a chip reading "10 to 100 dag" is correct and nobody
+ * would say it. */
+const CHIP_PREFIXES = [
+  ['M', 1e6],
+  ['k', 1e3],
+  ['', 1],
+  ['m', 1e-3],
+  ['µ', 1e-6],
+];
+
+/* The prefix a chip starting at `min` base units should be written in, given
+ * the symbol underneath. A symbol that is not on the decimal ladder, `km/h` or
+ * `m²`, has no prefixed form that means what it looks like: prefixing a squared
+ * symbol scales by the square, and `km/h` is one token rather than a prefix on
+ * an hour. Those keep the base symbol and plain numbers. */
+function chipUnitFor(min, unit) {
+  if (!BARE_UNITS.has(unit)) return { symbol: unit, factor: 1 };
+  const found = CHIP_PREFIXES.find(([, factor]) => min >= factor) ?? CHIP_PREFIXES.at(-1);
+  return { symbol: `${found[0]}${unit}`, factor: found[1] };
+}
+
 /* Decade chips, one per factor of ten, for a family whose span the named
  * length chips cannot reach. The bracket is widened by a decade at each end so
- * that no answer sits against a stop. */
+ * that no answer sits against a stop.
+ *
+ * Each chip is written on the rung of the ladder that keeps its own numbers
+ * readable, so a mass drill offers "10 to 100 kg" rather than "10000 to 100000
+ * g". The dial still works in one family throughout; only the symbol the chip
+ * is labelled and dialled in moves, which is a decimal prefix move inside one
+ * unit and never a conversion. */
 function decadeChips(low, high, unit) {
   const bottom = Math.floor(Math.log10(low)) - 1;
   const top = Math.ceil(Math.log10(high));
   const decades = [];
-  for (let power = bottom; power < top && decades.length < MAX_CHIPS; power += 1) {
+  /* Every decade the span touches, and the trimming happens afterwards. An
+   * earlier version stopped this loop at the chip budget, which trimmed from
+   * the top instead of the bottom and left the largest answers with no chip
+   * that reached them: a span from a bed to a building plot offered a highest
+   * range of 1000 and an answer of 2500 could not be dialled at all. */
+  for (let power = bottom; power < top; power += 1) {
     decades.push(power);
   }
   /* A span narrower than a decade still needs something to dial. */
@@ -116,17 +151,19 @@ function decadeChips(low, high, unit) {
   const kept = decades.slice(-MAX_CHIPS);
 
   return kept.map((power) => {
-    const min = 10 ** power;
-    const max = 10 ** (power + 1);
+    const base = 10 ** power;
+    const { symbol, factor } = chipUnitFor(base, unit);
+    const min = base / factor;
+    const max = (10 ** (power + 1)) / factor;
     return {
       id: `decade-${power}`,
-      label: label(min, max, unit),
-      unit,
+      label: label(min, max, symbol),
+      unit: symbol,
       min,
       max,
       ticks: [1, 2, 3, 5, 7, 10].map((step) => step * min),
       decimals: min >= 10 ? 0 : min >= 1 ? 1 : 2,
-      toBase: (value) => value,
+      toBase: (value) => value * factor,
     };
   });
 }

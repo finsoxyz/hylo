@@ -75,7 +75,12 @@ const PRECACHE = [
   './content/foundation/no-conversion.json',
   './content/foundation/how-this-works.json',
   './content/core/length.json',
+  './content/core/mass.json',
+  './content/core/volume.json',
   './content/core/temperature.json',
+  './content/core/speed.json',
+  './content/core/area.json',
+  './content/core/human-scale.json',
   './content/aviation/altitude.json'
 ];
 /* precache:end */

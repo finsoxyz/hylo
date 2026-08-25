@@ -1,0 +1,343 @@
+{
+  "id": "human-scale",
+  "tier": "core",
+  "title": "Human scale",
+  "estimatedMinutes": 56,
+  "objectives": [
+    "Give your own height, mass, step, shoulder width and reach in metric, from your own measurements rather than from an average.",
+    "Judge another person's height to within 5 cm and their mass to within 10 kg, from across a room.",
+    "Use a part of your own body as a measuring instrument, knowing its figure and knowing its error."
+  ],
+  "summary": "This unit turns you into the instrument. Every other unit in the course gives you references you have to remember; this one gives you references you carry, and the whole point is that they are yours rather than a population average. A person's height in centimetres, their mass in kilograms, the length of their ordinary step, the width across their shoulders, how high they reach with a hand overhead: these are the five numbers that make every other estimate faster, because they are always present and always available for comparison. The population figures in this unit are here to be replaced. Mean adult height in the United States is about 175 cm for men and 161 cm for women, and mean adult mass is about 91 kg and 78 kg, which are higher than most people expect and higher than most of the world. Use those to judge strangers. Use your own measurements for everything else, because a body reference you inherited rather than measured will be wrong by more than the estimate you were trying to make.",
+  "furtherReading": [
+    "Centers for Disease Control and Prevention, National Health and Nutrition Examination Survey, Anthropometric Reference Data for Children and Adults. This is the source for United States height and mass figures and it is published with the percentile spread rather than only the mean.",
+    "US Army Anthropometric Survey (ANSUR II), 2012, public data set. Ninety-three body measurements on over six thousand people, and the best free source for any dimension the CDC does not publish.",
+    "Henry Dreyfuss Associates, The Measure of Man and Woman: Human Factors in Design. The standard reference for how body dimensions become the sizes of doors, seats and controls.",
+    "NCD Risk Factor Collaboration, published height trends by country and birth year. Useful for seeing how much a national average moves in a century, which is more than most people assume."
+  ],
+  "glossary": [
+    { "term": "Stature", "symbol": "cm", "definition": "Standing height, measured without shoes from the floor to the top of the head. The figure a medical record means by height." },
+    { "term": "Percentile", "symbol": "", "definition": "The share of a population below a given value. A 95th percentile height is the height 95 people in 100 are shorter than, and it is what doorways are designed against." },
+    { "term": "Anthropometry", "symbol": "", "definition": "The measurement of human bodies, and the discipline that decides how tall a door is and how wide a seat is." },
+    { "term": "Personal referent", "symbol": "", "definition": "A measurement carried on your own body and used as an instrument. Only useful once you have measured it rather than inherited it." },
+    { "term": "Span", "symbol": "cm", "definition": "The distance between the tips of the thumb and little finger with the hand spread. Roughly 20 cm on an adult, and highly variable." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "human-scale.buildings-are-people",
+      "title": "Every building you have been in is a statement about bodies",
+      "estimatedMinutes": 7,
+      "prose": "A door opening is 1981 mm of clear height. That is not a round number in any system, and it is not an accident either. It is a decision about how tall people are.\n\nSpecifically, it is a decision about the tall end. Designers do not build to the average, because a door at average height would strike half the population. They build to a high percentile, commonly the 95th, and then add clearance. A 95th percentile adult male in the United States stands about 188 cm, and once you allow for shoes, hair and walking rather than standing still, a shade under 2 m is where you land.\n\nRun that reasoning across a building and the whole thing decodes. A worktop is 900 mm because that is a comfortable height for a standing adult's hands. A chair seat is around 450 mm because that is roughly the height of the back of a knee. A handrail is around 900 mm because that is where a hand falls. A step riser is under 200 mm because a higher one is tiring and a lower one trips people. A ceiling is 2.4 m because a person needs headroom and because the lumber comes that length, and those two facts are not independent.\n\nThere is a reversal worth noticing here, and it changes how you use this unit. The dimensions of the built world are not arbitrary values you have to memorise. They are consequences of one set of numbers, and you carry that set with you.\n\nSo when you cannot remember whether a worktop is 90 cm or 110 cm, you do not need to remember. Stand at one and see where it meets you. If it is at your hip bone, it is around 90. That check works everywhere, it needs no equipment, and it is available in the middle of a conversation.\n\nThe deeper point is that this reasoning runs in both directions. Knowing your own dimensions lets you read a building. Knowing a building's standard dimensions lets you measure a person, or a dog, or a piece of furniture, against a door frame you can see."
+      ,
+      "visual": "human-scale.body-in-building",
+      "visualSpec": {
+        "kind": "figure-with-dimensions",
+        "note": "A standing figure at true scale beside a door opening, a worktop, a chair and a handrail, with dimension lines running between the body landmark and the built dimension it produced. Every line connects a body part to a building part; nothing is dimensioned in isolation.",
+        "elements": [
+          { "label": "door clear height", "detail": "1981 mm, dimensioned against 95th percentile stature plus clearance" },
+          { "label": "worktop", "detail": "900 mm, dimensioned against hip height" },
+          { "label": "chair seat", "detail": "450 mm, dimensioned against the back of the knee" },
+          { "label": "handrail", "detail": "900 mm, dimensioned against a hanging hand" },
+          { "label": "ceiling", "detail": "2.4 m, with the headroom above the figure shown" }
+        ],
+        "monospaceValues": ["1981 mm", "900 mm", "450 mm", "2.4 m"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "human-scale.your-own-numbers",
+      "title": "Five numbers to measure once and keep",
+      "estimatedMinutes": 7,
+      "prose": "There are five figures worth knowing about yourself to the centimetre. Measure them once and they work for the rest of your life, adjusted for growth while you are still doing it.\n\nYour height. Everyone thinks they know this and most people are carrying a figure from a school medical several years ago, which for a seventeen-year-old is likely to be out.\n\nYour step. Not a stride, not a demonstration pace, an ordinary walking step measured over twenty of them. Around 75 cm for most adults, and this is the one that varies most between people and the one you will use most often, because it turns any floor into a tape measure.\n\nYour shoulder width. Across the widest part, around 45 cm for many adults and a good deal more for a broad-shouldered one. This is the reference for gaps and doorways and it works because you can feel whether you fit without turning.\n\nYour hand span, thumb tip to little finger tip with the hand spread. Around 20 cm. This is the ruler you carry, and it is the one to use for anything on a table.\n\nYour reach, standing flat with one hand straight up. Around 220 cm for an adult male, and this is what tells you whether you can get something off the top shelf and roughly how high a ceiling is if you can touch it.\n\nThe reason to measure these rather than take the averages is worth stating plainly, because it is the difference between this unit working and not working. A body reference is used by physically comparing something against yourself, which means every error in the reference goes straight into the estimate with nothing to catch it. If you use 75 cm for a step that is really 68, every distance you ever pace comes out 10% long, consistently, for years.\n\nThe averages in this unit are for judging other people, where you have no choice. Your own numbers are for everything else."
+      ,
+      "visual": "human-scale.five-numbers",
+      "visualSpec": {
+        "kind": "figure-with-dimensions",
+        "note": "One figure, five dimension lines, and a blank beside each one where the learner writes their own measured value. The blanks are the point of the drawing: it is a form as much as an illustration, and the printed figures are shown greyed as the values being replaced.",
+        "elements": [
+          { "label": "stature", "detail": "floor to the top of the head, no shoes" },
+          { "label": "step", "detail": "heel to heel over twenty ordinary steps, divided" },
+          { "label": "shoulder width", "detail": "across the widest point" },
+          { "label": "hand span", "detail": "thumb tip to little finger tip, spread" },
+          { "label": "overhead reach", "detail": "floor to fingertips, one arm up, standing flat" }
+        ],
+        "monospaceValues": ["175 cm", "75 cm", "45 cm", "20 cm", "220 cm"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "human-scale.averages-that-surprise",
+      "title": "The population figures, and why they are higher than you think",
+      "estimatedMinutes": 6,
+      "prose": "Mean height for adult men in the United States is about 175 cm. For adult women it is about 161 cm. Those figures are stable and well measured, and they are roughly what people guess.\n\nThe mass figures are not what people guess. Mean mass for adult men in the United States is about 91 kg and for women about 78 kg, from the same national survey.\n\nMost people, told to picture an average adult, produce something ten to fifteen kilograms lighter than that. There are two reasons and both are worth understanding, because the same effects distort estimates in every unit.\n\nThe first is that the distribution is not symmetric. Mass has a floor and no ceiling: nobody is 20 kg below the mean and plenty of people are 40 kg above it. So the mean sits above the value you see most often, and your intuition is built on what you see most often rather than on an arithmetic mean.\n\nThe second is that these figures have moved. American adult mass has risen substantially over the last several decades while height has been roughly flat. Any intuition assembled from photographs, from a parent's generation, or from a textbook printed twenty years ago will be low.\n\nThere is also the point that these are American figures and the world is not America. Mean adult male mass across the world's population is meaningfully lower, and heights vary between countries by more than most people expect: the Netherlands runs several centimetres above the United States, and a number of countries in South and Southeast Asia run ten or more below.\n\nFor an aviation career this stops being trivia. Aircraft mass and balance calculations use standard passenger masses, those standard figures get revised upward when surveys show they have drifted, and an aircraft loaded against an out-of-date figure is loaded wrong. It is the same failure as an out-of-date anchor, at a scale where it matters."
+      ,
+      "visual": "human-scale.distribution",
+      "visualSpec": {
+        "kind": "distribution-pair",
+        "note": "Two distributions on one drawing: height, close to symmetric, and mass, visibly skewed with a long upper tail. The mean and the peak are marked separately on the mass curve, because the gap between them is the whole explanation for why people guess low.",
+        "elements": [
+          { "label": "adult height", "detail": "roughly symmetric, mean and peak marked at the same place, 175 cm and 161 cm shown as two curves" },
+          { "label": "adult mass", "detail": "skewed with a long upper tail, mean at 91 kg marked to the right of the peak" },
+          { "label": "the gap", "detail": "the distance between peak and mean on the mass curve, annotated as the reason intuition runs low" }
+        ],
+        "monospaceValues": ["175 cm", "161 cm", "91 kg", "78 kg"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "human-scale.body-rulers",
+      "title": "Using your body without being fooled by it",
+      "estimatedMinutes": 6,
+      "prose": "There is a caution attached to all of this, and it comes from the same research that recommends reference objects in the first place.\n\nComparing schoolchildren taught to estimate with mental reference objects against children taught to estimate with body parts as measuring units, the reference-object group performed better, and the gap was widest on objects that could not be touched. Body-part methods work when you can physically lay your hand against the thing. On anything across a room, across a field, or in the sky, they fail, because the technique depends on contact and contact is unavailable.\n\nSo the honest position is that your body is two different tools depending on distance.\n\nUp close, within arm's reach, it is a genuine instrument. Hand span against a table, forearm against a shelf, a step along a floor. Physical contact, real precision, better than any remembered figure.\n\nAt a distance it is a mental reference like any other. You do not hold your hand up against a building. You picture a person standing at the base of it and count how many would stack up. That works, and it works because you know how tall a person is, not because you have a body.\n\nThe failure mode to avoid is holding your thumb up at arm's length and comparing it to a distant object. This feels like measuring and is not. What your thumb covers depends entirely on how far away the object is, and if you knew that you would not need the thumb. It is a technique for artists establishing proportion within a drawing, where relative size is the whole question, and it does not transfer.\n\nSo: touch it and use your body. Cannot touch it and use a remembered person. Never mix the two."
+      ,
+      "visual": "human-scale.near-and-far",
+      "visualSpec": {
+        "kind": "two-case-comparison",
+        "note": "On one side, a hand physically against a table edge, dimension lines from the hand to the object, marked as contact. On the other, a figure drawn at the base of a building and stacked up its height as a count, marked as a mental reference. Between them, the thumb-at-arm's-length method drawn once with a cross through it and the reason shown: the same thumb covering two objects at different distances.",
+        "elements": [
+          { "label": "contact", "detail": "hand span laid along a table edge, counted" },
+          { "label": "no contact", "detail": "a 175 cm figure stacked up a building, counted" },
+          { "label": "the method that fails", "detail": "a thumb at arm's length covering a near object and a far one identically" }
+        ],
+        "monospaceValues": ["20 cm", "175 cm"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "human-scale.anchors-dimensions",
+      "title": "Body dimensions, for judging other people",
+      "estimatedMinutes": 6,
+      "intro": "Four population figures, all from published anthropometric surveys. These are the ones to use on a stranger across a room, where you cannot measure. For yourself, replace every one of them with your own figure from the tasks at the end of this unit.",
+      "anchors": [
+        {
+          "id": "adult-height-male",
+          "label": "Adult height, men, United States mean",
+          "value": 175,
+          "unit": "cm",
+          "note": "The mean, not the tall end. The 95th percentile is around 188 cm, which is the figure doors and ceilings are designed against, and the two get confused constantly.",
+          "source": "CDC National Health and Nutrition Examination Survey, Anthropometric Reference Data: mean stature for men aged 20 and over, 175.3 cm."
+        },
+        {
+          "id": "adult-height-female",
+          "label": "Adult height, women, United States mean",
+          "value": 161,
+          "unit": "cm",
+          "note": "About 14 cm below the figure for men, and the gap is remarkably consistent across countries even where the absolute heights differ by a decade of centimetres.",
+          "source": "CDC National Health and Nutrition Examination Survey, Anthropometric Reference Data: mean stature for women aged 20 and over, 161.3 cm."
+        },
+        {
+          "id": "shoulder-width",
+          "label": "Shoulder width, across the widest point",
+          "value": 46,
+          "unit": "cm",
+          "note": "The reference for whether you fit through a gap. Worth measuring your own, because the spread here is proportionally wider than for height and it is the dimension that decides whether you turn sideways.",
+          "source": "US Army ANSUR II anthropometric survey, bideltoid breadth: male mean 49.2 cm, female mean 43.7 cm. 46 cm sits between the two."
+        },
+        {
+          "id": "overhead-reach",
+          "label": "Overhead reach, standing flat",
+          "value": 220,
+          "unit": "cm",
+          "note": "Floor to fingertips with one arm straight up. This is the anchor that lets you measure a ceiling by reaching for it, and the reason a 2.4 m ceiling feels close but not oppressive.",
+          "source": "US Army ANSUR II anthropometric survey, overhead fingertip reach: male mean 224 cm, female mean 208 cm."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "human-scale.anchors-mass",
+      "title": "Body mass, across a life",
+      "estimatedMinutes": 6,
+      "intro": "Four mass figures spanning from a newborn to an adult. The adult figures are the ones people misjudge most, and the direction of the miss is almost always the same.",
+      "anchors": [
+        {
+          "id": "newborn",
+          "label": "Newborn baby",
+          "value": 3.4,
+          "unit": "kg",
+          "note": "One of the most widely known numbers in existence, because it gets announced. Useful as an anchor precisely because everybody already has it, and it sits at a scale nothing else in this set reaches.",
+          "source": "Mean birth mass at term in the United States is about 3.3 kg. WHO reference data gives a similar figure across populations, with the normal range 2.5 to 4.0 kg."
+        },
+        {
+          "id": "child-ten",
+          "label": "A ten-year-old child",
+          "value": 32,
+          "unit": "kg",
+          "note": "Close to the 50th percentile at that age. A useful mid anchor because it is roughly a third of an adult and gives you something between a bag and a person.",
+          "source": "CDC growth charts, 50th percentile mass at age 10: about 32 kg for both boys and girls, who diverge later."
+        },
+        {
+          "id": "adult-mass-female",
+          "label": "Adult mass, women, United States mean",
+          "value": 78,
+          "unit": "kg",
+          "note": "Higher than most people guess. The distribution has a long upper tail, so the mean sits well above the value you see most often, which is what your intuition is built from.",
+          "source": "CDC National Health and Nutrition Examination Survey 2015 to 2018: mean mass for women aged 20 and over, 77.5 kg."
+        },
+        {
+          "id": "adult-mass-male",
+          "label": "Adult mass, men, United States mean",
+          "value": 91,
+          "unit": "kg",
+          "note": "Also higher than most people guess, and rising over recent decades while height has stayed flat. Standard passenger mass figures used in aircraft loading get revised upward for exactly this reason.",
+          "source": "CDC National Health and Nutrition Examination Survey 2015 to 2018: mean mass for men aged 20 and over, 90.6 kg."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "human-scale.personal-referent",
+      "title": "Personal referent",
+      "estimatedMinutes": 8,
+      "strategy": "personal-referent",
+      "prose": "A personal referent is a measurement you carry on your body, used by physical comparison. It is the most reliable technique in this course within arm's reach and the least reliable outside it, and knowing which case you are in is most of the skill.\n\nThe referents worth having are the five in this unit, and the one that earns its keep daily is the step, because a floor is always available and a step turns it into a tape measure.\n\nThe rule is contact. If you can put the body part against the thing, the referent is an instrument. If you cannot, switch to picturing a whole person against it instead, and accept the precision you lose.",
+      "workedExample": {
+        "setup": "You are looking at a bookshelf in a shop and want to know whether it will fit the alcove at home, which you measured at 82 cm wide.",
+        "steps": [
+          "Use the referent that touches. Your hand span is 21 cm, measured, not assumed.",
+          "Lay it across the shelf. Four spans, and a little left over, maybe a quarter of a span.",
+          "Four and a quarter spans at 21 cm is about 89 cm.",
+          "Compare against the alcove: 89 is more than 82, so it does not fit, and by enough that it is not worth the trip.",
+          "Check whether the margin is inside your error. Your hand span measurement is good to about a centimetre, and four spans multiplies that to about four. The gap is 7 cm, which is outside your error, so the answer holds."
+        ],
+        "result": "About 89 cm, and it does not fit. That last step is what separates a usable estimate from a guess: knowing not just the number but how wrong it might be, and checking whether the decision depends on the difference."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "human-scale.unit-iteration",
+      "title": "Unit iteration",
+      "estimatedMinutes": 7,
+      "strategy": "unit-iteration",
+      "prose": "Unit iteration at human scale means stacking a person up the side of something you cannot touch. It is the technique that takes over the moment contact is impossible, and the person is a good unit because they are about 1.75 m tall, which divides usefully into most built things.\n\nThe reason it works better than judging the whole height at once is that people are poor at absolute judgements and good at counting. Nobody looks at a building and knows it is 14 m. Everybody can count how many people stack up its face, and if there is a real person standing at the base the count is close to reliable.\n\nWhen no person is present, use one you can imagine at a known place, or use a door, which is very close to 2 m and is present on almost every building.",
+      "workedExample": {
+        "setup": "You are at an airport fence looking at an aircraft on the apron and want to know how high the tail is.",
+        "steps": [
+          "Find a real person for scale. A member of the ground crew is walking under the tail, so use them at about 1.75 m.",
+          "Stack them up the tail fin. The person reaches roughly to the bottom of the fuselage door, which looks like about two people up. Continue: the fuselage is about another person and a half, and the fin above that is about four people.",
+          "That is roughly seven and a half people.",
+          "Seven and a half times 1.75 m is about 13 m.",
+          "Check against a known figure. A Boeing 737-800 has a tail height of 12.5 m, so the count landed within about 4%."
+        ],
+        "result": "About 13 m. The count was crude and the answer was good, which is the usual result and the reason this technique is worth the effort. Notice that a 20% error in the person's height would only have moved the answer by 20%, whereas guessing the height directly could easily have been out by a factor of two."
+      }
+    },
+    {
+      "type": "band",
+      "id": "human-scale.fit-bands",
+      "title": "Does it fit a person",
+      "estimatedMinutes": 5,
+      "question": "Almost every dimension in the built world exists because of a body. Sort each dimension into the band that says what it is for.",
+      "bands": [
+        {
+          "label": "Reach and grip",
+          "range": "about 20 to 100 cm from a standing hand",
+          "guidance": "Worktops, handles, light switches, handrails, controls. If a person has to touch it while standing, it lives here, and it is why these heights are so consistent between buildings."
+        },
+        {
+          "label": "Passage",
+          "range": "about 60 to 200 cm",
+          "guidance": "Doorways, corridors, aisles, gaps between furniture. Set by the widest and tallest people who need to get through rather than by the average, which is why they feel generous to most people."
+        },
+        {
+          "label": "Occupation",
+          "range": "about 2 to 3 m of height",
+          "guidance": "Ceilings, bunk clearances, vehicle interiors. Enough for a tall person to stand and not feel the roof. Below about 2.1 m a room feels wrong even to somebody short."
+        },
+        {
+          "label": "Beyond the body",
+          "range": "over about 3 m",
+          "guidance": "Building storeys, aircraft, trees, halls. Nothing here is set by a body and the only way to judge it is to count bodies against it."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "human-scale.explore-scale",
+      "explorer": "scale-traveller",
+      "title": "Where a person sits on the scale",
+      "estimatedMinutes": 6,
+      "intro": "The same continuous zoom the length unit uses, entered from the human end. Start at a hand span and travel outward, and watch how quickly a person stops being a useful unit: by the time a runway is in frame the figure is a mark you cannot see. That is the range this course is trying to cover, and the reason the techniques change as you move along it.",
+      "objects": [
+        { "label": "Fingernail width", "value": 1, "unit": "cm", "note": "The smallest personal referent, and the one to check against a ruler rather than assume." },
+        { "label": "Hand span, thumb to little finger", "value": 20, "unit": "cm", "note": "The ruler you carry. Measure yours." },
+        { "label": "Forearm, elbow to fingertip", "value": 46, "unit": "cm", "note": "ANSUR II forearm to hand length, male mean 48.2 cm." },
+        { "label": "Shoulder width", "value": 46, "unit": "cm", "note": "The gap reference. Bideltoid breadth." },
+        { "label": "An ordinary walking step", "value": 75, "unit": "cm", "note": "Yours to measure. The spread between people is wide." },
+        { "label": "Worktop height", "value": 90, "unit": "cm", "note": "Set by a standing adult's hands." },
+        { "label": "Adult height, women, US mean", "value": 161, "unit": "cm", "note": "CDC NHANES, 161.3 cm." },
+        { "label": "Adult height, men, US mean", "value": 175, "unit": "cm", "note": "CDC NHANES, 175.3 cm." },
+        { "label": "Door opening, clear height", "value": 198, "unit": "cm", "note": "Built to clear the tall end of the population." },
+        { "label": "Overhead reach", "value": 220, "unit": "cm", "note": "Floor to fingertips, one arm up." },
+        { "label": "Ceiling", "value": 2.4, "unit": "m", "note": "Headroom plus the lumber that produces it." },
+        { "label": "Storey, floor to floor", "value": 3, "unit": "m", "note": "The ceiling plus the floor structure above." },
+        { "label": "Mid-size sedan", "value": 4.69, "unit": "m", "note": "About two and a half people laid end to end." },
+        { "label": "Boeing 737-800 tail height", "value": 12.5, "unit": "m", "note": "About seven people stacked." },
+        { "label": "Basketball court", "value": 28.65, "unit": "m", "note": "Sixteen people laid end to end." },
+        { "label": "Football field, goal line to goal line", "value": 91.44, "unit": "m", "note": "Fifty-two people. The figure is already becoming useless as a count." },
+        { "label": "Running track, one lap", "value": 400, "unit": "m", "note": "Two hundred and twenty-eight people, which nobody can picture." },
+        { "label": "A long airline runway", "value": 3, "unit": "km", "note": "The person is no longer a unit at this scale." }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "human-scale.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The human-scale questions with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. This is a good unit to practise in public, because the answers are walking past you all day and you can check most of them against a door frame."
+    },
+    {
+      "type": "field",
+      "id": "human-scale.measure-yourself",
+      "title": "Measure your own five numbers",
+      "estimatedMinutes": 25,
+      "task": "Take all five with a tape and somebody to help. Height, standing flat against a wall with no shoes, a book flat on your head, mark and measure. Shoulder width across the widest point. Hand span, thumb tip to little finger tip, spread on a table against a ruler. Overhead reach, one arm up, flat against the wall, mark and measure. Your step you already have from the length unit; if you did that task more than a few months ago, do it again. Write all five down somewhere you will still have in five years. These are the references every other estimate in this course leans on, and they are the only ones nobody else can supply.",
+      "report": "Enter your height, shoulder width, hand span and overhead reach in centimetres, and your step in centimetres. The course will use these rather than the population figures wherever a body reference is involved."
+    },
+    {
+      "type": "field",
+      "id": "human-scale.guess-then-ask",
+      "title": "Estimate five people, then ask them",
+      "estimatedMinutes": 20,
+      "task": "Pick five people you know well enough to ask. Write down your estimate of each one's height in centimetres before you ask. Then ask, and be prepared for some of them not to know their own in metric, which is itself worth noticing. Do not do the mass half of this on other people; do it on yourself against a scale, and on a dog or a bag if you want more data points. What you are looking for is your bias: almost everybody is consistently high or consistently low on strangers, and the direction is stable enough to correct for once you know it.",
+      "report": "Enter your five height estimates and the five actual heights in centimetres."
+    },
+    {
+      "type": "drill",
+      "id": "human-scale.d1",
+      "question": "The height of an ordinary office desk, floor to the working surface.",
+      "answer": { "value": 74, "unit": "cm" },
+      "references": ["human-scale.shoulder-width", "human-scale.adult-height-female"]
+    },
+    {
+      "type": "drill",
+      "id": "human-scale.d2",
+      "question": "The height of a twelve-year-old of average build.",
+      "answer": { "value": 150, "unit": "cm" },
+      "references": ["human-scale.shoulder-width", "human-scale.adult-height-female"]
+    },
+    {
+      "type": "drill",
+      "id": "human-scale.d3",
+      "question": "The height of a professional basketball centre.",
+      "answer": { "value": 211, "unit": "cm" },
+      "references": ["human-scale.adult-height-male", "human-scale.overhead-reach"]
+    },
+    {
+      "type": "drill",
+      "id": "human-scale.d4",
+      "question": "A fully grown labrador in good condition.",
+      "answer": { "value": 30, "unit": "kg" },
+      "references": ["human-scale.newborn", "human-scale.adult-mass-female"]
+    },
+    {
+      "type": "drill",
+      "id": "human-scale.d5",
+      "question": "A fourteen-year-old boy of average build.",
+      "answer": { "value": 50, "unit": "kg" },
+      "references": ["human-scale.child-ten", "human-scale.adult-mass-female"]
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "id": "area",
+  "tier": "core",
+  "title": "Area",
+  "estimatedMinutes": 54,
+  "objectives": [
+    "Judge the floor area of a room or a building from inside it, to within 20%, without pacing every wall.",
+    "Say what a hectare is exactly, and give something you have stood on that is close to one.",
+    "Explain why doubling a length quadruples an area, and use that to correct an estimate rather than to check one."
+  ],
+  "summary": "Area is two lengths multiplied, and almost every error in it comes from forgetting that the multiplication happens twice. Double a room's dimensions and the floor quadruples. That single relationship explains why people underestimate large areas so consistently and why the errors get worse the bigger the thing is. The unit ladder here is not the ordinary decimal one, because a square kilometre is a million square metres rather than a thousand, and the hectare exists to fill the enormous gap that leaves. A hectare is exactly 100 m by 100 m, which is 10 000 square metres, and it is the unit land is bought and farmed in worldwide. The anchor most worth fixing is that a hectare is not a football field. It is closer to two of them, and the field comparison is repeated so often that correcting it is worth more than learning three new references. The reliable anchors are the ones a rulebook defines: a tennis court at 261 m², a basketball court at 420 m², a marked pitch at 7140 m².",
+  "furtherReading": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019, table 8, on the hectare as a unit accepted for use with the SI.",
+    "International Tennis Federation, Rules of Tennis, Rule 1, which gives the court as 23.77 m by 10.97 m for doubles.",
+    "FIBA Official Basketball Rules, Playing Court, which specifies 28 m by 15 m measured from the inner edge of the boundary.",
+    "FIFA, Football Stadiums Technical Recommendations and Requirements, on the 105 m by 68 m pitch that international competition standardised on.",
+    "United States Department of Agriculture, National Agricultural Statistics Service, for farm sizes, which are published in both hectares and acres and make the scale of agricultural land legible."
+  ],
+  "glossary": [
+    { "term": "Square metre", "symbol": "m²", "definition": "The area of a square one metre on each side. The unit used for floor space, land and materials." },
+    { "term": "Hectare", "symbol": "ha", "definition": "Exactly 10 000 square metres, which is a square 100 m on each side. The unit land is measured in almost everywhere." },
+    { "term": "Square kilometre", "symbol": "km²", "definition": "A million square metres, and a hundred hectares. The unit for districts, lakes and small countries." },
+    { "term": "Footprint", "symbol": "", "definition": "The area a building occupies on the ground, as distinct from its floor area, which counts every storey." },
+    { "term": "Gross floor area", "symbol": "", "definition": "Every storey added together, measured to the outside of the walls. What a property listing quotes." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "area.squares-of-the-ladder",
+      "title": "The ladder that steps in thousands, not tens",
+      "estimatedMinutes": 7,
+      "prose": "The decimal ladder you learned for length does something different when the unit is squared, and if you carry the length habit across unchanged you will be wrong by factors of a hundred.\n\nA kilometre is a thousand metres. A square kilometre is not a thousand square metres. It is a square a kilometre on each side, so it is a thousand metres by a thousand metres, which is a million square metres.\n\nThe prefix still means a thousand. It is just that the prefix now applies to each of the two dimensions, so its effect on the area is the thousand squared.\n\nThe same thing happens downward. A centimetre is a hundredth of a metre, and a square centimetre is a ten-thousandth of a square metre. There are 10 000 square centimetres in a square metre, which is a number almost nobody produces correctly on the first attempt.\n\nThat leaves a problem. Square metres are the right size for rooms and buildings. Square kilometres are the right size for towns. Between them there is a factor of a million and nothing to say, which is an enormous gap to have no word for.\n\nThe hectare fills it. A hectare is exactly 100 m by 100 m, so it is 10 000 square metres, and a square kilometre is a hundred hectares. It is not really part of the system, in the same way the litre is not; it is on the list of units accepted for use alongside it, and it survives for the same reason: the coherent unit is the wrong size for the job people actually need done.\n\nThe name is a leftover too. Hect is the Greek-rooted prefix for a hundred, and a hectare is a hundred ares, an are being 100 square metres. Almost nobody uses the are any more, so the hectare is a unit whose name refers to a unit that fell out of use, which is a common enough shape in measurement and always worth noticing."
+      ,
+      "visual": "area.nested-squares",
+      "visualSpec": {
+        "kind": "nested-squares",
+        "note": "The visual BUILD.md section 6 names for area: nested squares from a paving slab to a room to a hectare, each drawn at true relative scale so the factor between them is seen rather than read. The square kilometre is indicated at the edge rather than drawn, because at true scale it would be a hundred times the hectare and would not fit.",
+        "elements": [
+          { "label": "paving slab", "detail": "0.25 m², 500 mm square" },
+          { "label": "parking space", "detail": "15 m², 2.7 m by 5.5 m" },
+          { "label": "bedroom", "detail": "12 m²" },
+          { "label": "basketball court", "detail": "420 m², 28 m by 15 m" },
+          { "label": "hectare", "detail": "10 000 m², 100 m by 100 m, with the basketball court shown inside it at true scale" },
+          { "label": "square kilometre", "detail": "indicated at the frame edge as 100 hectares, not drawn" }
+        ],
+        "monospaceValues": ["0.25 m²", "15 m²", "420 m²", "1 ha", "1 km²"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "area.square-law",
+      "title": "Double the length, quadruple the area",
+      "estimatedMinutes": 6,
+      "prose": "A room twice as long and twice as wide has four times the floor.\n\nThis is the same trap the volume unit describes and it bites harder here, because area is something you look at directly. With volume you at least know your eye is not measuring the quantity. With area, the floor is right there in front of you, and it feels like you are seeing the thing you are being asked about. You are not. You are seeing two lengths and your brain is adding them rather than multiplying.\n\nThe consequence is a bias, not scatter. People underestimate large areas systematically, and the underestimate grows with size. A room that is 50% bigger in each direction has 125% more floor, and nobody looking at it says so.\n\nThe practical rule that comes out of this is worth applying mechanically until it becomes automatic: never scale an area by eye. If you know a reference area and the thing in front of you is bigger, do not multiply the area by how much bigger it looks. Get the two dimensions, multiply them, then compare.\n\nThere is a place where this works in your favour, which is subdividing. A large area cut into pieces you recognise is easy, because addition is a safe operation and multiplication by eye is not. A hall that is four classrooms long and two wide is eight classrooms, and if you know a classroom is about 60 m² you have 480 m² with no risky step anywhere in the working.\n\nThat is the whole method for this unit. Get the dimensions or get the pieces. Do not scale by eye, ever."
+      ,
+      "visual": "area.square-law",
+      "visualSpec": {
+        "kind": "scaling-comparison",
+        "note": "One rectangle, then the same rectangle at double each dimension, subdivided into four copies of the original so the factor is counted. Beside it, a 50% increase in each dimension with the extra area shaded, because that case is the one the eye reports most wrongly.",
+        "elements": [
+          { "label": "the reference room", "detail": "drawn once, dimensioned" },
+          { "label": "double each dimension", "detail": "subdivided into four copies of the reference" },
+          { "label": "50% larger each way", "detail": "the original outlined inside it, the extra 125% shaded" }
+        ],
+        "monospaceValues": ["4x", "2.25x"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "area.hectare-myth",
+      "title": "A hectare is not a football field",
+      "estimatedMinutes": 6,
+      "prose": "Search for what a hectare looks like and you will be told, again and again, that it is about the size of a football field. It is a comparison that has been copied between sources for decades and it is wrong by roughly a factor of two.\n\nAn American football field, including both end zones, is 109.7 m by 48.8 m, which is 5351 m². A hectare is 10 000 m². So a hectare is very nearly two fields.\n\nUse the soccer pitch instead and it is closer but still not right. The size FIFA recommends for international matches is 105 m by 68 m, which is 7140 m², so a hectare is about 1.4 of those. Pitch sizes vary considerably between grounds, which is exactly the property that disqualifies a thing from being an anchor.\n\nThe correction matters because the field comparison is not a small error in a small thing. Land is bought, farmed, zoned and taxed in hectares, and somebody who believes a hectare is a field will misjudge every piece of land they ever look at by a factor of two in the same direction.\n\nThe honest anchor is the definition, and it happens to be easy: a hectare is a square 100 metres on each side. You have a reference for 100 m already, because a running track lap is 400 m and a straight is about 84 m. So a hectare is a square whose sides are a bit longer than the straight of a running track, which is a picture you can stand inside and check.\n\nThat is the general lesson, and it is the same one the doorway correction in the length unit teaches. When a widely repeated comparison and a definition disagree, take the definition. Comparisons drift as they are copied. Definitions do not."
+      ,
+      "visual": "area.hectare-truth",
+      "visualSpec": {
+        "kind": "overlay-comparison",
+        "note": "A hectare drawn as a 100 m square, with an American football field laid over it at true scale so the roughly half coverage is visible as a leftover rather than described. A soccer pitch outlined alongside at true scale. The running track straight is dimensioned against the hectare's side.",
+        "elements": [
+          { "label": "hectare", "detail": "100 m by 100 m, 10 000 m², drawn as the frame" },
+          { "label": "American football field", "detail": "109.7 m by 48.8 m, 5351 m², laid over it, covering about half" },
+          { "label": "soccer pitch", "detail": "105 m by 68 m, 7140 m², outlined" },
+          { "label": "track straight", "detail": "84 m, dimensioned against the hectare side for scale" }
+        ],
+        "monospaceValues": ["10 000 m²", "5351 m²", "7140 m²", "100 m"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "area.where-people-live",
+      "title": "The areas a life is actually spent in",
+      "estimatedMinutes": 6,
+      "prose": "Here are the figures that make building sizes legible, because unlike land areas these are the ones you move through every day and have never been told a number for.\n\nA bedroom is around 12 m². A generous one is 16 and a small one is 9, and the range is narrow because the furniture that has to fit does not change. A living room is around 20 to 30. A classroom for thirty students is around 60. A single-car garage is around 18, and a two-car garage around 36.\n\nA typical new American house has a floor area somewhere near 230 m² across all its storeys, which is high by world standards; the equivalent figure in much of Europe is nearer 100 to 130. A one-bedroom apartment is around 50 to 60.\n\nThe reference worth building on is the parking space, at 2.7 m by 5.5 m, which is 15 m². It is the single most useful area anchor available to anyone in a country built around cars, because they are everywhere, they are marked out on the ground, they are close to standard, and you can walk their length in about six steps.\n\nSo a bedroom is not quite a parking space. A classroom is four of them. A basketball court is twenty-eight. A hectare is about 670.\n\nThat last figure is the point of the whole exercise. Land is enormous compared to buildings, in a way that a number alone will not convince you of. Standing in a car park and counting spaces is the fastest way to make a hectare mean something, and it is the field task at the end of this unit for exactly that reason.\n\nOne caution about published floor areas. A property listing quotes gross floor area measured to the outside of the walls, which includes the walls themselves, the stairs and often the garage. The area you can actually put furniture on is meaningfully smaller, commonly by 10 to 15%. It is not dishonesty, it is a different definition, and it is worth knowing which one you are reading."
+      ,
+      "visual": "area.building-scale",
+      "visualSpec": {
+        "kind": "unit-tiling",
+        "note": "One parking space drawn as the tile, then each space repeatedly tiled into the outline of a bedroom, a classroom, a house footprint and a basketball court, all at true relative scale. The count of tiles is the content; no separate figures are needed on the drawing.",
+        "elements": [
+          { "label": "parking space", "detail": "15 m², the tile, drawn once with its 2.7 m by 5.5 m dimensions" },
+          { "label": "bedroom", "detail": "12 m², slightly less than one tile" },
+          { "label": "classroom", "detail": "60 m², four tiles" },
+          { "label": "two-car garage", "detail": "36 m², rather more than two tiles" },
+          { "label": "basketball court", "detail": "420 m², twenty-eight tiles" }
+        ],
+        "monospaceValues": ["15 m²", "12 m²", "60 m²", "420 m²"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "area.anchors-built",
+      "title": "Areas you walk across",
+      "estimatedMinutes": 6,
+      "intro": "Four references from a paving slab to a court. Two come from a sport's rulebook, which makes them exact rather than typical, and one is painted on the ground outside almost every building you enter.",
+      "anchors": [
+        {
+          "id": "slab",
+          "label": "Concrete paving slab",
+          "value": 0.25,
+          "unit": "m²",
+          "note": "The 500 mm square slab is the most common size, so four of them is a square metre. This is the anchor that makes a square metre a real object rather than an abstraction: it is two slabs by two slabs.",
+          "source": "The 500 mm by 500 mm concrete paving slab is a standard size across the paving trade. Four cover exactly 1 m²."
+        },
+        {
+          "id": "parking-space",
+          "label": "Parking space",
+          "value": 15,
+          "unit": "m²",
+          "note": "The best everyday area anchor there is, because it is marked on the ground everywhere and it is close to standard. Widely misquoted as 12.5 m², which comes from using a narrower stall width than the common American one.",
+          "source": "A standard US parking stall of 9 by 18 customary units, which is 2.74 m by 5.49 m, giving 15.0 m². Municipal codes vary between about 2.5 and 2.8 m in width."
+        },
+        {
+          "id": "tennis-court",
+          "label": "Tennis court, doubles",
+          "value": 261,
+          "unit": "m²",
+          "note": "Exact by rule, and useful because the run-off around it is not included: the playing enclosure is considerably larger than the court, which is a distinction worth carrying to every marked area.",
+          "source": "International Tennis Federation, Rules of Tennis, Rule 1: the doubles court is 23.77 m by 10.97 m, which is 260.8 m²."
+        },
+        {
+          "id": "basketball-court",
+          "label": "Basketball court",
+          "value": 420,
+          "unit": "m²",
+          "note": "Exact by rule and measured to the inner edge of the boundary line. A good mid-scale anchor because most people have stood on one and can walk its length.",
+          "source": "FIBA Official Basketball Rules, Playing Court: 28 m by 15 m measured from the inner edge of the boundary line, which is 420 m²."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "area.anchors-land",
+      "title": "Areas you look across",
+      "estimatedMinutes": 6,
+      "intro": "Four references from a marked pitch to a square kilometre. The hectare is the one to fix precisely, because it is exact, it is what land is sold in, and the comparison everybody repeats about it is wrong.",
+      "anchors": [
+        {
+          "id": "football-field",
+          "label": "American football field, with both end zones",
+          "value": 5351,
+          "unit": "m²",
+          "note": "Just over half a hectare, which is the correction this unit exists to make. Between the goal lines only, it is 4463 m², and the two figures get used interchangeably by people who have not checked.",
+          "source": "NFL Rule 1 Section 1: 109.7 m by 48.8 m including both end zones, which is 5351 m². Between the goal lines it is 91.44 m by 48.8 m, 4463 m²."
+        },
+        {
+          "id": "soccer-pitch",
+          "label": "Soccer pitch, international size",
+          "value": 7140,
+          "unit": "m²",
+          "note": "The size recommended for international matches. Real pitches vary a good deal more than this suggests, which is why it is a weaker anchor than a court and is given here mainly to be compared against the hectare.",
+          "source": "FIFA Football Stadiums Technical Recommendations: 105 m by 68 m for international competition, which is 7140 m². The Laws of the Game permit 90 to 120 m by 45 to 90 m."
+        },
+        {
+          "id": "hectare",
+          "label": "Hectare",
+          "value": 10000,
+          "unit": "m²",
+          "note": "Exact by definition: a square 100 m on each side. About 670 parking spaces, about two football fields, about 1.4 soccer pitches. Fix the definition and treat every comparison as a check on it rather than as the thing itself.",
+          "source": "Defined as exactly 10 000 m², listed in the SI Brochure among units accepted for use with the SI. A square of side 100 m."
+        },
+        {
+          "id": "square-kilometre",
+          "label": "Square kilometre",
+          "value": 1000000,
+          "unit": "m²",
+          "note": "A hundred hectares, and a million square metres. The unit for a neighbourhood, a lake or a small airport. Central Park is about 3.4 of these, which is a useful hook if you have ever seen it on a map.",
+          "source": "A square of side 1000 m, so 1 000 000 m² by definition, and 100 ha."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "area.subdivision",
+      "title": "Subdivision",
+      "estimatedMinutes": 8,
+      "strategy": "subdivision",
+      "prose": "Subdivision cuts an area into pieces you already have a value for, then adds. It is the safe technique for area because addition cannot introduce the squaring error, and multiplying two estimated dimensions can.\n\nThe pieces have to be things you genuinely know. Cutting a supermarket into halves gets you nowhere. Cutting it into parking spaces, or into classrooms, or into basketball courts, gets you an answer, because each of those is a number you carry.\n\nPick the tile so the count stays under about twenty. Counting parking spaces across a hectare would need 670 of them and you would lose track somewhere in the first row. Tile a hectare with football fields instead, and the count is two.",
+      "workedExample": {
+        "setup": "You are standing in your school's main hall and want its floor area.",
+        "steps": [
+          "Pick a tile you know and can see. A classroom is about 60 m² and you have been in one all morning, so use that.",
+          "Lay it along the length. The hall is about three classrooms long. You can check this against something physical: a classroom is roughly 8 m across and the hall takes about twenty-five ordinary steps end to end, which at 0.75 m a step is about 19 m, so between two and three classrooms. Call it two and a half.",
+          "Lay it across the width. The hall is about two classrooms wide.",
+          "Multiply the counts rather than the areas: two and a half by two is five classrooms.",
+          "Now multiply once, at the end. Five times 60 m² is 300 m²."
+        ],
+        "result": "About 300 m². Notice where the multiplication happened. Counting tiles in each direction and multiplying the counts is safe, because you are multiplying two small integers you can check. Multiplying two estimated lengths in metres is where the squaring error gets in, because an error in each dimension multiplies too."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "area.chunking",
+      "title": "Chunking",
+      "estimatedMinutes": 7,
+      "strategy": "chunking",
+      "prose": "Chunking for area means getting the two dimensions by copying a length you trust along each one, then multiplying. It is the technique when there is no tile available, which is most outdoor spaces.\n\nThe warning that comes with it is the one this unit keeps returning to: an error in a length becomes a larger error in the area. If both your dimensions are 10% high, the area is 21% high. So chunking for area needs more care over each length than chunking for length ever does, and it is worth spending an extra moment on each count.\n\nThe compensating advantage is that errors in opposite directions cancel. If you are 10% high on one dimension and 10% low on the other, the area comes out within 1%.",
+      "workedExample": {
+        "setup": "A car park with no marked bays, and you want to know roughly how much land it covers.",
+        "steps": [
+          "Chunk the long side. A sedan is 4.7 m and there are cars parked along it. Count them: about fourteen cars nose to tail, which is about 66 m. Call it 65.",
+          "Chunk the short side. Two rows of cars parked nose in, so two car lengths, plus a driving lane between them of roughly one and a half car lengths. That is about five and a half car lengths, so about 26 m. Call it 25.",
+          "Multiply: 65 by 25 is 1625 m².",
+          "Round honestly. Both counts were approximations, so give the answer as about 1600 m² rather than as 1625, which claims a precision the method cannot deliver.",
+          "Check it against a reference. That is roughly four basketball courts, or about a sixth of a hectare, and about a hundred parking spaces. A hundred spaces in a car park that size is plausible."
+        ],
+        "result": "About 1600 m². The final check caught nothing this time, which is the usual outcome, and it is still worth doing, because when it does catch something the error is normally a whole factor rather than a small slip."
+      }
+    },
+    {
+      "type": "band",
+      "id": "area.use-bands",
+      "title": "What is that space for",
+      "estimatedMinutes": 5,
+      "question": "Areas are recognised by what fits in them long before any number is involved. Sort each space into the band that describes what it can hold.",
+      "bands": [
+        {
+          "label": "One person and their things",
+          "range": "under about 20 m²",
+          "guidance": "A bedroom, a small office, a parking space, a garden shed. One person can cross it in a few steps and the furniture defines the size rather than the other way round."
+        },
+        {
+          "label": "A group in one room",
+          "range": "about 20 to 100 m²",
+          "guidance": "A living room, a classroom, a small apartment, a shop. Everyone can see and hear everyone else, which is the constraint that sets the upper end."
+        },
+        {
+          "label": "A building, or a game",
+          "range": "about 100 to 1000 m²",
+          "guidance": "A house across all its storeys, a tennis court, a basketball court, a small car park. Too big to take in from one spot without turning your head."
+        },
+        {
+          "label": "Land",
+          "range": "over about 1000 m²",
+          "guidance": "A pitch, a building plot, a hectare, a park. This is where the unit changes: past about a hectare people stop saying square metres, and the thing being measured stops being a space and starts being a place."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "area.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The area questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. Area is the unit where the misses are most systematic, almost always low and almost always worse on the larger questions, and the fastest way to see your own bias is a run of questions where being wrong costs nothing."
+    },
+    {
+      "type": "field",
+      "id": "area.pace-a-hectare",
+      "title": "Walk out a hectare",
+      "estimatedMinutes": 25,
+      "task": "Use the step length you measured in the length unit. A hectare is a square 100 m on each side, so work out how many of your steps make 100 m, then walk that out on a field, a car park or a track and turn ninety degrees. Do all four sides. Stand at one corner afterwards and look at what you have enclosed. Almost everybody finds it much larger than they expected, and that reaction is the entire point of the task: a hectare is a number until you have walked its perimeter, and after that it is a size.",
+      "report": "Enter how many of your steps made 100 m, and what you enclosed: name the field or car park and roughly what fraction of it your hectare covered."
+    },
+    {
+      "type": "field",
+      "id": "area.measure-your-room",
+      "title": "Measure your bedroom floor, and then the whole house",
+      "estimatedMinutes": 20,
+      "task": "Estimate your bedroom's floor area before measuring anything, then measure the two dimensions with a tape and multiply. Then do the same for the whole house: estimate first, then get the footprint by pacing outside and multiply by the number of storeys. Compare the house figure against whatever the listing or the county record says. The two will differ, and the reason is worth knowing: published floor areas are measured to the outside of the walls and often include the garage.",
+      "report": "Enter your estimate and the measured area for your bedroom, and your estimate and the measured area for the whole house, all in square metres."
+    },
+    {
+      "type": "drill",
+      "id": "area.d1",
+      "question": "The area of a single bed mattress.",
+      "answer": { "value": 1.9, "unit": "m²" },
+      "references": ["area.slab", "area.parking-space"]
+    },
+    {
+      "type": "drill",
+      "id": "area.d2",
+      "question": "The floor of an ordinary two-car garage.",
+      "answer": { "value": 36, "unit": "m²" },
+      "references": ["area.parking-space", "area.tennis-court"]
+    },
+    {
+      "type": "drill",
+      "id": "area.d3",
+      "question": "A classroom built for thirty students.",
+      "answer": { "value": 60, "unit": "m²" },
+      "references": ["area.parking-space", "area.tennis-court"]
+    },
+    {
+      "type": "drill",
+      "id": "area.d4",
+      "question": "The land a suburban house sits on, house and garden together.",
+      "answer": { "value": 800, "unit": "m²" },
+      "references": ["area.basketball-court", "area.soccer-pitch"]
+    },
+    {
+      "type": "drill",
+      "id": "area.d5",
+      "question": "The footprint of a mid-size supermarket, the sales floor and the storage behind it.",
+      "answer": { "value": 4000, "unit": "m²" },
+      "references": ["area.basketball-court", "area.football-field"]
+    }
+  ]
+}

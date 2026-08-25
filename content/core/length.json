@@ -16,6 +16,38 @@
     "World Athletics, Book C2.1 Technical Rules, rule 14 and the track specification. The 400 m lap is defined as measured 0.30 m out from the kerb.",
     "Joram, Gabriele, Bertheau, Gelman and Subrahmanyam, Children's Use of the Reference Point Strategy for Measurement Estimation, Journal for Research in Mathematics Education 36(1), 2005."
   ],
+  "glossary": [
+    {
+      "term": "Metre",
+      "symbol": "m",
+      "definition": "The base unit of length. Since 1983, the distance light travels in vacuum in 1/299 792 458 of a second."
+    },
+    {
+      "term": "Centimetre",
+      "symbol": "cm",
+      "definition": "A hundredth of a metre. The rung the body and its furniture sit on, which is why it survives a ladder that officially prefers steps of a thousand."
+    },
+    {
+      "term": "Kilometre",
+      "symbol": "km",
+      "definition": "A thousand metres. About twelve minutes of ordinary walking, or two and a half laps of a running track."
+    },
+    {
+      "term": "Clear width",
+      "symbol": "",
+      "definition": "The opening actually available to pass through, measured with the door open, rather than the size of the door leaf."
+    },
+    {
+      "term": "Chunking",
+      "symbol": "",
+      "definition": "Copying a length you trust along a length you are judging, and counting the copies."
+    },
+    {
+      "term": "Stride",
+      "symbol": "",
+      "definition": "A deliberate long pace, near a metre for an adult. Distinct from an ordinary walking step, which is nearer 75 cm, and the difference is large enough that the two must not be confused."
+    }
+  ],
   "lessons": [
     {
       "type": "explain",
