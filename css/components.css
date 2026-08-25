@@ -949,3 +949,405 @@
     padding: var(--space-46) 0 var(--space-34);
   }
 }
+
+/* ---- The shell and the nav ----
+ *
+ * BUILD.md section 11. Five screens carry the nav and the session does not:
+ * navigation inside a session is a way to lose your place, so the element is
+ * given the hidden attribute there rather than styled out of sight.
+ *
+ * Interface chrome is monospace, per the design direction in section 10.
+ */
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.shell .page {
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.site-nav {
+  border-bottom: var(--border-hairline) solid var(--hairline);
+  background: var(--surface);
+  padding-inline: calc(var(--gutter) + env(safe-area-inset-left)) calc(var(--gutter) + env(safe-area-inset-right));
+  padding-block: var(--space-8) 0;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1280px;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: inline-block;
+  padding-block: var(--space-10);
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
+  line-height: var(--t-chip-line);
+  letter-spacing: var(--t-section-label-track);
+  text-transform: none;
+  text-decoration: none;
+  color: var(--label);
+  border-bottom: var(--border-marker) solid transparent;
+}
+
+.site-nav__link:hover {
+  color: var(--ink);
+}
+
+.site-nav__link[aria-current='page'] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+/* One transition between screens, an opacity change and nothing that moves the
+ * layout. Reduced motion zeroes the duration in css/base.css, which makes it an
+ * instant state change rather than a quicker one, and the learner's own choice
+ * in settings does the same thing through the attribute below. */
+@keyframes screen-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.is-entering {
+  animation: screen-in var(--motion-screen) var(--ease) both;
+}
+
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* A link in the body of a screen. The nav has its own treatment. */
+.link {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  color: var(--accent);
+}
+
+/* The two ways out of a session sit together: leaving keeps the block open,
+ * ending it runs the close and spends the corrections. */
+.session-chrome__ways {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+/* ---- Progress marks ----
+ *
+ * BUILD.md section 10: ordinary and unclever, nothing that needs a legend.
+ * Neither of these carries a scale, ticks or anchors.
+ */
+
+.progress {
+  height: var(--bar-height);
+  background: var(--bar-track);
+  overflow: hidden;
+}
+
+.progress__fill {
+  width: var(--fraction, 0%);
+  height: 100%;
+  background: var(--accent);
+}
+
+.sparkline {
+  width: 100%;
+  height: 24px;
+}
+
+.sparkline path {
+  stroke: var(--accent);
+  stroke-width: var(--border-reference);
+  stroke-linejoin: round;
+}
+
+/* ---- The course map ---- */
+
+.map-tier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.map-tier__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+  border-bottom: var(--border-hairline) solid var(--rule);
+  padding-bottom: var(--space-8);
+}
+
+.map-tier__title {
+  font-family: var(--font-display);
+  font-size: var(--t-question-size);
+  font-weight: var(--t-question-weight);
+  line-height: var(--t-question-line);
+  color: var(--ink);
+}
+
+.map-tier__status,
+.map-unit__status {
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
+  line-height: var(--t-chip-line);
+  letter-spacing: var(--t-section-label-track);
+  color: var(--label);
+}
+
+.map-unit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  background: var(--surface);
+  border: var(--border-hairline) solid var(--hairline);
+  padding: var(--space-16) var(--card-pad-side);
+}
+
+.map-unit__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.map-unit__title {
+  font-family: var(--font-display);
+  font-size: var(--t-reference-size);
+  font-weight: var(--t-body-weight);
+  line-height: var(--t-reference-line);
+}
+
+.map-unit__title a {
+  color: var(--ink);
+}
+
+.summary--tight {
+  gap: var(--space-4) var(--space-16);
+}
+
+.map-anchors {
+  display: grid;
+  gap: var(--space-10);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-anchor {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-4) var(--space-12);
+  border-left: var(--border-reference) solid var(--hairline);
+  padding-left: var(--space-12);
+}
+
+.map-anchor__value {
+  grid-row: span 2;
+  font-size: var(--t-reference-size);
+  line-height: var(--t-reference-line);
+}
+
+.map-anchor__label {
+  font-size: var(--t-reference-size);
+  line-height: var(--t-reference-line);
+  color: var(--ink-2);
+}
+
+.map-anchor__due {
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
+  line-height: var(--t-chip-line);
+  color: var(--label);
+}
+
+@media (min-width: 900px) {
+  .map-anchors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12) var(--space-24);
+  }
+}
+
+/* ---- The unit page ---- */
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding-left: var(--space-20);
+}
+
+.reference--wide {
+  max-width: var(--t-body-measure);
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-list__item {
+  display: grid;
+  gap: var(--space-4);
+  border-top: var(--border-hairline) solid var(--hairline);
+  padding-top: var(--space-10);
+}
+
+.lesson-list__kind,
+.lesson-list__note {
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
+  line-height: var(--t-chip-line);
+  letter-spacing: var(--t-section-label-track);
+  color: var(--label);
+}
+
+.lesson-list__note {
+  letter-spacing: 0;
+}
+
+.lesson-list__title {
+  font-size: var(--t-reference-size);
+  line-height: var(--t-reference-line);
+  color: var(--ink);
+}
+
+.field-task {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  border-top: var(--border-hairline) solid var(--hairline);
+  padding-top: var(--space-16);
+}
+
+.field-task__title {
+  font-family: var(--font-display);
+  font-size: var(--t-reference-size);
+  font-weight: var(--t-body-weight);
+  line-height: var(--t-reference-line);
+  color: var(--ink);
+}
+
+/* ---- Settings controls ---- */
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit-target);
+  padding-inline: var(--space-16);
+  border: var(--border-hairline) solid var(--hairline);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+/* Transparent and stretched over the chip rather than taken out of the layout,
+ * so the whole chip is the target and the focus ring still draws around it. */
+.chip__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip {
+  position: relative;
+}
+
+.chip:focus-within {
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
+
+.chip:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.chip__label {
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
+  line-height: var(--t-chip-line);
+  letter-spacing: var(--t-section-label-track);
+  color: var(--ink);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--hit-target);
+  font-size: var(--t-reference-size);
+  line-height: var(--t-reference-line);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.toggle input {
+  width: var(--space-20);
+  height: var(--space-20);
+  accent-color: var(--accent);
+}
+
+.toggle input:disabled {
+  cursor: not-allowed;
+}
+
+.toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  border-top: var(--border-hairline) solid var(--hairline);
+  padding-top: var(--space-6);
+}
+
+/* The head of each screen takes focus on a route change so that a keyboard or
+ * screen reader run does not start again from the top of the document. It is
+ * not an interactive element and nobody put focus there on purpose, so it does
+ * not draw the ring: the screen changing is the visible feedback, and the ring
+ * around a whole heading block reads as an error state. Every element that can
+ * actually be operated keeps its ring, per BUILD.md section 10. */
+[data-view-head]:focus,
+[data-view-head]:focus-visible {
+  outline: none;
+}

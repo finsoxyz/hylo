@@ -346,16 +346,113 @@ everywhere. The fix is a single value formatter shared by all three, which means
 version, which is an invitation to skip the part of the screen the whole deferral rule exists
 to produce.
 
+## Step 7: the router, the nav, and the remaining screens
+
+BUILD.md's build order calls this step 7, "all remaining screens". It was commissioned as
+step 8, counting the verification tooling at step 0 as the first one. Same work, and the
+numbering in this file follows BUILD.md.
+
+**Routes live in the hash, and that is a constraint rather than a preference.** BUILD.md
+section 4 requires the site to run from a GitHub Pages project subpath and from a file opened
+off disk, with no server rewrite rules available in either case. A path route such as
+`/gradation/rail` answers a refresh with a 404 on Pages and cannot exist at all on a local
+file. A hash route works in both, gives back and forward for nothing, and survives being
+pasted into another tab. `parseRoute` and `toHash` read and write the same table, so a route
+cannot be spelled one way in a link and another way in the parser, and `toHash` throws on a
+name or a parameter it does not recognise rather than handing back a dead link.
+
+**A bare address is normalised with `location.replace`, not by setting the hash.** Setting it
+leaves a step behind the back button, so the first press from the home screen would land on
+the home screen again. The replace fires a `hashchange` of its own, which arrives on a later
+task; the guard that stops it building the first screen twice is `sameRoute`, and
+`tests/router.spec.js` fires its fake events on a later task for exactly that reason.
+
+**The outgoing screen is always torn down before the incoming one is built.** That ordering
+is what makes "state is safe across a route change" a property of the router rather than a
+rule each screen has to remember. The session screen's teardown flushes the store; the
+transfer screen's drops its store subscription. A teardown that throws is reported and
+stepped over, because a screen that fails on the way out must not strand the learner on it.
+
+**An address with no screen behind it says so rather than bouncing to Today.** A silent
+redirect hides a broken link, and the two cases that produce one, an unknown route and a unit
+id that is not in the manifest, are both worth seeing.
+
+**The entry view moved out of the session screen.** It was Today all along, and it is Today
+now. The session screen is entered already running, which also means the session route is a
+real address: closing the tab on it and reopening comes back to the same question.
+
+**A session plan is written when it is drawn, not on the first answer.** Without that, leaving
+the session screen before answering anything and coming back drew a different set of
+questions, which is not resuming. It is flushed straight through for the same reason an answer
+is: it happens once, and what it protects against is the tab closing a moment later.
+
+**Leaving and ending are two different things, so there are two ways out.** Leaving keeps the
+block open and the corrections queued; ending runs the close and spends them. The browser's
+own back button is the third, and it behaves as leaving, which is why the teardown rather than
+the link handler is what writes.
+
+**The tier control had to be made real or left out.** BUILD.md section 11 asks settings for a
+tier opt in, and a switch that changes a field nothing reads is worse than no switch. So
+`planSteps` and `teachingStep` in `js/session.js` now filter on tier status. A tier with no
+entry in the state counts as active, which is what a state written before this existed looks
+like.
+
+**Reset is not on the settings screen.** Section 11 lists it there. It destroys everything on
+the device, it already sits on the transfer screen next to the export that makes it
+survivable, and a second copy of it one tap from the daily target is how it gets pressed by
+accident. Settings links across instead.
+
+**The course map is a list, not an axis.** Section 10 cut the course wide measurement axis and
+said not to rebuild a smaller version of it, so the map carries no shared scale line, no ticks
+and no legend: tier, then unit with a plain bar and three counts, then that unit's anchors
+with their due state.
+
+**The head of each screen takes focus on a route change and does not draw the ring.** Focus
+has to move or a keyboard run restarts at the top of the document on every screen. The head is
+not interactive and nobody put focus there on purpose, and a ring around a whole heading block
+reads as an error state. Every element that can actually be operated keeps its ring.
+
+**The radio inside a settings chip is transparent and stretched over the chip, not
+`visually-hidden`.** A visually hidden input has no size and no position, which leaves the chip
+unreachable by anything driving the page by coordinates, a real pointer included.
+
+**The learner's reduced motion choice needed a hook of its own.** `css/base.css` honours the
+device setting through a media query, which cannot answer a preference held in the state. The
+attribute rule sits in `css/components.css` rather than beside it, so that step 1 file stays
+untouched. The device setting still wins whether the choice is on or not.
+
+**Two things NOTES.md had parked here are now built.** The 14 day export offer, which
+`shouldOfferExport` has answered since step 3 with nothing calling it, is a dismissible panel
+in the flow of Today rather than a dialog over it. Field task reporting, which is why the
+session close could offer the same task forever, is on the unit page; a task with a report
+against it stops being offered.
+
+**Eight files from earlier steps changed, all agreed with the repository owner first.**
+`index.html` became the shell; `js/main.js` became the bootstrap and the screen table;
+`js/render/session.js` lost its entry view and gained the enter and teardown shape;
+`js/session.js` gained the plan write and the tier filter; `js/render/transfer.js` went from a
+page script to a mount that builds its own markup; `transfer.html` was deleted;
+`js/render/dom.js` gained one `link` helper; `css/components.css` gained the shell, map, unit,
+settings and progress rules, since BUILD.md section 4 names three CSS files and a fourth would
+deviate from the tree. `tests/transfer.spec.js` was repointed from the page to the route with
+every assertion unchanged. `tests/smoke.spec.js` and its `SEL` contract were not touched and
+pass as they stand.
+
 ## Proposed, not built
 
 **One shared value formatter.** `estimator.js`, `estimate-control.js` and `js/ranges.js` each
 format a measured value their own way. They agree today because none of them groups digits. A
 single formatter would let large figures read in groups of three everywhere at once.
 
-**Field task self reporting.** The close shows a field task when one is due and has nowhere to
-record the answer, because `fieldTasks` is written by the unit screen, which arrives at step 7.
-Until then a task can be shown repeatedly.
-
 **A near exact answer reads "0% under".** `scoreEstimate` reports a rounded percentage and a
 direction independently, so 3.98 against 4 prints as a miss of nothing in a direction. Fixing
 it means changing the feedback line in `estimator.js`, which is a step 4 file.
+
+**A tier paused in settings still shows on the course map.** The map draws the whole course,
+which is what section 11 asks of it, and marks a paused tier as paused. Whether a paused tier
+should collapse on that screen is a design question rather than a bug, and it is not worth
+answering before the other seventeen units exist.
+
+**The five interactive explorations have no home on the unit page yet.** They arrive at the
+next step. Nothing is stubbed for them, because a link to a screen that does not exist is
+worse than no link.

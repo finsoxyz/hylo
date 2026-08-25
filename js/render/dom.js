@@ -29,6 +29,17 @@ export function measured(className, reading) {
   return node;
 }
 
+/**
+ * A link to a route. The hash comes from `toHash` at the call site, so a route
+ * is never spelled out here; this only puts it on an anchor.
+ */
+export function link(label, hash, { testid, className = 'link' } = {}) {
+  const node = el('a', className, label);
+  node.href = hash;
+  if (testid) node.dataset.testid = testid;
+  return node;
+}
+
 /** A button with a testid, ready to be appended to an action row. */
 export function button(label, { testid, variant = 'button--primary', type = 'button' } = {}) {
   const node = el('button', `button ${variant}`, label);

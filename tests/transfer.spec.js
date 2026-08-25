@@ -15,7 +15,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 
-const PAGE = fileURLToPath(new URL('../transfer.html', import.meta.url));
+// The transfer panel was its own page through steps 3 to 7 and is a route on
+// the single page from step 8. The module is what the gate now looks for.
+const PANEL = fileURLToPath(new URL('../js/render/transfer.js', import.meta.url));
+const ROUTE = './#/transfer';
 
 // BUILD.md section 5. One versioned key, and the linter enforces the suffix.
 const STATE_KEY = 'gradation.state.v1';
@@ -79,7 +82,7 @@ function sampleState(overrides = {}) {
 
 /** Load the page, then seed storage and reload so the store reads the seed. */
 async function openWith(page, state) {
-  await page.goto('./transfer.html', { waitUntil: 'networkidle' });
+  await page.goto(ROUTE, { waitUntil: 'networkidle' });
   if (state !== null) {
     await page.evaluate(
       ([key, value]) => localStorage.setItem(key, JSON.stringify(value)),
@@ -103,7 +106,7 @@ function progress(state) {
 }
 
 test.describe('store and transfer', () => {
-  test.skip(!existsSync(PAGE), 'the transfer panel does not exist yet (build step 3)');
+  test.skip(!existsSync(PANEL), 'the transfer panel does not exist yet (build step 3)');
 
   test('the panel renders with no console errors', async ({ page }) => {
     const errors = [];
@@ -264,7 +267,7 @@ test.describe('store and transfer', () => {
   });
 
   test('an unreadable stored value is kept rather than overwritten', async ({ page }) => {
-    await page.goto('./transfer.html', { waitUntil: 'networkidle' });
+    await page.goto(ROUTE, { waitUntil: 'networkidle' });
     await page.evaluate((key) => localStorage.setItem(key, '{ not json'), STATE_KEY);
     await page.reload({ waitUntil: 'networkidle' });
 

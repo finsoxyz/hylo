@@ -1,8 +1,12 @@
 /* The session screen.
  *
- * BUILD.md sections 9 and 11. Five views, one at a time, no navigation chrome
- * and no way to lose your place: entry, a teaching screen, a drill, the
- * feedback that follows it, and the close.
+ * BUILD.md sections 9 and 11. Four views, one at a time, no navigation chrome
+ * and no way to lose your place: a teaching screen, a drill, the feedback that
+ * follows it, and the close.
+ *
+ * The entry view that used to sit in front of these moved to
+ * `js/render/today.js` at step 8, where it belongs now that there is a route
+ * to reach it by. This screen is entered already running.
  *
  * The split with `js/session.js` is deliberate. That module owns the order of
  * the items and every write; this one owns pixels. Nothing here decides
@@ -11,10 +15,11 @@
  * BUILD.md section 7, step 5.
  */
 
+import { toHash } from '../router.js';
 import { createEstimateControl } from '../components/estimate-control.js';
 import { formatValue } from '../estimator.js';
 import { createSession } from '../session.js';
-import { button, el, measured } from './dom.js';
+import { button, el, link, measured } from './dom.js';
 import { renderDiagnostics } from './diagnostic.js';
 
 /* Lesson types the session puts on screen, and what to call each one in the
@@ -100,18 +105,21 @@ function missSegment(segment) {
 /* ------------------------------------------------------------------------ */
 
 /**
- * Mount the session screen into `root`.
+ * Mount the session screen into `mount`.
  *
- * `content` is the loaded course, `store` the shared state. Returns a small
- * handle so a later screen can drive the same mount.
+ * `content` is the loaded course, `store` the shared state, `go` the router's
+ * navigate function. The session starts on entry and returns a teardown, so
+ * leaving the route by any means, the close, the nav, or the browser's own
+ * back button, writes before the screen is discarded.
  */
-export function mountSession({ root, content, store, clock = () => new Date() }) {
+export function mountSession({ mount, content, store, go, clock = () => new Date() }) {
+  const root = mount;
   let session = null;
   let control = null;
   /* Focus moves to the head of each view once the learner has acted, so a
    * keyboard run does not start again from the top of the document on every
-   * step. It does not move on the first paint, which would steal focus from
-   * whatever the learner was doing when the page finished loading. */
+   * step. It does not move on the first paint, which the shell handles when it
+   * hands focus to the incoming screen. */
   let moveFocus = false;
 
   function paint(nodes) {
@@ -124,68 +132,19 @@ export function mountSession({ root, content, store, clock = () => new Date() })
   function chrome(step, { escapable }) {
     const row = el('div', 'session-chrome');
     row.append(eyebrow(content, step));
+
+    const ways = el('div', 'session-chrome__ways');
+    /* Leaving keeps the block open. The item list, the cursor and every answer
+     * are already in the state, so coming back lands on the same question and
+     * the corrections earned so far are still waiting to be shown. */
+    ways.append(link('Leave for now', toHash('today'), { className: 'link', testid: 'leave-session' }));
     if (escapable) {
       const end = button('End this block', { testid: 'finish-block', variant: 'button--secondary' });
       end.addEventListener('click', () => close());
-      row.append(end);
+      ways.append(end);
     }
+    row.append(ways);
     return row;
-  }
-
-  /* ---- Entry ---- */
-
-  function entry() {
-    const state = store.read();
-    const held = state.activeSession;
-    const resuming = Array.isArray(held?.stepIds) && held.stepIds.length > 0;
-
-    const head = el('div', 'stack session-entry');
-    head.dataset.viewHead = '';
-    head.tabIndex = -1;
-
-    head.append(el('p', 'eyebrow', 'Gradation'));
-
-    const title = el('h1', 'transfer-title', resuming ? 'Pick up where you stopped' : 'Today');
-    head.append(title);
-
-    const units = Object.values(state.units ?? {});
-    const done = units.filter((unit) => unit.status === 'done').length;
-    const target = state.settings?.dailyTargetMinutes ?? 10;
-
-    const lines = el('dl', 'summary');
-    const rows = [
-      ['Today', `about ${target} minutes`],
-      ['Units started', String(units.length)],
-      ['Units done', String(done)],
-    ];
-    for (const [term, value] of rows) {
-      lines.append(el('dt', '', term), el('dd', '', value));
-    }
-    head.append(lines);
-
-    head.append(el(
-      'p',
-      'prose',
-      resuming
-        ? 'A session was left part way through. It carries on at the same item.'
-        : 'A warm up on what is due, one new piece of teaching, then a block of estimates. Nothing is lost if you stop part way.',
-    ));
-
-    const actions = el('div', 'session-actions');
-    const begin = button(resuming ? 'Carry on' : 'Begin', { testid: 'begin-session' });
-    begin.addEventListener('click', () => {
-      moveFocus = true;
-      start();
-    });
-    actions.append(begin);
-    head.append(actions);
-
-    const back = el('p', 'transfer-back');
-    const link = el('a', '', 'Transfer');
-    link.href = './transfer.html';
-    back.append(link);
-
-    paint([head, back]);
   }
 
   /* ---- A teaching screen ---- */
@@ -384,6 +343,14 @@ export function mountSession({ root, content, store, clock = () => new Date() })
         el('h2', 'panel__title', closing.fieldTask.title ?? ''),
         el('p', 'prose', closing.fieldTask.task ?? ''),
       );
+      /* The report is written on the unit page, which is also where it stays
+       * readable afterwards. A task with a report against it stops being
+       * offered here. */
+      task.append(link(
+        'Write down what you find',
+        toHash('unit', { unitId: closing.fieldTask.unitId }),
+        { className: 'link', testid: 'close-field-task' },
+      ));
       nodes.push(task);
     }
 
@@ -393,7 +360,7 @@ export function mountSession({ root, content, store, clock = () => new Date() })
     const back = button('Back to today', { testid: 'end-session', variant: 'button--secondary' });
     back.addEventListener('click', () => {
       session = null;
-      entry();
+      go('today');
     });
     actions.append(back);
     nodes.push(actions);
@@ -416,19 +383,42 @@ export function mountSession({ root, content, store, clock = () => new Date() })
     show(session.advance());
   }
 
+  /* A session with no steps in it would otherwise run the close over an empty
+   * block and write a day of practice that did not happen. It only arises when
+   * the course carries no drills and no unread teaching, which is a state of
+   * the content rather than of the learner, so it says so plainly. */
+  function nothingToDo() {
+    const head = el('div', 'stack');
+    head.dataset.viewHead = '';
+    head.tabIndex = -1;
+    head.append(el('p', 'eyebrow', 'Session'));
+    head.append(el('h1', 'transfer-title', 'Nothing to practise'));
+    head.append(el('p', 'prose', 'The course found no questions and no unread lessons to build a session from. Nothing has been recorded.'));
+    const actions = el('div', 'session-actions');
+    const back = button('Back to today', { testid: 'end-session', variant: 'button--secondary' });
+    back.addEventListener('click', () => go('today'));
+    actions.append(back);
+    head.append(actions);
+    paint([head]);
+  }
+
   function start() {
     session = createSession({ content, store, clock });
+    if (session.steps().length === 0) {
+      nothingToDo();
+      return;
+    }
     show(session.current());
   }
 
-  entry();
+  start();
 
-  return {
-    /** Paint the entry screen again. The settings and transfer screens use it. */
-    reset() {
-      session = null;
-      moveFocus = false;
-      entry();
-    },
+  /* Leaving the route by any means runs this before the next screen is built.
+   * Every answer is already written straight through, so this is the last
+   * chance for anything still sitting in the debounce window. */
+  return () => {
+    store.flush();
+    session = null;
+    control = null;
   };
 }

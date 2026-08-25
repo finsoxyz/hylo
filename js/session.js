@@ -68,11 +68,28 @@ function unitRecord(state, unitId) {
 /* Planning a session                                                        */
 /* ------------------------------------------------------------------------ */
 
-function teachingStep(content, state) {
+/* Which tiers the session may draw from. BUILD.md section 11 gives settings a
+ * tier opt in, and a tier the learner has paused has to be left out of
+ * planning or the control does nothing. A tier with no entry is active, which
+ * is what a state written before this existed looks like. */
+function activeTiers(state) {
+  return new Set(
+    Object.entries(state.tiers ?? {})
+      .filter(([, status]) => status !== 'locked')
+      .map(([tierId]) => tierId),
+  );
+}
+
+function inActiveTier(tiers, tierId) {
+  return tierId === undefined || tiers.has(tierId);
+}
+
+function teachingStep(content, state, tiers) {
   /* The first teaching lesson the learner has not been shown, walked in
    * manifest order so a first run always opens on the first unit of the first
    * tier. One piece of new ground per session, per BUILD.md section 9. */
   for (const unitId of content.unitOrder) {
+    if (!inActiveTier(tiers, content.units.get(unitId)?.tier)) continue;
     const seen = new Set(state.units[unitId]?.lessonsSeen ?? []);
     const unit = content.units.get(unitId);
     for (const lesson of unit.lessons) {
@@ -85,11 +102,14 @@ function teachingStep(content, state) {
 }
 
 function planSteps(content, state, now, blockSize) {
-  const warmUp = buildWarmUp({ drills: content.drills, anchors: state.anchors, now });
+  const tiers = activeTiers(state);
+  const pool = content.drills.filter((drill) => inActiveTier(tiers, drill.tier));
+
+  const warmUp = buildWarmUp({ drills: pool, anchors: state.anchors, now });
   const taken = new Set(warmUp.map((drill) => drill.id));
 
   const block = buildBlock({
-    drills: content.drills.filter((drill) => !taken.has(drill.id)),
+    drills: pool.filter((drill) => !taken.has(drill.id)),
     anchors: state.anchors,
     now,
     size: blockSize,
@@ -98,7 +118,7 @@ function planSteps(content, state, now, blockSize) {
   const steps = [];
   for (const drill of warmUp) steps.push({ kind: 'drill', id: drill.id, unitId: drill.unitId, drill, phase: 'warm-up' });
 
-  const lesson = teachingStep(content, state);
+  const lesson = teachingStep(content, state, tiers);
   if (lesson) steps.push({ ...lesson, phase: 'new-ground' });
 
   for (const drill of block) steps.push({ kind: 'drill', id: drill.id, unitId: drill.unitId, drill, phase: 'drill' });
@@ -207,6 +227,18 @@ export function createSession({ content, store, clock = () => new Date(), blockS
         answers: Object.fromEntries(answers),
       };
     });
+  }
+
+  /* The plan is written as soon as it is drawn, not on the first answer. The
+   * learner can leave the session screen before answering anything, by the nav
+   * or by the browser's own back button, and coming back to a different set of
+   * questions is not resuming. */
+  if (!resuming && steps.length > 0) {
+    persistPlan();
+    /* Written straight through rather than left in the debounce window, for
+     * the same reason an answer is: this happens once, and what it protects
+     * against is the tab being closed a moment later. */
+    store.flush();
   }
 
   return {

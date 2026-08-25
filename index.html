@@ -10,16 +10,21 @@
     <link rel="stylesheet" href="./css/components.css" />
   </head>
   <body>
-    <main class="page stack" data-session-root>
-      <noscript>
-        <p class="eyebrow">Gradation</p>
-        <p class="prose">
-          The course needs JavaScript. The lessons and the estimate control are both built in the
-          browser, and neither has a version that works without it.
-        </p>
-        <p class="transfer-back"><a href="./transfer.html">Transfer</a></p>
-      </noscript>
-    </main>
+    <div class="shell">
+      <nav class="site-nav" data-site-nav aria-label="Course"></nav>
+
+      <main class="page stack" data-route-mount>
+        <noscript>
+          <p class="eyebrow">Gradation</p>
+          <p class="prose">
+            The course needs JavaScript. The lessons and the estimate control are both built in the
+            browser, and neither has a version that works without it.
+          </p>
+        </noscript>
+      </main>
+
+      <p class="visually-hidden" role="status" aria-live="polite" data-route-status></p>
+    </div>
 
     <script type="module" src="./js/main.js"></script>
   </body>

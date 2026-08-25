@@ -1,34 +1,84 @@
 /* Bootstrap.
  *
- * Read the content, build the session screen over the shared store, and put it
- * on the page. Routing across the other screens arrives at build step 7 and
- * belongs here when it does; nothing else does.
+ * Read the content, put the learner's display choices on the document, wire
+ * the six screens of BUILD.md section 11 to the router, and start it. Nothing
+ * else belongs here: every screen paints itself and `js/router.js` decides
+ * which one is running.
  */
 
+import { createRouter, toHash } from './router.js';
 import { loadContent } from './content.js';
-import { mountSession } from './render/session.js';
 import { store } from './store.js';
-import { el } from './render/dom.js';
+import { el, link } from './render/dom.js';
+import { createShell } from './render/shell.js';
+import { mountRail } from './render/rail.js';
+import { mountSession } from './render/session.js';
+import { mountSettings, applyPreferences } from './render/settings.js';
+import { mountToday } from './render/today.js';
+import { mountTransfer } from './render/transfer.js';
+import { mountUnit } from './render/unit.js';
 
-const root = document.querySelector('[data-session-root]');
+const mount = document.querySelector('[data-route-mount]');
+const nav = document.querySelector('[data-site-nav]');
+const status = document.querySelector('[data-route-status]');
+
+/* Before anything paints, so a chosen mode does not flash the other one. */
+applyPreferences(store.read());
 
 /* A content failure is loud in the console with the offending file and key,
  * per BUILD.md section 4, and plain on screen. It is a broken install rather
  * than anything the learner did, so the copy says what happened and stops. */
 function reportFailure(error) {
   console.error(`gradation: the course content could not be read. ${error.message}`);
-  if (!root) return;
+  if (!mount) return;
+  if (nav) nav.hidden = true;
   const panel = el('section', 'panel');
   panel.append(
     el('p', 'eyebrow', 'Gradation'),
     el('h1', 'panel__title', 'The course content did not load'),
     el('p', 'prose', 'The console names the file and the key. Nothing has been written and no progress is lost.'),
   );
-  root.replaceChildren(panel);
+  mount.replaceChildren(panel);
 }
 
-if (root) {
-  loadContent()
-    .then((content) => mountSession({ root, content, store }))
-    .catch(reportFailure);
+/* A hash nobody wrote a screen for. It says what was asked for rather than
+ * bouncing to Today, because a silent redirect hides a broken link. */
+function notFound({ params }) {
+  const head = el('div', 'stack');
+  head.dataset.viewHead = '';
+  head.tabIndex = -1;
+  head.dataset.testid = 'not-found';
+  head.append(el('p', 'eyebrow', 'Gradation'));
+  head.append(el('h1', 'transfer-title', 'That screen does not exist'));
+  head.append(el(
+    'p',
+    'prose',
+    params.path ? `Nothing in the course answers to "${params.path}".` : 'Nothing in the course answers to that address.',
+  ));
+  head.append(link('Back to today', toHash('today'), { className: 'link' }));
+  mount.replaceChildren(head);
+}
+
+function start(content) {
+  const shell = createShell({ nav, mount, status });
+
+  const screens = {
+    today: { enter: ({ go }) => mountToday({ mount, content, store, go }) },
+    session: { enter: ({ go }) => mountSession({ mount, content, store, go }) },
+    rail: { enter: () => mountRail({ mount, content, store }) },
+    unit: { enter: ({ params }) => mountUnit({ mount, content, store, params }) },
+    transfer: { enter: () => mountTransfer({ mount, store }) },
+    settings: { enter: ({ go }) => mountSettings({ mount, content, store, go }) },
+    'not-found': { enter: notFound },
+  };
+
+  createRouter({
+    screens,
+    onBeforeEnter: (route) => shell.before(route),
+    onAfterEnter: (route) => shell.after(route),
+  }).start();
+}
+
+if (mount) {
+  loadContent().then(start).catch(reportFailure);
 }
