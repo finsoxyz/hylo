@@ -82,15 +82,26 @@ function clamp(value, low, high) {
   return Math.min(high, Math.max(low, value));
 }
 
+/* A range is dialled logarithmically unless it says otherwise. A range that
+ * reaches zero or below cannot be: the log spacing is undefined there, and an
+ * interval scale such as temperature has ordinary answers at and below zero.
+ * Those ranges carry `scale: 'linear'`. */
+function isLinear(range) {
+  return range.scale === 'linear';
+}
+
 /** The value at a position on the track, in the range's display unit. */
 export function positionToValue(range, position) {
   const t = clamp(position, 0, STEPS) / STEPS;
+  if (isLinear(range)) return range.min + (range.max - range.min) * t;
   return range.min * (range.max / range.min) ** t;
 }
 
 /** The position nearest a value, in the range's display unit. */
 export function valueToPosition(range, value) {
-  const t = Math.log(value / range.min) / Math.log(range.max / range.min);
+  const t = isLinear(range)
+    ? (value - range.min) / (range.max - range.min)
+    : Math.log(value / range.min) / Math.log(range.max / range.min);
   return Math.round(clamp(t, 0, 1) * STEPS);
 }
 
@@ -98,6 +109,9 @@ export function valueToPosition(range, value) {
  * positions, never more, so the readout does not flicker through digits the
  * learner cannot control. */
 function decimalsFor(range, value) {
+  /* A range built at runtime carries its own answer, because the four named
+   * ranges below are the only ones this module knows by id. */
+  if (Number.isInteger(range.decimals)) return range.decimals;
   if (range.unit === 'cm') return 0;
   if (range.id === 'm-large') return 0;
   if (range.id === 'km') return value < 1 ? 2 : 1;
@@ -448,12 +462,18 @@ export function createEstimateControl({ ranges = RANGES } = {}) {
   }
 
   function detail() {
-    if (!range) return { range: null, value: null, metres: null, reading: '', moved: false };
+    if (!range) return { range: null, unit: '', value: null, base: null, metres: null, reading: '', moved: false };
     const value = positionToValue(range, position);
+    /* `base` is the value on the family's base symbol, which is what the
+     * session scores against. `metres` stays for the four named length ranges
+     * that carry their own converter. */
+    const toBase = range.toBase ?? range.metres ?? ((given) => given);
     return {
       range: range.id,
+      unit: range.unit,
       value,
-      metres: range.metres(value),
+      base: toBase(value),
+      metres: typeof range.metres === 'function' ? range.metres(value) : null,
       reading: formatReading(range, value),
       moved,
     };

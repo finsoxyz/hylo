@@ -244,7 +244,118 @@ the shipped site has no build step.
 is exported for that reason and because the feedback screen needs the same verdict from a
 stored score without rescoring the answer.
 
+## Step 5: scheduler.js
+
+**Step 5 was missing.** The repository jumped from `estimator.js` to this session, with no
+`js/scheduler.js` anywhere in it, so SM-2 was written first and committed on its own before
+step 6 began. Agreed with the repository owner before starting.
+
+**The lapse also resets the repetition count, not only the interval.** BUILD.md section 8 says
+a lapse sends the interval back to one day and drops the ease by 0.2, and stops there. Sending
+`reps` back with it means the next success climbs 1 then 3 again rather than jumping straight
+to `interval * ease` from a single correct answer after a miss. That is the behaviour canonical
+SM-2 has, and reading the rule the other way would let one lucky answer undo a lapse.
+
+**The candidate pools are interleaved before the block is filled, not only afterwards.** The
+first version filtered the drills, took the first seven new ones and then mixed the result. On
+a first run that empties one unit before touching the next, and mixing at the end can only
+shuffle what it was handed: the block came out eight length items and four temperature ones,
+with the aviation tier absent. Interleaving the pools first gives a real spread.
+
+**The 60% cap on new material is not a reason to run a short session.** On a first run there is
+nothing due and nothing already seen, so a strict reading of the cap produces a block of seven
+in a session meant to hold twelve. The cap is a shape rule for a course in progress; when
+nothing else can fill the block, the remainder comes from new material rather than from
+nowhere.
+
+**`lastTestedAt` is new, and additive.** The empty due queue has to fall back to the least
+recently tested anchors, and once an interval has been recomputed nothing else in the anchor
+record can answer when it was last seen. It sits beside the section 5 sketch rather than
+changing a field in it, so no migration is owed under CLAUDE.md rule 6.
+
+## Step 6: the session flow and the session screen
+
+**Four files from earlier steps changed, all agreed with the repository owner first.**
+`index.html` lost the hand written drill mockup and became an app shell with one mount;
+`js/main.js` became the bootstrap; `css/components.css` gained the session chrome, the
+feedback block and the correction panel, since BUILD.md section 4 names three CSS files and a
+fourth would deviate from the tree; `js/components/estimate-control.js` gained an optional
+linear scale on a range. Nothing else from steps 1 to 5 was touched. `js/store.js` and
+`js/estimator.js` are used exactly as they stand.
+
+**The dial needed a linear mode before temperature could be answered at all.** The position to
+value mapping is logarithmic, which is undefined at and below zero, and the temperature unit
+teaches bands that start below freezing. A range may now declare `scale: 'linear'`; log stays
+the default and the four named length ranges behave exactly as they did.
+
+**Chip sets are chosen per unit and per the symbol its answers are written on, never per
+question.** A set built around one answer hands over the bracket, which is what the two
+references exist to make the learner work out. Length keeps the four chips BUILD.md section 7
+names. An interval scale unit gets linear bands. Anything the named chips cannot reach, which
+is altitude at both ends, gets decade chips generated from the unit's own span.
+
+**Nothing in the shipped tree converts between systems, and `js/ranges.js` is where that could
+have crept in.** The only scaling it does is the decimal prefix ladder, cm to m to km, which is
+a move inside one unit rather than a conversion and is the property section 6 says makes
+intuition possible. A symbol carrying no prefix is its own family and is never scaled into
+another one, so a unit written in one system can never be turned into a unit written in
+another. The consequence is that a drill is scored in the unit its answer is written in, and
+the aviation tier's mixed units need no special case.
+
+**One drill block per unit, not one per session.** A block is interleaved across units, and the
+reveal rule turns on the unit's own status, so a single `createDrillBlock` could not answer
+"is this unit done" for a mixed block. The session holds one block per unit it touches and
+merges the diagnostics at the close. The dedupe stays correct, because an anchor belongs to one
+unit.
+
+**An answer is written straight through rather than left in the debounce window.** The 400ms in
+BUILD.md section 5 exists to collapse a burst of dial movements into one write, and the dial is
+not written at all. What has to survive a closed tab is the answer, which happens once. It was
+also the difference between the reload smoke test passing and failing on timing.
+
+**The cursor moves on the answer, not on the button after the feedback.** An answered item is
+behind the learner, so a tab closed while the feedback is on screen comes back to the next
+question rather than asking the same one again. Answers given before a reload are replayed into
+their blocks on resume, so the corrections queued in the first half of a session survive into
+the second half. The replay writes nothing: the scheduler and the rolling window were updated
+when each answer was first given.
+
+**`activeSession` is a new top level key, and additive.** It holds the item list, the cursor and
+the answers, which is the least that can put the learner back on the item they left.
+`normalise` carries unknown top level keys through untouched, so this is a field beside the
+section 5 sketch rather than a change to one, and no migration is owed.
+
+**End this block is reachable from the first item, not only the last.** BUILD.md section 9 asks
+for the session to be escapable, and an escape that only appears once you have finished is not
+one. Leaving early still runs the close, so the corrections earned so far are shown rather than
+thrown away.
+
+**Anchor labels are lower cased into the correction sentence.** A label heads a row, so it is
+written with a capital, and the estimator drops it mid sentence: "Start from the Ceiling in an
+American house" reads as a proper noun. Only the first letter is touched, and only when the
+second is lower case, so an initialism such as RVSM keeps its capitals.
+
+**Thousands separators were tried in the chip labels and taken out.** Grouping reads better on
+a wide chip, and the spec writes large figures that way itself, but the dial readout and the
+feedback line are formatted in `estimate-control.js` and `estimator.js` and would not have
+followed. One figure written two ways on one screen is worse than one written plainly
+everywhere. The fix is a single value formatter shared by all three, which means editing a step
+4 file and belongs to a step that owns one.
+
+**The close screen puts the way out after the corrections.** It sat above them in the first
+version, which is an invitation to skip the part of the screen the whole deferral rule exists
+to produce.
+
 ## Proposed, not built
 
+**One shared value formatter.** `estimator.js`, `estimate-control.js` and `js/ranges.js` each
+format a measured value their own way. They agree today because none of them groups digits. A
+single formatter would let large figures read in groups of three everywhere at once.
 
-Nothing yet.
+**Field task self reporting.** The close shows a field task when one is due and has nowhere to
+record the answer, because `fieldTasks` is written by the unit screen, which arrives at step 7.
+Until then a task can be shown repeatedly.
+
+**A near exact answer reads "0% under".** `scoreEstimate` reports a rounded percentage and a
+direction independently, so 3.98 against 4 prints as a miss of nothing in a direction. Fixing
+it means changing the feedback line in `estimator.js`, which is a step 4 file.

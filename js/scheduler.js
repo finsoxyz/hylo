@@ -237,8 +237,12 @@ export function buildBlock({ drills = [], anchors = {}, now = new Date(), size =
   const isNew = (drill) => anchorIdsOf(drill).every((id) => !seen.has(id));
   const isDue = (drill) => anchorIdsOf(drill).some((id) => due.has(id));
 
-  const dueDrills = drills.filter((drill) => isDue(drill));
-  const newDrills = drills.filter((drill) => isNew(drill));
+  /* The candidate pools are interleaved before anything is taken from them,
+   * not only afterwards. Taking the first seven new items in file order would
+   * empty one unit before touching the next, and the mixing at the end can
+   * only shuffle what it was given. */
+  const dueDrills = interleave(drills.filter((drill) => isDue(drill)));
+  const newDrills = interleave(drills.filter((drill) => isNew(drill)));
   const restDrills = drills.filter((drill) => !isDue(drill) && !isNew(drill));
 
   /* The cap is on new material, so it is read against the block being built

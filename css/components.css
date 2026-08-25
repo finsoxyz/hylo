@@ -732,3 +732,220 @@
     text-align: left;
   }
 }
+
+/* ---- The session screen ----
+ *
+ * BUILD.md sections 9 and 11. One item on screen at a time, minimal chrome,
+ * escapable. The chrome carries where you are and the way out, and nothing
+ * else, because navigation inside a session is a way to lose your place.
+ */
+
+.session-chrome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  padding-top: var(--space-20);
+}
+
+.session-entry .summary {
+  margin-top: var(--space-4);
+}
+
+/* A teaching screen is a reading surface, so it is set to the body measure and
+ * carries no card shadow. The raised surface belongs to the drill alone. */
+.lesson {
+  box-shadow: none;
+  gap: var(--space-20);
+}
+
+.lesson .prose + .prose {
+  margin-top: calc(var(--space-4) * -1);
+}
+
+.lesson .reference {
+  gap: var(--space-6);
+}
+
+.worked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding-left: var(--space-20);
+  color: var(--ink-2);
+}
+
+/* ---- The feedback that follows an answer ----
+ *
+ * Metric only, always. The imperial reveal is deferred to the close of the
+ * block, and there is nothing here that could carry one. */
+
+.feedback {
+  gap: var(--space-30);
+}
+
+.feedback__line {
+  font-family: var(--font-display);
+  font-size: var(--t-question-size);
+  font-weight: var(--t-question-weight);
+  line-height: var(--t-question-line);
+  letter-spacing: var(--t-question-track);
+  color: var(--ink);
+  max-width: 26ch;
+}
+
+/* The miss, local to two values. Not an axis, and never a course wide one:
+ * BUILD.md section 10 cut that and it is not coming back. */
+.miss {
+  padding: var(--space-40) 0 var(--space-30);
+}
+
+.miss__track {
+  position: relative;
+  height: var(--border-reference);
+  background: var(--hairline);
+}
+
+.miss__gap {
+  position: absolute;
+  left: var(--from);
+  right: calc(100% - var(--to));
+  top: 0;
+  height: 100%;
+  background: var(--accent);
+}
+
+.miss__mark {
+  position: absolute;
+  left: var(--at);
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.miss__mark::before {
+  content: '';
+  width: var(--border-hairline);
+  height: var(--space-16);
+  background: var(--ink);
+}
+
+.miss__mark--guess {
+  flex-direction: column-reverse;
+  transform: translateX(-50%) translateY(-100%);
+}
+
+.miss__side {
+  font-family: var(--font-mono);
+  font-size: var(--t-section-label-size);
+  letter-spacing: var(--t-section-label-track);
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.miss__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ---- The correction panel ----
+ *
+ * Shown once, at the close of the block, and only for an anchor that has not
+ * had its one reveal. It names the reasoning error and points at the technique
+ * to use instead. BUILD.md section 7, step 5. */
+
+.panel--correction {
+  gap: var(--space-20);
+  border-left: var(--border-reference) solid var(--accent);
+}
+
+.panel__intro {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  color: var(--muted);
+}
+
+.correction {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding-top: var(--space-16);
+  border-top: var(--border-hairline) solid var(--hairline);
+}
+
+.correction__question {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  color: var(--muted);
+}
+
+.correction__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.correction__title {
+  font-family: var(--font-display);
+  font-size: var(--t-question-size);
+  font-weight: var(--t-question-weight);
+  line-height: var(--t-question-line);
+  letter-spacing: var(--t-question-track);
+  color: var(--ink);
+}
+
+.correction__body {
+  font-family: var(--font-body, var(--font-display));
+  color: var(--ink-2);
+  max-width: var(--t-body-measure);
+}
+
+.correction__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding-top: var(--space-10);
+}
+
+.correction__strategy {
+  color: var(--ink-2);
+  max-width: 44ch;
+}
+
+.correction__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--t-reference-size);
+  line-height: var(--t-reference-line);
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .lesson {
+    gap: var(--space-24);
+  }
+
+  .miss {
+    padding: var(--space-46) 0 var(--space-34);
+  }
+}

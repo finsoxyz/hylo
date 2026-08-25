@@ -1,37 +1,34 @@
 /* Bootstrap.
  *
- * At build step 2 there is one screen and one control, so this file does the
- * smallest possible job: mount the estimate control into the task surface and
- * wire the action row to it. Routing, the session flow and persistence arrive
- * at later steps and belong in their own modules, not here.
+ * Read the content, build the session screen over the shared store, and put it
+ * on the page. Routing across the other screens arrives at build step 7 and
+ * belongs here when it does; nothing else does.
  */
 
-import { createEstimateControl } from './components/estimate-control.js';
+import { loadContent } from './content.js';
+import { mountSession } from './render/session.js';
+import { store } from './store.js';
+import { el } from './render/dom.js';
 
-const mount = document.querySelector('[data-estimate-mount]');
-const submit = document.querySelector('[data-testid="submit-estimate"]');
-const note = document.querySelector('[data-action-note]');
+const root = document.querySelector('[data-session-root]');
 
-if (mount) {
-  const control = createEstimateControl();
-  mount.replaceChildren(control.element);
+/* A content failure is loud in the console with the offending file and key,
+ * per BUILD.md section 4, and plain on screen. It is a broken install rather
+ * than anything the learner did, so the copy says what happened and stops. */
+function reportFailure(error) {
+  console.error(`gradation: the course content could not be read. ${error.message}`);
+  if (!root) return;
+  const panel = el('section', 'panel');
+  panel.append(
+    el('p', 'eyebrow', 'Gradation'),
+    el('h1', 'panel__title', 'The course content did not load'),
+    el('p', 'prose', 'The console names the file and the key. Nothing has been written and no progress is lost.'),
+  );
+  root.replaceChildren(panel);
+}
 
-  /* Lock in estimate stays disabled until the dial has been moved at least
-   * once, so an untouched control cannot be submitted as an answer.
-   * docs/DESIGN.md section 4. */
-  control.element.addEventListener('estimate-ready', () => {
-    if (submit) submit.disabled = false;
-    if (note) note.textContent = '';
-  });
-
-  if (submit) {
-    submit.addEventListener('click', () => {
-      const estimate = control.getEstimate();
-      if (!estimate.moved) return;
-
-      control.lock();
-      submit.disabled = true;
-      if (note) note.textContent = `Locked at ${estimate.reading}. Scoring and feedback arrive with the next build step.`;
-    });
-  }
+if (root) {
+  loadContent()
+    .then((content) => mountSession({ root, content, store }))
+    .catch(reportFailure);
 }

@@ -10,48 +10,15 @@
     <link rel="stylesheet" href="./css/components.css" />
   </head>
   <body>
-    <main class="page stack">
-      <p class="eyebrow"><span class="eyebrow__long">Session 14, </span>Length</p>
-      <p class="transfer-back"><a href="./transfer.html">Transfer</a></p>
-
-      <section class="task-surface" aria-labelledby="question">
-        <div class="task-surface__head">
-          <p class="section-label">Estimate</p>
-          <h1 class="question" id="question">
-            The longest wall of an ordinary American bedroom, corner to corner.
-          </h1>
-        </div>
-
-        <div class="task-surface__body">
-          <div class="estimate-mount" data-estimate-mount>
-            <noscript>
-              <p class="estimate-mount__note">
-                The estimate control needs JavaScript. The question and its references read without it.
-              </p>
-            </noscript>
-          </div>
-
-          <aside class="reference-pair" aria-label="Two references">
-            <div class="reference">
-              <p class="reference__side">Smaller</p>
-              <p class="reference__value">2.4<span class="unit">m</span></p>
-              <p class="reference__label">Ceiling in an American house</p>
-            </div>
-            <div class="reference">
-              <p class="reference__side">Larger</p>
-              <p class="reference__value">4.69<span class="unit">m</span></p>
-              <p class="reference__label">Mid-size sedan, bumper to bumper</p>
-            </div>
-          </aside>
-        </div>
-
-        <div class="task-surface__actions">
-          <button type="button" class="button button--primary" data-testid="submit-estimate" disabled>
-            Lock in estimate
-          </button>
-          <p class="action-note" data-action-note>Move the dial to lock in an estimate.</p>
-        </div>
-      </section>
+    <main class="page stack" data-session-root>
+      <noscript>
+        <p class="eyebrow">Gradation</p>
+        <p class="prose">
+          The course needs JavaScript. The lessons and the estimate control are both built in the
+          browser, and neither has a version that works without it.
+        </p>
+        <p class="transfer-back"><a href="./transfer.html">Transfer</a></p>
+      </noscript>
     </main>
 
     <script type="module" src="./js/main.js"></script>
