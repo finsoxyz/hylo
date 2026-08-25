@@ -244,6 +244,63 @@ the shipped site has no build step.
 is exported for that reason and because the feedback screen needs the same verdict from a
 stored score without rescoring the answer.
 
+## Step 5: scheduler.js and SM-2
+
+**A lapse costs a flat 0.2, not the SM-2 polynomial.** Section 8 gives both a general "standard
+SM-2 ease update" and a lapse specific "drops ease by 0.2", and the two disagree about what
+happens under a grade of 3. Read here as a general rule with an override: a pass takes the
+polynomial, a lapse takes the flat drop. Canonical SM-2 would charge 0.32 at a grade of 2 and
+0.54 at a grade of 0, the latter nearly three times the figure section 8 actually names. The
+cost of this reading is a small discontinuity at the boundary, where the polynomial would have
+charged 0.14 and the lapse branch charges 0.2. Agreed with the repository owner before the
+module was written.
+
+**The grade stays continuous.** Canonical SM-2 takes a whole number because a human presses one
+of six buttons. Here the estimator has already measured the miss far more finely than a sixth
+of the scale, and rounding would throw that away for nothing: the ease polynomial is well
+defined on a real grade and nothing downstream wants the integer.
+
+**`lastReviewedAt` is new, and additive.** Section 8's fallback queue wants the least recently
+tested anchors already marked done, and the section 5 sketch carries nowhere to record when an
+anchor was last seen. Rather than reshape an existing field, which would owe a migration under
+CLAUDE.md rule 6, it sits beside `ease`, `intervalDays` and the rest. Same move as
+`rollingSessions` at step 4, and for the same reason. `store.js` was not touched: it does not
+police the inside of an anchor record.
+
+**The interval multiplication uses the ease this answer just produced**, as canonical SM-2 does,
+and rounds to whole days. A gap of 3.7 days would walk the session away from the hour the
+learner practises at, a little further every repetition.
+
+**Interleaving takes from the fullest unit each time, not by plain rotation.** A rotation empties
+the small units first and leaves the largest one clumped at the tail, which is the blocked by
+unit layout section 8 rules out, arriving by the back door at the end of every session. Taking
+from the bucket with the most left spreads it. Two neighbours share a unit only when no other
+unit has anything to give.
+
+**The 60% cap binds even when nothing is due.** Section 8 says to fill an empty due queue from
+the least recently tested done anchors "rather than rushing new content", so the shortfall is
+taken from those anchors and not by lifting the new material cap. Read the other way, a learner
+with an empty queue would be handed a session of nothing but new anchors, which is the case the
+sentence exists to prevent.
+
+**Two test expectations were wrong on the first run, and the module was right both times.**
+`3 - Number.EPSILON` is exactly 3, since EPSILON is the gap at 1 and the gap at 3 is twice it,
+so the test meant to sit a hair under the lapse boundary was sitting on it. And a five item
+session allows three new, not two: floor(5 * 0.6) is 3, which is the 60% line exactly and
+inside a cap that reads as "no more than". The float hazard the second one suggested was
+checked and is not real: `Math.floor(n * 0.6)` agrees with `Math.floor(n * 6 / 10)` for every
+integer to 100000, so no tolerance was added.
+
+**The browser specs cannot run in the web container, and this is not a step 5 problem.**
+`package-lock.json` resolves `@playwright/test` to 1.62.1, which wants chromium build 1234; the
+container ships build 1194, and `npx playwright install` is refused by the network policy. So
+`npm run check` reports `fail tests` here on nine pre-existing `transfer.spec.js` cases that
+never reach a page. Pointed at the chromium that is present, through a scratchpad config that
+was not committed, 138 pass and the only failure is `transfer.html` logging a 404 for the
+`favicon.ico` the browser asks for on its own. No file in the repository is at fault, and
+nothing was changed to work around it. Raised with the repository owner rather than edited,
+since both `playwright.config.js` and `package.json` are step 0 files.
+
 ## Proposed, not built
 
 
