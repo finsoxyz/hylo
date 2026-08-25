@@ -57,6 +57,29 @@ function storedState(page) {
   }, STATE_KEY);
 }
 
+/**
+ * The held session plan, once it has been written.
+ *
+ * A click that changes route returns as soon as the click is dispatched. The
+ * router paints on the `hashchange` task after it, and the plan is written
+ * when the session screen mounts, so reading storage straight after the click
+ * can land in the gap and find no `activeSession` at all. Poll rather than
+ * assume: on a slower machine that gap is wide enough to lose every time.
+ */
+async function heldSession(page) {
+  await expect
+    .poll(async () => Boolean((await storedState(page))?.activeSession), {
+      message: 'no session plan was written',
+    })
+    .toBe(true);
+  return (await storedState(page)).activeSession;
+}
+
+/** Wait until the session screen is the one on screen. */
+async function sessionOnScreen(page) {
+  await expect(page.locator(SEL.leave)).toBeVisible();
+}
+
 /** Walk from Today into the first drill, past any teaching screens. */
 async function enterFirstDrill(page) {
   await page.locator(SEL.begin).first().click();
@@ -193,15 +216,14 @@ test.describe('navigation', () => {
     // the debounce window, so this is the state a closed tab would leave.
     await page.locator(SEL.leave).click();
     await expect(page.locator(SEL.heading)).toHaveText('Pick up where you stopped');
-    const before = await storedState(page);
-    expect(before.activeSession, 'no session was held for the learner to come back to').toBeTruthy();
+    const before = await heldSession(page);
 
     await page.locator(SEL.begin).click();
     await expect(page.locator(SEL.question).first()).toHaveText(question);
 
-    const after = await storedState(page);
-    expect(after.activeSession.cursor, 'the cursor moved while nobody was answering').toBe(before.activeSession.cursor);
-    expect(after.activeSession.stepIds, 'the session was re-planned instead of resumed').toEqual(before.activeSession.stepIds);
+    const after = await heldSession(page);
+    expect(after.cursor, 'the cursor moved while nobody was answering').toBe(before.cursor);
+    expect(after.stepIds, 'the session was re-planned instead of resumed').toEqual(before.stepIds);
   });
 
   test('the browser back button out of a session resumes the same way', async ({ page }) => {
@@ -209,7 +231,7 @@ test.describe('navigation', () => {
     await enterFirstDrill(page);
 
     const question = await page.locator(SEL.question).first().innerText();
-    const before = await storedState(page);
+    const before = await heldSession(page);
 
     await page.goBack();
     await expect(page.locator(SEL.heading)).toHaveText('Pick up where you stopped');
@@ -217,8 +239,8 @@ test.describe('navigation', () => {
     await page.goForward();
     await expect(page.locator(SEL.question).first()).toHaveText(question);
 
-    const after = await storedState(page);
-    expect(after.activeSession.stepIds).toEqual(before.activeSession.stepIds);
+    const after = await heldSession(page);
+    expect(after.stepIds).toEqual(before.stepIds);
   });
 
   test('an answer given before leaving is still counted after coming back', async ({ page }) => {
@@ -231,18 +253,19 @@ test.describe('navigation', () => {
     await dial.fill(String(await dial.getAttribute('min')));
     await page.locator(SEL.submit).first().click();
 
-    const answered = await storedState(page);
-    expect(Object.keys(answered.activeSession.answers).length).toBe(1);
+    const answered = await heldSession(page);
+    expect(Object.keys(answered.answers).length).toBe(1);
 
     await page.locator(SEL.leave).click();
     await page.locator(SEL.begin).click();
+    await sessionOnScreen(page);
 
-    const resumed = await storedState(page);
+    const resumed = await heldSession(page);
     expect(
-      Object.keys(resumed.activeSession.answers).length,
+      Object.keys(resumed.answers).length,
       'the answer given before leaving was dropped on resume',
     ).toBe(1);
-    expect(resumed.activeSession.cursor).toBe(answered.activeSession.cursor);
+    expect(resumed.cursor).toBe(answered.cursor);
   });
 
   test('focus lands on the incoming screen rather than the top of the document', async ({ page }) => {
@@ -309,9 +332,9 @@ test.describe('navigation', () => {
 
     await page.locator(SEL.navToday).click();
     await page.locator(SEL.begin).click();
+    await sessionOnScreen(page);
 
-    const state = await storedState(page);
-    const planned = state.activeSession.stepIds;
+    const planned = (await heldSession(page)).stepIds;
     expect(planned.length, 'the session came out empty').toBeGreaterThan(0);
     expect(
       planned.filter((id) => id.startsWith('altitude.')),
