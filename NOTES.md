@@ -291,15 +291,42 @@ inside a cap that reads as "no more than". The float hazard the second one sugge
 checked and is not real: `Math.floor(n * 0.6)` agrees with `Math.floor(n * 6 / 10)` for every
 integer to 100000, so no tolerance was added.
 
-**The browser specs cannot run in the web container, and this is not a step 5 problem.**
-`package-lock.json` resolves `@playwright/test` to 1.62.1, which wants chromium build 1234; the
-container ships build 1194, and `npx playwright install` is refused by the network policy. So
-`npm run check` reports `fail tests` here on nine pre-existing `transfer.spec.js` cases that
-never reach a page. Pointed at the chromium that is present, through a scratchpad config that
-was not committed, 138 pass and the only failure is `transfer.html` logging a 404 for the
-`favicon.ico` the browser asks for on its own. No file in the repository is at fault, and
-nothing was changed to work around it. Raised with the repository owner rather than edited,
-since both `playwright.config.js` and `package.json` are step 0 files.
+## Step 5a: the test runner, two step 0 fixes
+
+Both agreed with the repository owner before the edit. Neither is a step 5 file and neither
+changes anything the site ships.
+
+**The browser specs could not launch at all, and nobody had noticed.** `package-lock.json`
+resolves `@playwright/test` to 1.62.1, which pins chromium build 1234. An environment that
+pre-installs browsers into `PLAYWRIGHT_BROWSERS_PATH` may hold a different build, 1194 in the
+case at hand, and `npx playwright install` is refused there by the network policy. Every page
+test then fails on "executable doesn't exist" with no way to fetch the right one.
+
+`playwright.config.js` now looks for the newest chromium actually present and points
+`executablePath` at it. The literal path was deliberately not hardcoded: it would be wrong on
+every other machine. The search returns nothing whenever `PLAYWRIGHT_BROWSERS_PATH` is unset,
+which is the ordinary case on a development machine, so the config is unchanged there and
+Playwright uses the browser it manages itself. `GRADATION_CHROMIUM` overrides the search, and a
+path that does not exist falls back rather than failing. All three cases were checked.
+
+**The favicon 404 was a real bug waiting for step 6, not an artifact.** With the browser
+launching, `transfer.spec.js` failed on the panel logging a console error: a 404 for
+`favicon.ico`. The site declares no icon, so the browser asks for one by itself, and it asks at
+the origin root rather than under the `/gradation/` subpath, which is why the first attempt at a
+fix sat in the wrong branch of `tools/serve.mjs` and did nothing. `smoke.spec.js` carries the
+identical "no console errors" assertion against `index.html`, currently skipped because the
+session flow does not exist yet, so the same failure was going to land on step 6 the moment that
+gate opened.
+
+`tools/serve.mjs` now answers 204 for a favicon request at either location while no
+`favicon.ico` exists, which is what a host with no icon should say. It fires only when the file
+is absent, so a real icon added later is served normally. The alternative, filtering the request
+out of the assertion in the spec, was rejected: it would have taught the specs to ignore a class
+of console error rather than fixing the thing producing it. Whether the site should ship a
+favicon at all is a product question for a later step, and this does not settle it.
+
+With both in place `npm run check` passes: content, rules, and 139 tests, with the three smoke
+specs still skipping themselves pending step 6.
 
 ## Proposed, not built
 

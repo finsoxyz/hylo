@@ -39,6 +39,23 @@ const server = createServer((req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);
   let pathname = decodeURIComponent(url.pathname);
 
+  // A browser asks for a favicon on its own, without the page requesting it,
+  // and it asks at the origin root rather than under the subpath whenever the
+  // page declares no icon of its own. The site ships none, so that request
+  // 404s, and the 404 lands in the console as a page error which fails the
+  // "renders with no console errors" assertion in the specs. That assertion is
+  // about resources the page asked for, and this is not one of them. 204 is
+  // what a host with no icon should answer. Checked before the subpath guard,
+  // because the root request never reaches it, and only while no icon exists,
+  // so a real favicon.ico added later is served normally.
+  if (pathname === '/favicon.ico' || pathname === `${BASE_PATH}favicon.ico`) {
+    if (!existsSync(join(ROOT, 'favicon.ico'))) {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+  }
+
   if (pathname === BASE_PATH.replace(/\/$/, '')) {
     res.writeHead(302, { Location: BASE_PATH });
     res.end();
