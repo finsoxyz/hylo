@@ -1,0 +1,260 @@
+/* Components for Gradation.
+ *
+ * Step 1 covers the drill screen's raised task surface, the bracketing
+ * reference pair, and the action row at the base of the surface. The two stage
+ * estimate control is step 2; the region it will occupy is reserved here so
+ * the proportions of the surface can be judged now.
+ *
+ * docs/DESIGN.md sections 3, 4 and 7.
+ */
+
+/* ---- The task surface ----
+ *
+ * The single raised object on the screen, and the focal point of the drill.
+ * Nothing else on a reading surface is a card. */
+
+.task-surface {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: var(--border-hairline) solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: var(--card-pad-top) var(--card-pad-side) var(--card-pad-bottom);
+  gap: var(--space-24);
+}
+
+.task-surface__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.task-surface__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.task-surface__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  padding-top: var(--space-20);
+  border-top: var(--border-hairline) solid var(--hairline);
+}
+
+/* The question. Read once per item, but it is the thing being answered, so it
+ * heads the surface at every width. */
+.question {
+  font-family: var(--font-display);
+  font-size: var(--t-question-size);
+  font-weight: var(--t-question-weight);
+  line-height: var(--t-question-line);
+  letter-spacing: var(--t-question-track);
+  color: var(--ink);
+  max-width: 22ch;
+}
+
+/* ---- The reference pair ----
+ *
+ * Exactly two references, one below the expected answer and one above it.
+ * Never a list: a list invites scanning, and the skill being trained is
+ * comparison against a reference point. */
+
+.reference-pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.reference {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  border-left: var(--border-reference) solid var(--accent);
+  padding: var(--row-pad-y) 0 var(--row-pad-y) var(--space-12);
+}
+
+.reference__side {
+  font-family: var(--font-mono);
+  font-size: var(--t-section-label-size);
+  font-weight: var(--t-section-label-weight);
+  line-height: var(--t-section-label-line);
+  letter-spacing: var(--t-section-label-track);
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.reference__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  font-size: var(--t-reference-size);
+  font-weight: var(--t-reference-weight);
+  line-height: var(--t-reference-line);
+  letter-spacing: var(--t-reference-track);
+  color: var(--ink);
+}
+
+.reference__value .unit {
+  font-size: max(var(--type-floor), calc(1em * var(--suffix-scale)));
+  letter-spacing: var(--suffix-track);
+  color: var(--muted);
+}
+
+.reference__label {
+  font-family: var(--font-display);
+  font-size: var(--t-body-size);
+  line-height: 1.4;
+  color: var(--ink-2);
+  max-width: 30ch;
+}
+
+/* ---- The estimate control, reserved ----
+ *
+ * Build step 2 fills this region with the range chips and the value dial.
+ * It reserves the height they need so the surface is not re-proportioned when
+ * they arrive. */
+
+.control-slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-height: 168px;
+  padding: var(--space-16);
+  border: var(--border-hairline) dashed var(--hairline);
+  color: var(--muted);
+}
+
+.control-slot__note {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  color: var(--muted);
+}
+
+/* ---- Buttons. docs/DESIGN.md section 4 ---- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hit-target);
+  padding: 0 var(--space-24);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
+  font-weight: var(--t-chip-weight);
+  line-height: var(--t-chip-line);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion-screen) var(--ease),
+    border-color var(--motion-screen) var(--ease),
+    box-shadow var(--motion-screen) var(--ease);
+}
+
+.button--primary {
+  background: var(--accent-solid);
+  color: var(--on-accent);
+  border: var(--border-hairline) solid var(--accent-solid);
+  box-shadow: var(--shadow-button);
+}
+
+.button--primary:hover:not(:disabled) {
+  filter: var(--accent-solid-hover-shift);
+}
+
+.button--primary:active:not(:disabled) {
+  box-shadow: none;
+}
+
+.button--primary:disabled {
+  background: var(--bar-track);
+  border-color: var(--bar-track);
+  color: var(--muted);
+  box-shadow: none;
+  cursor: default;
+}
+
+.button--secondary {
+  background: transparent;
+  color: var(--accent);
+  border: var(--border-hairline) solid var(--accent);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background: var(--accent-tint);
+}
+
+.button--secondary:active:not(:disabled) {
+  border-width: var(--border-reference);
+}
+
+.button--secondary:disabled {
+  border-color: var(--hairline);
+  color: var(--muted);
+  cursor: default;
+}
+
+/* The note beside the action, explaining why the action is not yet available.
+ * Plain and factual, never an apology. */
+.action-note {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  color: var(--muted);
+}
+
+/* ---- 900px and above. docs/DESIGN.md section 7 ----
+ *
+ * The reference pair moves to a column beside the control. It stays inside the
+ * task surface and inside the primary column of the screen: it is content the
+ * learner has to read, and a right hand page rail is where content goes to be
+ * skipped. */
+
+@media (min-width: 900px) {
+  .task-surface {
+    gap: var(--space-30);
+  }
+
+  .task-surface__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+    gap: var(--space-56);
+    align-items: start;
+  }
+
+  .question {
+    max-width: 18ch;
+  }
+
+  .task-surface__actions {
+    padding-top: var(--space-26);
+  }
+}
+
+/* Session detail in the eyebrow is one of the few things that drops below
+ * 900px. docs/DESIGN.md section 7. The shorter form is kept. */
+.eyebrow__long {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .eyebrow__long {
+    display: inline;
+  }
+}
+
+/* Below the breakpoint the task surface is bottom anchored, with the question
+ * at its head and the action at its base. docs/DESIGN.md section 7. Anchoring
+ * it puts the control and the action inside thumb reach on a phone, and leaves
+ * the empty space above rather than below. */
+@media (max-width: 899.98px) {
+  .task-surface {
+    margin-top: auto;
+  }
+}

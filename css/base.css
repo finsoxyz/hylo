@@ -1,0 +1,188 @@
+/* Base styles for Gradation.
+ *
+ * Reset, the two type faces, page level typography, and the layout primitives
+ * every screen sits on. Component appearance lives in components.css.
+ *
+ * Both families are self hosted from ./../fonts/, relative like every other
+ * path in this project, because the site has to run from a file:// URL and
+ * from a GitHub Pages subpath with no server in between.
+ */
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../fonts/newsreader-latin-variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Martian Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('../fonts/martian-mono-latin-variable.woff2') format('woff2');
+}
+
+/* ---- Reset ---- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---- Page ---- */
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: var(--t-body-size);
+  font-weight: var(--t-body-weight);
+  line-height: var(--t-body-line);
+  letter-spacing: var(--t-body-track);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The page column. Gutters come from the token, so they change once at 900px.
+ * The phone safe areas are reserved rather than assumed to be zero. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-inline: calc(var(--gutter) + env(safe-area-inset-left)) calc(var(--gutter) + env(safe-area-inset-right));
+  padding-block: var(--section-gap) calc(var(--section-gap) + env(safe-area-inset-bottom));
+  margin: 0 auto;
+  max-width: 1280px;
+  width: 100%;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+/* Body prose never runs wider than the measure the design sets. */
+.prose {
+  max-width: var(--t-body-measure);
+  color: var(--ink-2);
+}
+
+/* ---- Type roles used across screens ---- */
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--t-eyebrow-size);
+  font-weight: var(--t-eyebrow-weight);
+  line-height: var(--t-eyebrow-line);
+  letter-spacing: var(--t-eyebrow-track);
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-section-label-size);
+  font-weight: var(--t-section-label-weight);
+  line-height: var(--t-section-label-line);
+  letter-spacing: var(--t-section-label-track);
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+/* Every measured quantity is monospace with tabular figures, without
+ * exception, including a value standing alone inside prose. */
+.value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  color: var(--ink);
+}
+
+/* A unit suffix is one third of its value's size, muted, and tracked. */
+.value .unit {
+  font-size: max(var(--type-floor), calc(1em * var(--suffix-scale)));
+  letter-spacing: var(--suffix-track);
+  color: var(--muted);
+}
+
+/* ---- Focus. One ring, drawn with outline so it never shifts layout ---- */
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius);
+}
+
+/* ---- Screen reader only ---- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Reduced motion. Removed, never shortened. docs/DESIGN.md section 5 ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

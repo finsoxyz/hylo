@@ -7,17 +7,20 @@
 //   4. the diagnostic panel states no imperial figure (BUILD.md 7.5, CLAUDE.md 3)
 //   5. progress survives a reload (BUILD.md 3, rule 7)
 //
-// The site does not exist yet. The whole file skips itself, with the reason
-// printed, until index.html is a real entry point.
+// The site is built in slices. The whole file skips itself, with the reason
+// printed, until the session flow exists and there is a drill to walk.
 //
 // Dev only. Never referenced by the site.
 
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
-import { findImperialTokens, readTextFile } from '../tools/patterns.mjs';
+import { findImperialTokens } from '../tools/patterns.mjs';
 
 const INDEX = fileURLToPath(new URL('../index.html', import.meta.url));
+// The flow these tests walk arrives with the session screen at build step 6.
+// Until that module exists there is nothing to click, so the file skips itself.
+const SESSION = fileURLToPath(new URL('../js/render/session.js', import.meta.url));
 
 // Selector contract. Later build steps are expected to honour these, and this
 // list is the place to change them if a name turns out to be wrong.
@@ -38,9 +41,7 @@ const STATE_KEY = 'gradation.state.v1';
 
 function siteReadiness() {
   if (!existsSync(INDEX)) return { ready: false, reason: 'index.html does not exist yet' };
-  const html = readTextFile(INDEX);
-  const hasEntryPoint = /<script\b/i.test(html) || /<link\b/i.test(html);
-  if (!hasEntryPoint) return { ready: false, reason: 'index.html is still a placeholder, it loads no script or stylesheet' };
+  if (!existsSync(SESSION)) return { ready: false, reason: 'the session flow does not exist yet (build step 6)' };
   return { ready: true, reason: '' };
 }
 

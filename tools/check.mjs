@@ -14,11 +14,12 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { readTextFile } from './patterns.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const INDEX = fileURLToPath(new URL('../index.html', import.meta.url));
 const PLAYWRIGHT = fileURLToPath(new URL('../node_modules/@playwright/test/package.json', import.meta.url));
+// The smoke tests walk the session flow, which arrives at build step 6.
+const SESSION = fileURLToPath(new URL('../js/render/session.js', import.meta.url));
 
 const passthrough = process.argv.slice(2);
 
@@ -26,10 +27,7 @@ const passthrough = process.argv.slice(2);
 function smokeBlocker() {
   if (!existsSync(PLAYWRIGHT)) return 'Playwright is not installed. Run npm install, then npx playwright install chromium';
   if (!existsSync(INDEX)) return 'index.html does not exist yet';
-  const html = readTextFile(INDEX);
-  if (!/<script\b/i.test(html) && !/<link\b/i.test(html)) {
-    return 'index.html is still a placeholder, it loads no script or stylesheet';
-  }
+  if (!existsSync(SESSION)) return 'the session flow does not exist yet (build step 6)';
   return null;
 }
 

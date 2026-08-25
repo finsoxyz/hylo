@@ -1,0 +1,258 @@
+/* Design tokens for Gradation.
+ *
+ * Every value here comes from docs/DESIGN.md, sections 1 to 4. This file holds
+ * custom properties and nothing else: no component rules, no layout, no type
+ * assignments. If a colour appears anywhere outside this file, that is a bug.
+ *
+ * Two theme paths. The default setting on most devices is "system", which
+ * stamps no attribute, so dark has to come through prefers-color-scheme. An
+ * explicit choice stamps data-theme on the root element and must win in both
+ * directions, which is why the dark values are written twice.
+ *
+ * The type scale in docs/DESIGN.md section 2 is given as a 1280 / 402 pair per
+ * role. This file is mobile first: the 402 value sits on :root and the 1280
+ * value overrides at the single 900px breakpoint from section 7.
+ */
+
+:root {
+  /* ---- Colour, light. docs/DESIGN.md section 1 ---- */
+  --ground: #eaece9;
+  --surface: #fdfdfc;
+  --hairline: #d3d7d2;
+  --rule: #c9cfca;
+  --ink: #131816;
+  --ink-2: #3c443f;
+  --muted: #5a625e;
+  --label: #616965;
+  --accent: #0b5650;
+  --accent-solid: #12433e;
+  --accent-tint: #dfe7e5;
+  --bar-track: #cfd5d0;
+  --on-accent: #f2f4f1;
+
+  /* Primary button hover is 6% darker in light, 8% lighter in dark. Expressed
+   * as a filter rather than a second hex so the two stay in step. */
+  --accent-solid-hover-shift: brightness(0.94);
+
+  /* ---- Shadow. Section 1. The only raised things in the product ---- */
+  --shadow-card: 0 18px 44px rgba(24, 36, 33, 0.14);
+  --shadow-nav: 0 10px 26px rgba(30, 40, 38, 0.14);
+  --shadow-button: 0 6px 16px rgba(18, 67, 62, 0.28);
+
+  /* ---- Spacing. Section 3 ---- */
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-22: 22px;
+  --space-24: 24px;
+  --space-26: 26px;
+  --space-30: 30px;
+  --space-34: 34px;
+  --space-40: 40px;
+  --space-46: 46px;
+  --space-56: 56px;
+  --space-80: 80px;
+  --space-88: 88px;
+  --space-96: 96px;
+
+  /* Layout measures that differ by width. 402 values here, 1280 below. */
+  --gutter: var(--space-22);
+  --section-gap: var(--space-24);
+  --card-pad-top: var(--space-22);
+  --card-pad-side: var(--space-22);
+  --card-pad-bottom: var(--space-22);
+  --row-pad-y: 9px;
+
+  /* ---- Radii and borders. Section 3 ---- */
+  --radius: 0;
+  --border-hairline: 1px;
+  --border-reference: 2px;
+  --border-marker: 3px;
+  --bar-height: 4px;
+
+  /* ---- Focus. Section 4, named once and used everywhere ---- */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  /* Minimum hit target at 402. Section 4. */
+  --hit-target: 44px;
+
+  /* ---- Type families. The @font-face rules live in base.css ---- */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'Martian Mono', ui-monospace, 'DejaVu Sans Mono', monospace;
+
+  /* ---- Type scale, 402. Section 2 ---- */
+  --t-headline-size: 38px;
+  --t-headline-weight: 300;
+  --t-headline-line: 1;
+  --t-headline-track: -0.025em;
+
+  --t-question-size: 24px;
+  --t-question-weight: 400;
+  --t-question-line: 1.2;
+  --t-question-track: 0;
+
+  --t-question-review-size: 34px;
+  --t-question-review-weight: 300;
+  --t-question-review-line: 1.1;
+  --t-question-review-track: -0.025em;
+
+  --t-correction-size: 36px;
+  --t-correction-weight: 300;
+  --t-correction-line: 1.08;
+  --t-correction-track: -0.025em;
+
+  --t-body-size: 16px;
+  --t-body-weight: 400;
+  --t-body-line: 1.6;
+  --t-body-track: 0;
+  --t-body-measure: 54ch;
+
+  --t-readout-size: 34px;
+  --t-readout-weight: 500;
+  --t-readout-line: 0.9;
+  --t-readout-track: -0.04em;
+
+  --t-dial-size: 40px;
+  --t-dial-weight: 500;
+  --t-dial-line: 1;
+  --t-dial-track: -0.03em;
+
+  --t-count-size: 68px;
+  --t-count-weight: 500;
+  --t-count-line: 0.86;
+  --t-count-track: -0.05em;
+
+  --t-reference-size: 15px;
+  --t-reference-weight: 400;
+  --t-reference-line: 1.3;
+  --t-reference-track: 0;
+
+  --t-row-size: 12px;
+  --t-row-weight: 400;
+  --t-row-line: 1.5;
+  --t-row-track: 0;
+
+  --t-chip-size: 10px;
+  --t-chip-weight: 400;
+  --t-chip-line: 1.2;
+  --t-chip-track: 0;
+
+  --t-section-label-size: 9px;
+  --t-section-label-weight: 400;
+  --t-section-label-line: 1.2;
+  --t-section-label-track: 0.22em;
+
+  --t-eyebrow-size: 9px;
+  --t-eyebrow-weight: 400;
+  --t-eyebrow-line: 1.2;
+  --t-eyebrow-track: 0.24em;
+
+  /* Unit suffixes are one third of their value's size. Section 2. That rule
+   * meets the other rule in the same section, that nothing renders below 9px,
+   * on the smaller values, so the suffix takes whichever is larger. */
+  --suffix-scale: 0.3333;
+  --suffix-track: 0.1em;
+  --type-floor: 9px;
+
+  /* ---- Motion. Section 5. Removed, not shortened, under reduced motion ---- */
+  --motion-marker: 160ms;
+  --motion-readout: 240ms;
+  --motion-screen: 120ms;
+  --motion-panel: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Dark, for the system setting, which stamps no attribute. Guarded so an
+ * explicit light choice is not overridden by the device preference. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --ground: #14171a;
+    --surface: #1e2225;
+    --hairline: #2c3134;
+    --rule: #3a4144;
+    --ink: #f4f6f4;
+    --ink-2: #c0c7c3;
+    --muted: #9aa39e;
+    --label: #a09889;
+    --accent: #5fbdaf;
+    --accent-solid: #16302d;
+    --accent-tint: #1b2a29;
+    --bar-track: #333a3d;
+    --on-accent: #8fdccd;
+
+    --accent-solid-hover-shift: brightness(1.08);
+
+    --shadow-card: 0 20px 46px rgba(0, 0, 0, 0.5);
+    --shadow-nav: 0 12px 30px rgba(0, 0, 0, 0.55);
+    --shadow-button: none;
+  }
+}
+
+/* Dark, chosen explicitly. Same values, so the toggle wins over a light device. */
+:root[data-theme='dark'] {
+  --ground: #14171a;
+  --surface: #1e2225;
+  --hairline: #2c3134;
+  --rule: #3a4144;
+  --ink: #f4f6f4;
+  --ink-2: #c0c7c3;
+  --muted: #9aa39e;
+  --label: #a09889;
+  --accent: #5fbdaf;
+  --accent-solid: #16302d;
+  --accent-tint: #1b2a29;
+  --bar-track: #333a3d;
+  --on-accent: #8fdccd;
+
+  --accent-solid-hover-shift: brightness(1.08);
+
+  --shadow-card: 0 20px 46px rgba(0, 0, 0, 0.5);
+  --shadow-nav: 0 12px 30px rgba(0, 0, 0, 0.55);
+  --shadow-button: none;
+}
+
+/* The single breakpoint. Section 7. Above it, the 1280 column of the scale. */
+@media (min-width: 900px) {
+  :root {
+    --gutter: var(--space-96);
+    --section-gap: var(--space-40);
+    --card-pad-top: var(--space-34);
+    --card-pad-side: var(--space-40);
+    --card-pad-bottom: 38px;
+    --row-pad-y: 11px;
+
+    --t-headline-size: 58px;
+
+    --t-question-size: 38px;
+    --t-question-line: 1.15;
+
+    --t-question-review-size: 54px;
+    --t-question-review-line: 1.06;
+
+    --t-correction-size: 62px;
+
+    --t-body-size: 19px;
+    --t-body-line: 1.62;
+
+    --t-readout-size: 58px;
+
+    --t-dial-size: 34px;
+
+    --t-count-size: 92px;
+
+    --t-reference-size: 17px;
+
+    --t-row-size: 13px;
+
+    --t-chip-size: 11px;
+
+    --t-section-label-size: 10px;
+
+    --t-eyebrow-size: 10px;
+  }
+}
