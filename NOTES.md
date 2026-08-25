@@ -180,6 +180,70 @@ longer held back by one covering a part that does not exist yet. The step is ren
 `smoke` to `tests` in the summary. `tests/smoke.spec.js` and its `SEL` contract were not
 touched.
 
+## Step 4: estimator.js and the scoring logic
+
+**Temperature does not have a ratio scale, so it does not get log ratio.** A guess of 0 or a
+true value below freezing makes `Math.log(guess / actual)` meaningless or undefined, and the
+temperature unit already ships with drills whose answers sit near zero. Kelvin was tried on
+paper and rejected: 28 degrees is about 301 K, so a 10% log error there is 30 K, which would
+pass any answer the learner could physically produce. What ships instead is a small table of
+interval scale units in `estimator.js`. Temperature scores on the plain difference, with 2
+degrees on target and 4 degrees close, and the resulting error is rescaled onto the same axis
+as the log ratio error: the 2 degree edge lands on 0.10, the 4 degree edge on 0.22, and the
+line continues at that slope beyond it. One consequence worth keeping in view: the step 5
+scheduler formula `q = clamp(5 - err * 12, 0, 5)` therefore works on temperature with no
+special case, and the lapse boundary falls at about 3.4 degrees.
+
+The two tolerances are a derivation, not a figure from BUILD.md. They come from the bands the
+`temperature` unit teaches, which are 5 to 8 degrees wide: a miss of 2 degrees keeps you inside
+the band you were aiming at, and 4 puts you in the next one.
+
+**The percentage is computed from the fraction, not from the error.** BUILD.md's own worked
+line is "You said 3 m. It's 4.8, so you were 38% under", and 38 is `(3 - 4.8) / 4.8`, not
+anything the log produces. Deriving the printed figure from the log would put a number on
+screen that does not follow from the two values printed beside it.
+
+**Zero is normalised in two places.** An exact answer must score `0` rather than `1.1e-16`, so
+the ratio is compared against an epsilon before the log is kept, and `magnitudeOut` is coerced
+away from `-0`, which `Math.round` produces for any small negative and which fails an
+`Object.is` comparison against 0.
+
+**A diagnostic cannot be read before `close`.** `record` returns only whether one was queued
+and, when it was not, why. That makes the deferral in BUILD.md section 7 step 5 a property of
+the engine rather than a rule the session screen has to remember, and it is what the queue
+tests assert. The four conditions are checked in one place, `mayReveal`.
+
+**The correction panel holds no imperial data at all, so it cannot leak any.** The module has
+no imperial figures in it, in code or in comments, which is also what the rules linter requires
+of every path outside `js/render/diagnostic.js` and the aviation content.
+
+**A reference has to be enough smaller than the answer to be worth counting.** The first
+version picked the largest reference below the answer, which for a 4.8 m wall and a sedan at
+4.7 m produced "this is about one of them". Useless. It now takes the largest reference that is
+at least 1.5 times smaller, and falls back to the largest below the answer when none of them
+are, so the wall is diagnosed against the ceiling and reads "about 2 of them".
+
+**`rollingSessions` is new, and additive.** BUILD.md section 7 asks for three separate sessions
+represented in the last twelve drills, and section 5's `rollingAccuracy` is a bare list of
+numbers that cannot answer that. Rather than change the shape of an existing field, which would
+owe a migration under CLAUDE.md rule 6, a parallel array of session dates sits beside it.
+`store.js` was not touched: it does not police the inside of a unit record, and both arrays are
+written together by `recordDrillScore`.
+
+**The SM-2 grade mapping is not here.** BUILD.md puts `q = clamp(5 - err * 12, 0, 5)` in
+section 8, which is step 5. The estimator produces the error and stops.
+
+**The unit tests are a Playwright spec.** They run in Node and touch no page, but living under
+`tests/` means `npm run check` picks them up with no fourth step in `tools/check.mjs`, no new
+script in `package.json`, and no second test runner in a repository whose whole point is that
+the shipped site has no build step.
+
+**One boundary cannot be tested through a guess.** No estimate round trips through `exp` and
+`log` to land on exactly 0.22, so the strictness of the two bounds is asserted against
+`tierForError` directly and the scored path is tested either side of each bound. `tierForError`
+is exported for that reason and because the feedback screen needs the same verdict from a
+stored score without rescoring the answer.
+
 ## Proposed, not built
 
 
