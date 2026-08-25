@@ -1,0 +1,323 @@
+{
+  "id": "mass-balance",
+  "tier": "aviation",
+  "title": "Mass and balance",
+  "estimatedMinutes": 60,
+  "objectives": [
+    "Work out the mass of a fuel load from its volume, and say why the answer moves with temperature.",
+    "Give the empty mass, maximum takeoff mass and useful load of a Cessna 172, and say what the useful load has to cover.",
+    "Explain why an aircraft within its mass limit can still be loaded illegally, in terms of where the mass sits."
+  ],
+  "summary": "An aircraft is limited by mass and by where that mass is, and the two limits are separate. Exceed the mass and it will not climb, will not stop in the distance available, and is no longer covered by the performance figures in the handbook. Get the balance wrong and the aeroplane may be perfectly within its mass and uncontrollable. The number that catches most people is fuel, because it is bought and pumped by volume and it is loaded and balanced by mass, and the figure connecting them is not a constant. Jet A is about 0.804 kg per litre at 15 degrees Celsius and runs from about 0.775 to about 0.840 across the temperature range it is used in, which is an 8% spread. Avgas is lighter still, around 0.72. Treating any of those as fixed is precisely the error this unit trains against, because on a full airliner an 8% error in fuel density is measured in tonnes.",
+  "furtherReading": [
+    "ASTM D1655, Standard Specification for Aviation Turbine Fuels, which gives the permitted density range for Jet A at 15 degrees Celsius as 775 to 840 kg per cubic metre.",
+    "Textron Aviation, Cessna 172S Pilot's Operating Handbook, section 6, Weight and Balance, including the loading graph and the centre of gravity envelope.",
+    "FAA Advisory Circular 120-27, Aircraft Weight and Balance Control, on standard average passenger masses and how often they are re-surveyed.",
+    "Transportation Safety Board of Canada report on the Gimli Glider, Air Canada 143, 1983, in which a fuel quantity was calculated with the wrong density figure and the aircraft ran out of fuel at 41 000 ft."
+  ],
+  "glossary": [
+    { "term": "Empty mass", "symbol": "kg", "definition": "The aircraft with everything permanently installed, including unusable fuel and full oil, and nothing else." },
+    { "term": "Useful load", "symbol": "kg", "definition": "Maximum takeoff mass minus empty mass. Everything you get to put in: fuel, people, baggage." },
+    { "term": "Maximum takeoff mass", "symbol": "kg", "definition": "The heaviest the aircraft may be when the wheels leave the ground. Often written MTOW, where the W stands for weight." },
+    { "term": "Centre of gravity", "symbol": "CG", "definition": "The point the aircraft balances about. It has to sit inside a published envelope, and the envelope changes shape with mass." },
+    { "term": "Arm", "symbol": "", "definition": "The distance from a reference point to where an item of mass sits. Multiplied by the mass it gives a moment." },
+    { "term": "Moment", "symbol": "", "definition": "Mass multiplied by arm. Moments add, which is what makes the whole calculation a matter of addition rather than geometry." },
+    { "term": "Density", "symbol": "kg/L", "definition": "Mass per unit volume. For aviation fuel it varies with temperature and with the batch, and treating it as fixed is the error this unit exists to prevent." },
+    { "term": "Standard passenger mass", "symbol": "kg", "definition": "An assumed figure used to load airliners without weighing everyone. Re-surveyed periodically, and revised upward when it drifts." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "mass-balance.fuel-density",
+      "title": "Fuel is sold by volume and flown by mass",
+      "estimatedMinutes": 8,
+      "prose": "A fuel truck meters litres. An aircraft cares about kilograms. Between those two facts sits a number that is not a constant, and a good deal of aviation's worst arithmetic has happened in that gap.\n\nJet A has a density of about 0.804 kg per litre at 15 degrees Celsius. The specification permits anything from 775 to 840 kg per cubic metre at that temperature, so different batches from different refineries differ by up to 8% before temperature is considered at all.\n\nThen temperature moves it. Fuel expands as it warms, so the same mass takes up more volume, so the density falls. Roughly, density drops about 0.0007 kg per litre for every degree of warming. Fuel loaded at 35 degrees on a Florida ramp in July is meaningfully lighter per litre than the same fuel at 5 degrees.\n\nAvgas, which is what you will actually be putting in a training aircraft, is lighter again: around 0.72 kg per litre.\n\nSo the honest statement is that Jet A is 0.775 to 0.840 kg per litre depending on batch and temperature, with 0.80 as a working figure, and anyone who quotes you a single number without a range has told you less than they think.\n\nThat matters at scale. A 737 uprating 20 000 litres of fuel with an assumed density 5% high has 1000 litres less than it thinks, which is close to a tonne of fuel that is not on board. On a short sector nobody notices. On a long one with a diversion at the end, it is the whole reserve.\n\nThe accident everybody in aviation knows about is Air Canada 143 in 1983, and it is worth knowing accurately because the popular version is wrong. The aircraft was one of the first in the fleet delivered with metric fuel figures rather than imperial ones. The fuel gauges were unserviceable, so the quantity was worked out by hand from a dipstick reading in centimetres, and the conversion factor used was the one for pounds per litre rather than kilograms per litre. The aircraft left with about half the fuel it needed, ran both engines dry at 41 000 ft, and was glided to a disused airfield at Gimli, Manitoba by a captain who happened to be a glider pilot. Everybody survived.\n\nThe lesson usually drawn is that mixing units is dangerous. The better lesson is more specific: the density figure connecting volume to mass is the single point in the whole chain where an error is invisible, because nothing downstream of it looks wrong. Everything else in a fuel calculation is checkable against something. That number is not, and it deserves a second look every time."
+      ,
+      "visual": "mass-balance.density-spread",
+      "visualSpec": {
+        "kind": "deviation-scale",
+        "note": "Density on the horizontal axis from 0.70 to 0.85 kg per litre. Jet A drawn as a band spanning its specification range rather than as a point, with the 15 degree nominal marked inside it and arrows showing which way temperature moves it. Avgas as a separate band below. Beside it, what a 5% density error costs in tonnes on a 20 000 litre uplift.",
+        "elements": [
+          { "label": "Avgas 100LL", "detail": "about 0.72 kg/L, drawn as a narrow band" },
+          { "label": "Jet A specification range", "detail": "0.775 to 0.840 kg/L at 15 degrees, drawn as a wide band" },
+          { "label": "nominal", "detail": "0.804 kg/L, marked inside the band, labelled as a working figure not a constant" },
+          { "label": "temperature", "detail": "arrows showing density falling as the fuel warms, about 0.0007 per degree" },
+          { "label": "what it costs", "detail": "a 5% error on a 20 000 L uplift, shown as roughly 800 kg missing" }
+        ],
+        "monospaceValues": ["0.72", "0.775", "0.804", "0.840"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "mass-balance.useful-load",
+      "title": "The aircraft you will train on cannot carry what you expect",
+      "estimatedMinutes": 7,
+      "prose": "A Cessna 172S has a maximum takeoff mass of 1157 kg. Empty, it is around 767 kg. The difference, about 390 kg, is the useful load, and it has to cover the fuel, the people and everything they brought.\n\nFull fuel is 201 litres usable, and Avgas at 0.72 kg per litre makes that about 145 kg.\n\nSo with full tanks you have about 245 kg left for people and baggage.\n\nTwo adults at the mean American figures, 91 and 78 kg, come to 169. That leaves 76 kg, which will take two more people only if they are small, and leaves nothing much for bags.\n\nFour adults at those masses is 338 kg, which is 93 kg over what is available with full tanks. So the aircraft cannot carry four adults and full fuel. Not may not, cannot: the mass does not exist.\n\nThis surprises people the first time, and it is worth sitting with, because it reframes what a light aircraft is. A four seat aeroplane is a four seat aeroplane with reduced fuel, or a two seat aeroplane with full tanks and range. The trade between payload and fuel is continuous and it is made before every flight.\n\nThe general shape holds across light aviation. Useful load is roughly a third of maximum takeoff mass, fuel is roughly a third to a half of the useful load, and what is left is smaller than the number of seats implies.\n\nCompare that with a 737-800, which has a maximum takeoff mass around 79 000 kg and an operating empty mass around 41 400 kg. The useful load there is about 37 600 kg, or 48% of the maximum, and it has to cover fuel, passengers, bags and cargo. Larger aircraft carry proportionally more, which is one of the reasons aviation scales the way it does.\n\nThe habit worth building now, before you ever do this for real, is deciding the fuel load from the mission rather than filling the tanks by default. Full tanks are not the safe option if they cost you the ability to carry the people you came with, and the decision is arithmetic done on the ground rather than judgement exercised in the air."
+      ,
+      "visual": "mass-balance.useful-load",
+      "visualSpec": {
+        "kind": "stacked-bar",
+        "note": "One bar for the Cessna 172S at true proportion: empty mass, then the useful load subdivided into full fuel, two adults, and what is left. A second bar beside it showing the same aircraft with reduced fuel and four adults, so the trade is seen as one bar rearranged rather than described. A third bar for a 737-800 at true relative proportion beside them both.",
+        "elements": [
+          { "label": "172S empty", "detail": "767 kg" },
+          { "label": "full fuel", "detail": "201 L of Avgas, about 145 kg" },
+          { "label": "two adults", "detail": "169 kg at the US mean figures" },
+          { "label": "what is left", "detail": "76 kg, shaded as the remainder" },
+          { "label": "the alternative loading", "detail": "four adults at 338 kg with fuel cut to about 50 kg, roughly 70 L" },
+          { "label": "737-800 for scale", "detail": "41 400 kg empty against 79 000 kg maximum, proportions only" }
+        ],
+        "monospaceValues": ["1157 kg", "767 kg", "145 kg", "390 kg"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "mass-balance.where-the-mass-sits",
+      "title": "Within limits and still loaded wrong",
+      "estimatedMinutes": 7,
+      "prose": "Mass is only half of it. The other half is where the mass is, and an aircraft can be comfortably under its maximum and still be loaded illegally and dangerously.\n\nThe idea is a seesaw. Every item of mass sits at some distance from a reference point, and that distance is called the arm. Multiply the mass by the arm and you get a moment. Add every moment, divide by the total mass, and you have the position of the centre of gravity.\n\nThat position has to sit inside a published envelope, and the envelope is a shape rather than a pair of numbers, because the allowable range of centre of gravity changes with how heavy the aircraft is.\n\nWhat goes wrong at each end is different, which is why both edges exist.\n\nToo far forward and the aircraft is nose heavy. The tail cannot generate enough download to raise the nose, so it takes more runway, it is reluctant to rotate, and in the worst case it cannot be flared for landing. It is stable, and it is stable in a way you cannot overcome.\n\nToo far aft and the aircraft is nose light. It becomes progressively less stable, the stall behaviour deteriorates sharply, and recovery from a spin can become impossible. This is the dangerous end, and it is the one that gets reached by loading baggage into the rear compartment because that is where the space is.\n\nThe arithmetic is genuinely easy. It is addition and one division, and the handbook provides a graph so that even the division can be skipped. What makes it a discipline rather than a calculation is doing it every time, including on the flights where you are confident it will be fine.\n\nAnd the reason for that is the same reason the fuel density number deserves a second look. A centre of gravity outside the envelope produces an aircraft that looks entirely normal on the ramp, taxis normally, and behaves normally right up until the moment it does not. There is no point during the flight at which it announces itself, so the only opportunity to catch it is on the ground, before the arithmetic stops being theoretical."
+      ,
+      "visual": "mass-balance.envelope",
+      "visualSpec": {
+        "kind": "envelope-diagram",
+        "note": "The Cessna 172S centre of gravity envelope drawn properly: mass up the side, centre of gravity position across, the permitted region as a closed shape. Two loading cases plotted on it, one inside and one outside the aft limit, with the loading that produced each written beside the point rather than in a legend.",
+        "elements": [
+          { "label": "the envelope", "detail": "the permitted region, narrowing toward the top as mass increases" },
+          { "label": "forward limit", "detail": "the left edge, annotated with what goes wrong: reluctant rotation, no flare authority" },
+          { "label": "aft limit", "detail": "the right edge, annotated with what goes wrong: reduced stability, degraded stall and spin behaviour" },
+          { "label": "a good loading", "detail": "two front seats, full fuel, small bag, plotted inside" },
+          { "label": "a bad loading", "detail": "same mass, the bag moved to the rear compartment, plotted outside the aft limit" }
+        ],
+        "monospaceValues": ["1157 kg", "767 kg"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "mass-balance.standard-masses",
+      "title": "The passengers nobody weighs",
+      "estimatedMinutes": 6,
+      "prose": "An airline cannot weigh every passenger, so it uses standard average masses: an assumed figure per person, applied to the whole load.\n\nThe figures are set by the regulator and re-surveyed periodically, and they include clothing and carry-on baggage. In the United States the summer figure for an average adult passenger with carry-on has stood around 86 kg, with a winter figure a couple of kilograms higher to account for coats.\n\nThat approach works because of the law of large numbers. On a full 737 with 175 passengers, the individual differences average out and the total is close to right. It works far less well on a small aircraft, and the regulations reflect that: below a certain number of seats, standard masses are not permitted and people get weighed or asked.\n\nThe figures drift, and the drift is the interesting part. Population mass has risen measurably over recent decades while the standard figures are only updated when somebody runs a survey, so a fleet flying on figures from the last survey is systematically loading light on paper and heavy in reality. Every revision in recent decades has been upward.\n\nThere is a genuine tension here that the industry does not resolve elegantly. Weighing passengers individually is accurate, and it is intrusive and slow. Using an average is fast, and it is wrong for any particular flight in a way nobody can see. The compromise is periodic surveys, generous margins, and a rule that small aircraft do not get to use the shortcut.\n\nThe reason this belongs in a course about measurement intuition is that it is a case where the measurement itself is a policy decision. The mass of the aircraft is a physical fact. The mass the paperwork says is a convention agreed between an airline and a regulator, based on a survey taken some years ago, and the gap between the two is invisible to everybody involved until somebody goes and measures it again.\n\nThat is worth carrying into every figure in this tier. A number in a document is a claim made by somebody, at a time, using a method. Knowing which is part of knowing the number."
+      ,
+      "visual": "mass-balance.standard-vs-actual",
+      "visualSpec": {
+        "kind": "distribution-with-line",
+        "note": "The distribution of actual adult passenger masses, skewed with a long upper tail, with the standard assumed figure drawn as a vertical line through it. Beside it, the accumulated error across 175 passengers drawn as a single bar, showing how a small per-person gap becomes a large total.",
+        "elements": [
+          { "label": "actual distribution", "detail": "skewed, long upper tail, peak below the mean" },
+          { "label": "standard figure", "detail": "about 86 kg including clothing and carry-on, drawn as a line" },
+          { "label": "the gap", "detail": "shaded between the assumed figure and the true mean" },
+          { "label": "accumulated", "detail": "the same gap multiplied by 175 passengers, drawn as one bar in kilograms" }
+        ],
+        "monospaceValues": ["86 kg", "175"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "mass-balance.anchors-trainer",
+      "title": "The masses of the aircraft you will train on",
+      "estimatedMinutes": 6,
+      "intro": "Four figures from the Cessna 172S handbook. Between them they decide every loading decision you will make in the aircraft, and the arithmetic connecting them is one subtraction.",
+      "anchors": [
+        {
+          "id": "empty",
+          "label": "Cessna 172S, empty mass",
+          "value": 767,
+          "unit": "kg",
+          "note": "Varies between individual aircraft by twenty kilograms or more depending on avionics and paint, which is why every aircraft carries its own weighing record rather than a type figure. Use the sheet in the aircraft, not this number.",
+          "source": "Textron Aviation, Cessna 172S typical basic empty mass, about 1691 lb, which is 767 kg. Individual aircraft are weighed and carry their own figure in the equipment list."
+        },
+        {
+          "id": "mtow",
+          "label": "Cessna 172S, maximum takeoff mass",
+          "value": 1157,
+          "unit": "kg",
+          "note": "A hard limit. Above it the performance figures in the handbook do not apply, the aircraft has not been tested, and the certification does not cover it.",
+          "source": "Textron Aviation, Cessna 172S Pilot's Operating Handbook, section 2: maximum takeoff weight 2550 lb, which is 1157 kg."
+        },
+        {
+          "id": "full-fuel",
+          "label": "Cessna 172S, full usable fuel",
+          "value": 145,
+          "unit": "kg",
+          "note": "201 litres of Avgas at about 0.72 kg per litre. Over a third of the useful load, which is why filling the tanks by default is a decision rather than a formality.",
+          "source": "Textron Aviation specification: 201 L usable fuel. Avgas 100LL at about 0.72 kg per litre gives 145 kg."
+        },
+        {
+          "id": "useful-load",
+          "label": "Cessna 172S, useful load",
+          "value": 390,
+          "unit": "kg",
+          "note": "Maximum takeoff mass minus empty mass. Everything you put in comes out of this: fuel, people, bags. Roughly a third of the aircraft's total mass, which is typical for light aviation.",
+          "source": "1157 kg maximum takeoff mass less 767 kg typical empty mass, giving about 390 kg. The figure for any individual aircraft comes from its own weighing record."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "mass-balance.anchors-loads",
+      "title": "What goes in, and what it weighs",
+      "estimatedMinutes": 6,
+      "intro": "Four figures for the things you load. Two are regulatory assumptions rather than measurements, which is itself the point of this set.",
+      "anchors": [
+        {
+          "id": "avgas-density",
+          "label": "Avgas 100LL density",
+          "value": 0.72,
+          "unit": "kg/L",
+          "note": "Lighter than Jet A and lighter than water. Like Jet A it moves with temperature, though the consequences are smaller because the volumes are smaller.",
+          "source": "ASTM D910 aviation gasoline. Avgas 100LL density is about 0.72 kg per litre at 15 degrees Celsius, commonly quoted as 6.0 lb per US gallon."
+        },
+        {
+          "id": "jeta-density",
+          "label": "Jet A density at 15 degrees",
+          "value": 0.804,
+          "unit": "kg/L",
+          "note": "A working figure inside a real range, not a constant. The specification permits 0.775 to 0.840 at this temperature, and warming the fuel drops it further at about 0.0007 per degree.",
+          "source": "ASTM D1655 Standard Specification for Aviation Turbine Fuels: density at 15 degrees Celsius between 775 and 840 kg per cubic metre. 804 is the commonly used nominal."
+        },
+        {
+          "id": "standard-passenger",
+          "label": "Standard adult passenger, with carry-on",
+          "value": 86,
+          "unit": "kg",
+          "note": "An assumption agreed between operators and the regulator, re-surveyed periodically and revised upward every time. Not permitted on small aircraft, where people are weighed or asked.",
+          "source": "FAA Advisory Circular 120-27 standard average passenger weights, summer figure including carry-on baggage, about 190 lb, which is 86 kg. Winter figures are a few kilograms higher."
+        },
+        {
+          "id": "airliner-mtow",
+          "label": "Boeing 737-800, maximum takeoff mass",
+          "value": 79000,
+          "unit": "kg",
+          "note": "About seventy times the Cessna, and with proportionally more of it available as payload: nearly half, against a third for the light aircraft. Scale works in aviation's favour here.",
+          "source": "Boeing 737-800 specification: maximum takeoff weight 79 016 kg, operating empty weight about 41 400 kg depending on configuration."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "mass-balance.unit-iteration",
+      "title": "Unit iteration",
+      "estimatedMinutes": 8,
+      "strategy": "unit-iteration",
+      "prose": "Unit iteration here means building a load one item at a time and keeping a running total, which is exactly how a loading sheet works and exactly how it should be done in your head first.\n\nThe reason to do it in your head before doing it on paper is that the paper version cannot catch a mistake. It adds whatever you put into it. A rough running total made first gives you something to check the paper against, and a disagreement between the two is the only signal you will get.\n\nThe sequence matters. Fuel first, because it is the largest single item and the one you can change. Then people, then bags. Working that way round means the item you have flexibility over is the one you have already accounted for.",
+      "workedExample": {
+        "setup": "You want to fly a Cessna 172S with three friends and enough fuel for a two hour flight plus reserve.",
+        "steps": [
+          "Start from the useful load. 390 kg, which is everything available.",
+          "Fuel first, and work out what the mission needs rather than filling the tanks. Two hours at about 34 litres an hour is 68 litres, plus a 45 minute reserve at the same rate is another 26, so call it 95 litres. At 0.72 kg per litre that is about 68 kg.",
+          "Running total: 390 minus 68 leaves 322 kg for people and bags.",
+          "People. Four of you, and at your age closer to 70 kg each than to the adult mean, so about 280 kg. Running total: 42 kg left.",
+          "Bags. Forty-two kilograms across four people is about ten each, which is a small bag and no more. That is the flight you can actually take.",
+          "Now check the other end. Would full fuel have worked? 145 kg of fuel plus 280 kg of people is 425 kg against a useful load of 390. No, over by 35 kg."
+        ],
+        "result": "It flies with about 95 litres and light bags, and it does not fly with full tanks. Notice that the answer was a decision rather than a number: the arithmetic did not tell you the mass, it told you which flight was available. And notice that the mass check is only half the job, because all of this still has to be inside the balance envelope, which four people and bags in the back is exactly the case most likely to break."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "mass-balance.bracketing",
+      "title": "Bracketing",
+      "estimatedMinutes": 7,
+      "strategy": "bracketing",
+      "prose": "Bracketing in mass and balance is a sanity check rather than a method, and it is the step that catches the errors the arithmetic cannot.\n\nThe brackets are the aircraft's own limits. Empty mass at the bottom, maximum takeoff mass at the top. Any total that lands outside those is wrong, and any total that lands suspiciously close to either is worth recomputing.\n\nThe specific error it catches is a factor of ten or a wrong density, both of which produce answers that are arithmetically consistent and physically absurd. That is the class of mistake a loading sheet will happily accept and a bracket will not.",
+      "workedExample": {
+        "setup": "Somebody hands you a completed loading sheet for a Cessna 172 showing a takeoff mass of 1050 kg and asks you to check it before the flight.",
+        "steps": [
+          "Bracket first, before reading any line of the sheet. Empty is about 767 and maximum is 1157. Is 1050 between them? Yes, and it is high in the range but not at the edge.",
+          "Check the load implied. 1050 minus 767 is 283 kg of useful load used, out of 390 available. That is about three quarters, which is plausible for a real flight.",
+          "Now check the largest single line, which is fuel. The sheet says 120 litres. At 0.72 that is 86 kg. Does the sheet say 86? If it says 120, somebody has written litres into a kilograms column, and the total is 34 kg light.",
+          "Check the people line against the number of seats occupied. Three people at 280 kg would be about 93 each, which is high but possible; three people at 150 kg would be 50 each, which is not.",
+          "Finally, check the balance, which the mass check says nothing about at all."
+        ],
+        "result": "The bracket took five seconds and told you the total was plausible, which is worth having before you read anything else. The fuel line is where to look next every time, because it is the one place a unit error hides without making any other number look wrong."
+      }
+    },
+    {
+      "type": "band",
+      "id": "mass-balance.load-bands",
+      "title": "What flight is available",
+      "estimatedMinutes": 5,
+      "question": "Loading a light aircraft is a choice between flights rather than a calculation with one answer. Sort each loading into the band that says what it actually gives you.",
+      "bands": [
+        {
+          "label": "Full fuel, two people",
+          "range": "about 145 kg of fuel, under 245 kg of people and bags",
+          "guidance": "Maximum range and maximum flexibility. The training configuration, and the one where a diversion is never a problem. Two seats sit empty and that is the price."
+        },
+        {
+          "label": "Reduced fuel, three or four people",
+          "range": "about 70 to 110 kg of fuel",
+          "guidance": "The trade most real flights make. Enough for a couple of hours plus reserve, and everybody comes. The planning has to be tighter because the diversion options narrow with the fuel."
+        },
+        {
+          "label": "Minimum fuel, full cabin",
+          "range": "under about 60 kg of fuel",
+          "guidance": "Legal and uncomfortable. A short hop with everybody aboard and reserves that leave no room for a change of plan. Weather has to be settled and known."
+        },
+        {
+          "label": "Not available",
+          "range": "over 390 kg of useful load",
+          "guidance": "Full fuel and four adults, which the aircraft simply cannot lift. This is the loading people assume is possible because there are four seats, and it is the one this unit exists to correct."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "mass-balance.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The mass questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. Worth repeating until the useful load of a light aircraft stops being surprising, because the surprise is what makes people load one badly."
+    },
+    {
+      "type": "field",
+      "id": "mass-balance.load-a-real-flight",
+      "title": "Plan four loadings for a real aircraft",
+      "estimatedMinutes": 30,
+      "task": "Get the weight and balance sheet for a real aircraft at a local flying school, which they will usually show you. Work out four loadings: full fuel with two people, full fuel with four, half fuel with four, and the maximum fuel you could take with four people aboard. Do the mass check for each, then plot each one on the centre of gravity envelope. At least one of them will be outside a limit, and the useful part of this task is finding out which limit and why.",
+      "report": "Enter the aircraft type, its empty mass and its maximum takeoff mass in kilograms, and note which of your four loadings was not available."
+    },
+    {
+      "type": "field",
+      "id": "mass-balance.weigh-a-bag",
+      "title": "Weigh what you would actually take",
+      "estimatedMinutes": 15,
+      "task": "Pack a bag as though you were going away for a weekend, then weigh it on a bathroom scale. Then weigh yourself in the clothes you would fly in. Compare both against the standard passenger figure of 86 kg including carry-on. Most people find their own total is meaningfully different from the standard figure in one direction or the other, and knowing which direction you sit in is the point: for a light aircraft, standard figures are not permitted and your real number is the one that goes on the sheet.",
+      "report": "Enter your own mass in kilograms and the mass of your packed bag, and note whether your total is above or below the 86 kg standard figure."
+    },
+    {
+      "type": "drill",
+      "id": "mass-balance.d1",
+      "question": "The mass of 150 litres of Avgas at ordinary ramp temperature.",
+      "answer": { "value": 108, "unit": "kg" },
+      "references": ["mass-balance.standard-passenger", "mass-balance.full-fuel"]
+    },
+    {
+      "type": "drill",
+      "id": "mass-balance.d2",
+      "question": "The mass of 20 000 litres of Jet A loaded onto an airliner on a warm day.",
+      "answer": { "value": 15800, "unit": "kg" },
+      "references": ["mass-balance.mtow", "mass-balance.airliner-mtow"]
+    },
+    {
+      "type": "drill",
+      "id": "mass-balance.d3",
+      "question": "The mass left for people and bags in a Cessna 172S with full tanks.",
+      "answer": { "value": 245, "unit": "kg" },
+      "references": ["mass-balance.full-fuel", "mass-balance.useful-load"]
+    },
+    {
+      "type": "drill",
+      "id": "mass-balance.d4",
+      "question": "The operating empty mass of a Boeing 737-800.",
+      "answer": { "value": 41400, "unit": "kg" },
+      "references": ["mass-balance.mtow", "mass-balance.airliner-mtow"]
+    },
+    {
+      "type": "drill",
+      "id": "mass-balance.d5",
+      "question": "The total mass of 175 passengers and their carry-on bags, worked at the standard figure.",
+      "answer": { "value": 15050, "unit": "kg" },
+      "references": ["mass-balance.mtow", "mass-balance.airliner-mtow"]
+    }
+  ]
+}

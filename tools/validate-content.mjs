@@ -101,6 +101,9 @@ const DIMENSIONS = {
   area: { cm2: 1e-4, 'cm²': 1e-4, m2: 1, 'm²': 1, ha: 1e4, hectare: 1e4, km2: 1e6, 'km²': 1e6 },
   speed: { 'm/s': 1, 'km/h': 1 / 3.6, kt: 1852 / 3600, kts: 1852 / 3600, knot: 1852 / 3600, knots: 1852 / 3600 },
   pressure: { Pa: 1, hPa: 100, kPa: 1000, mb: 100, bar: 1e5, inHg: 3386.389 },
+  // Mass per unit volume, on the base kg per cubic metre. Aviation fuel is
+  // quoted in kg/L and materials in g/cm3, and both are the same dimension.
+  density: { 'kg/m3': 1, 'kg/m³': 1, 'kg/L': 1000, 'g/cm3': 1000, 'g/cm³': 1000, 'g/mL': 1000 },
   temperature: { '°C': 1, C: 1 },
   time: { s: 1, min: 60, h: 3600 },
   angle: { '°': 1, deg: 1 },

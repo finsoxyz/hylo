@@ -1,0 +1,320 @@
+{
+  "id": "wind",
+  "tier": "aviation",
+  "title": "Wind",
+  "estimatedMinutes": 58,
+  "objectives": [
+    "Work out a crosswind component in your head from a wind direction and a runway, to within a couple of knots.",
+    "Judge a wind speed in knots from what you can see it doing to trees, water and flags.",
+    "Say why a wind that is a small fraction of your airspeed still costs you meaningful time on a leg."
+  ],
+  "summary": "Wind is reported to aviation in knots almost everywhere, in metres per second in a few countries, and in kilometres per hour on land almost everywhere else. Three units for one quantity, and this is the tier where you need all three. The skill that matters most is splitting a wind into the part along the runway and the part across it, and there is a piece of mental arithmetic that does it: at 30 degrees off the nose the crosswind is half the wind, at 45 degrees it is seven tenths, at 60 degrees it is nine tenths. Those three numbers cover every runway you will ever use. The Cessna 172 has a maximum demonstrated crosswind of 15 knots, which is a demonstration rather than a limit, and the difference between those two words matters. The other thing worth carrying is that wind is visible before it is measured: the state of the trees, the water and the flags tells you the speed to within a couple of knots once you know what to look at.",
+  "furtherReading": [
+    "The Beaufort scale, as published by the World Meteorological Organization, which describes each force by observable effects on land and at sea rather than by an instrument reading.",
+    "FAA Pilot's Handbook of Aeronautical Knowledge, chapter 12, on wind, and the Airplane Flying Handbook chapter 8 on crosswind technique.",
+    "Textron Aviation, Cessna 172S Pilot's Operating Handbook, section 4, on the maximum demonstrated crosswind component and what that phrase means.",
+    "NASA and FAA material on the Delta 191 accident at Dallas Fort Worth in 1985, which is why every airliner now carries predictive windshear equipment."
+  ],
+  "glossary": [
+    { "term": "Crosswind component", "symbol": "kt", "definition": "The part of the wind blowing across the runway. Wind speed multiplied by the sine of the angle between the wind and the runway." },
+    { "term": "Headwind component", "symbol": "kt", "definition": "The part of the wind blowing along the runway toward you. Wind speed multiplied by the cosine of that angle." },
+    { "term": "Gust", "symbol": "G", "definition": "A brief increase in wind speed, reported after the letter G in a METAR when it exceeds the mean by 10 kt or more." },
+    { "term": "Maximum demonstrated crosswind", "symbol": "", "definition": "The strongest crosswind a test pilot landed the type in during certification. Not a limit, and not a promise about you." },
+    { "term": "Veering", "symbol": "", "definition": "Wind changing direction clockwise. Backing is the opposite. Both are signals about what weather is arriving." },
+    { "term": "Windshear", "symbol": "", "definition": "A sudden change in wind speed or direction over a short distance. The dangerous case near the ground is a microburst." },
+    { "term": "Sea breeze", "symbol": "", "definition": "An onshore wind driven by land heating faster than water. In Florida it arrives most summer afternoons and its front triggers thunderstorms." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "wind.three-units",
+      "title": "Knots, metres per second, and why you need both",
+      "estimatedMinutes": 6,
+      "prose": "Aviation reports wind in knots. A METAR reads 09012KT: from 090 degrees at 12 knots. That is the standard almost everywhere.\n\nA few countries report in metres per second instead, and the METAR says so with MPS in place of KT. Russia and China are the ones you are most likely to meet, and 09006MPS is not a light wind of six knots, it is about twelve knots. Reading that group as knots would halve every wind you were given, which is the kind of error that is obvious once it is pointed out and invisible in the moment.\n\nAnd surface weather for the general public, in most of the world, is in kilometres per hour.\n\nThe relationships are exact and they are worth having directly rather than as a calculation. One knot is 1.852 km/h. One metre per second is 1.944 knots, so near enough two: a wind in metres per second doubled is close to knots, and it is high by about 3%.\n\nWhat is worth building, though, is a direct feel for each rather than a habit of translating. In practice that means learning what 15 knots does to an aircraft, and separately learning what 8 m/s does to the trees outside, rather than learning that one is the other.\n\nThe reason this tier makes an exception to the rest of the course is worth restating. Elsewhere, holding two figures for one quantity is precisely the habit being trained out, because it stops the direct link ever forming. Here, both figures are operational: you will be handed winds in both units by people who expect you to act on them, so both have to arrive with meaning attached. The exception is bounded to this tier and it does not extend to anything else."
+      ,
+      "visual": "wind.three-scales",
+      "visualSpec": {
+        "kind": "triple-scale",
+        "note": "The visual BUILD.md section 6 names for wind: the same speed in knots, m/s and km/h against observable effects. One horizontal scale, three rows of labels aligned to the same physical speed, and a row of observable effects along the bottom.",
+        "elements": [
+          { "label": "calm", "detail": "0 to 3 kt, smoke rises vertically" },
+          { "label": "light", "detail": "7 kt, 3.6 m/s, 13 km/h, leaves rustle, a flag stirs" },
+          { "label": "moderate", "detail": "15 kt, 7.7 m/s, 28 km/h, small branches move, a flag stands out" },
+          { "label": "fresh", "detail": "22 kt, 11 m/s, 41 km/h, small trees sway, whitecaps everywhere" },
+          { "label": "strong", "detail": "30 kt, 15 m/s, 56 km/h, large branches move, walking is affected" },
+          { "label": "gale", "detail": "40 kt, 21 m/s, 74 km/h, whole trees in motion" }
+        ],
+        "monospaceValues": ["15 kt", "7.7 m/s", "28 km/h"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "wind.crosswind",
+      "title": "Splitting a wind into two numbers you can use",
+      "estimatedMinutes": 7,
+      "prose": "A wind rarely blows straight down a runway. What matters is how much of it is along the runway, which helps or hinders, and how much is across it, which is the part that decides whether you land at all.\n\nThe arithmetic is a sine and a cosine, and nobody does trigonometry on final approach. So there are three numbers, and between them they cover everything.\n\nAt 30 degrees off the runway, the crosswind is half the wind speed. At 45 degrees, it is seven tenths. At 60 degrees, it is nine tenths. At 90 degrees, obviously, all of it.\n\nThose are close enough to exact that the difference is smaller than your ability to judge the wind. Half, seven tenths, nine tenths, all.\n\nWork one. Runway 09, so pointing 090 degrees. Wind from 130 at 20 knots. The angle is 40 degrees, which is nearer 45 than 30, so take seven tenths: 14 knots of crosswind. The headwind component is the other part, and at 45 degrees that is also about seven tenths, so about 15 knots of headwind. Both components are large because at 45 degrees the wind is splitting almost evenly.\n\nThe thing worth noticing is how fast the crosswind grows early. Thirty degrees off, which looks like a wind that is basically down the runway, already gives you half of it across. A twenty knot wind thirty degrees off the nose is a ten knot crosswind, and ten knots is enough to require real technique in a light aircraft.\n\nThe corresponding thing at the other end is that the headwind hardly changes at small angles. At 30 degrees off you still keep 87% of the headwind. So a modest angle costs you almost nothing in landing distance and hands you half a crosswind.\n\nWhich runway to use follows from that. Take the one with the smallest angle to the wind, and if two are close, take the one where the crosswind comes from the side you find easier, because everybody has one.\n\nThe gust figure is not optional in this calculation. A wind reported as 12 gusting 22 has to be worked on 22, because the aircraft will meet 22 at some point during the landing and it may be the point where you have least energy to deal with it."
+      ,
+      "visual": "wind.component-clock",
+      "visualSpec": {
+        "kind": "vector-diagram",
+        "note": "A runway drawn along the bottom, with wind arrows at 30, 45, 60 and 90 degrees, each resolved into its crosswind and headwind components as drawn vectors at true relative length. The three fractions are labelled on the crosswind components rather than written as a formula anywhere.",
+        "elements": [
+          { "label": "30 degrees", "detail": "crosswind is half the wind, headwind is 87%" },
+          { "label": "45 degrees", "detail": "crosswind is seven tenths, headwind is seven tenths" },
+          { "label": "60 degrees", "detail": "crosswind is nine tenths, headwind is half" },
+          { "label": "90 degrees", "detail": "all crosswind, no headwind" },
+          { "label": "the runway", "detail": "drawn once along the bottom with its designator, so the angles are read against something real" }
+        ],
+        "monospaceValues": ["1/2", "7/10", "9/10", "30°", "45°", "60°"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "wind.demonstrated",
+      "title": "Demonstrated is not a limit, and that matters",
+      "estimatedMinutes": 6,
+      "prose": "The Cessna 172S handbook gives a maximum demonstrated crosswind component of 15 knots. Almost every pilot who has flown one can tell you that number, and a surprising share of them have it filed in the wrong category.\n\nIt is not a limitation. Limitations live in section 2 of the handbook, they are approved by the regulator, and exceeding them is both dangerous and illegal. The demonstrated crosswind lives in section 4, among the normal procedures, and it means exactly what it says: during certification, a test pilot landed the aeroplane in a 15 knot crosswind and it went fine.\n\nCertification requires a demonstration at a crosswind of at least 0.2 times the stall speed, which for this aircraft works out around 11 knots. Cessna demonstrated 15. There was no requirement to try harder, and no reason to think 16 would have failed.\n\nSo the aircraft can handle more, and that is not the useful conclusion. The useful conclusion is the other one: the number tells you what a test pilot did on a good day in a new aircraft, and it tells you nothing whatsoever about what you can do.\n\nA student pilot on their fifth landing should be nowhere near 15 knots. A pilot who has not flown for two months should set a lower number for themselves before they leave the ground, and should write it down, because the moment to make that decision is not on short final with the aircraft drifting sideways.\n\nThis is one of the places where the culture of aviation is doing something worth copying. Setting a personal limit in advance, lower than the aircraft's, and treating it as fixed, is a way of making a decision at the moment when you can think clearly rather than at the moment when you cannot.\n\nThe same logic applies to everything else in this tier. The book number is the boundary of what has been shown to be possible. Your number is a statement about you, and it should be a good deal smaller for a while."
+      ,
+      "visual": "wind.demonstrated-vs-limit",
+      "visualSpec": {
+        "kind": "range-band",
+        "note": "A crosswind scale from 0 to 25 kt with three marks on it: the certification minimum requirement, the demonstrated figure, and a personal limit shown as an adjustable mark well below both. The area above the demonstrated figure is drawn as unknown rather than as forbidden, which is the distinction the lesson makes.",
+        "elements": [
+          { "label": "certification minimum", "detail": "about 11 kt for this type, 0.2 times the stall speed" },
+          { "label": "demonstrated", "detail": "15 kt, marked as a demonstration rather than a limit" },
+          { "label": "above demonstrated", "detail": "shaded as untested rather than prohibited" },
+          { "label": "a personal limit", "detail": "drawn as a movable mark low on the scale, with a blank beside it" }
+        ],
+        "monospaceValues": ["11 kt", "15 kt"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "wind.florida",
+      "title": "The wind where you are, and the one that is dangerous",
+      "estimatedMinutes": 7,
+      "prose": "Florida's wind has a daily pattern that is more reliable than almost anywhere else in the country, and it is worth knowing because it decides what time of day you fly.\n\nLand heats faster than water. By late morning the air over the peninsula is warmer than the air over the Atlantic and the Gulf, it rises, and cooler air flows in from both coasts to replace it. That is the sea breeze, and in Florida it happens from both sides at once.\n\nThe two sea breeze fronts move inland through the afternoon and meet somewhere over the middle of the state. Where they collide the air has nowhere to go but up, and that is where the afternoon thunderstorms form. The line of storms down the spine of Florida on a summer afternoon is not a coincidence of geography, it is two winds meeting.\n\nSo the practical pattern is that mornings are calm and clear, the sea breeze sets in by late morning at maybe 10 to 15 knots, and by mid afternoon there is convection inland. Training flights happen early for exactly this reason.\n\nThe dangerous wind is different and it is worth taking seriously. A microburst is a column of air descending out of a thunderstorm and spreading outward when it hits the ground. An aircraft flying into one meets a headwind first, which increases lift and makes everything look better than it is, then the downdraught, then a tailwind on the far side, which removes the lift it just gained. The whole event may be a couple of kilometres across and last a few minutes.\n\nThe reason every airliner now carries predictive windshear equipment is Delta 191 at Dallas Fort Worth in 1985, which flew into a microburst on approach and did not recover. The investigation changed training, equipment and procedures across the industry.\n\nWhat this means for a pilot in Florida is a rule rather than a technique: do not fly under or near a convective cell on approach, however good the visibility looks between the showers. The wind under one is not reported by anything, changes faster than an aircraft can respond, and is the one weather phenomenon in this state that has killed a large number of people."
+      ,
+      "visual": "wind.sea-breeze",
+      "visualSpec": {
+        "kind": "plan-and-section",
+        "note": "A plan of the Florida peninsula with sea breeze arrows coming in from both coasts and the convergence line down the middle with storms on it. Beneath it, a cross section through one thunderstorm showing a microburst descending and spreading, with an aircraft's approach path crossing it and the headwind, downdraught and tailwind marked in sequence.",
+        "elements": [
+          { "label": "sea breeze, Atlantic side", "detail": "arrows inland, 10 to 15 kt by late morning" },
+          { "label": "sea breeze, Gulf side", "detail": "arrows inland, meeting the first" },
+          { "label": "convergence line", "detail": "down the spine of the state, storms drawn on it" },
+          { "label": "microburst section", "detail": "descending column spreading outward, with the approach path crossing headwind, then downdraught, then tailwind" }
+        ],
+        "monospaceValues": ["10 kt", "15 kt"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "wind.anchors-observable",
+      "title": "What a wind speed looks like",
+      "estimatedMinutes": 6,
+      "intro": "Four references from the Beaufort scale, which is unusual among measurement standards in being defined by what you can see rather than by an instrument. It was written for sailors with no anemometer and it still works.",
+      "anchors": [
+        {
+          "id": "light-breeze",
+          "label": "Leaves rustle, a flag stirs",
+          "value": 7,
+          "unit": "kt",
+          "note": "Beaufort force 3. You feel it on your face. Below this the windsock hangs and the runway choice does not matter much.",
+          "source": "Beaufort scale force 3, gentle breeze, 7 to 10 kt: leaves and small twigs in constant motion, light flags extended."
+        },
+        {
+          "id": "moderate-breeze",
+          "label": "Small branches move, dust lifts",
+          "value": 15,
+          "unit": "kt",
+          "note": "Beaufort force 4. The windsock is straight out. This is also the Cessna 172 demonstrated crosswind figure, which makes it a useful double anchor: if the wind looks like this and it is across the runway, you are at the book number.",
+          "source": "Beaufort scale force 4, moderate breeze, 11 to 16 kt: raises dust and loose paper, small branches move."
+        },
+        {
+          "id": "fresh-breeze",
+          "label": "Small trees sway, whitecaps everywhere",
+          "value": 22,
+          "unit": "kt",
+          "note": "Beaufort force 5. On water this is unmistakable: the whole surface is broken. In a light aircraft this is a day to think carefully about, and across the runway it is beyond the demonstrated figure.",
+          "source": "Beaufort scale force 5, fresh breeze, 17 to 21 kt: small trees in leaf begin to sway, crested wavelets form on inland waters."
+        },
+        {
+          "id": "strong-breeze",
+          "label": "Large branches move, walking is affected",
+          "value": 30,
+          "unit": "kt",
+          "note": "Beaufort force 7. Umbrellas are unusable and you lean into it. Light aircraft stay on the ground, and the aircraft themselves get tied down.",
+          "source": "Beaufort scale force 7, near gale, 28 to 33 kt: whole trees in motion, inconvenience felt when walking against the wind."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "wind.anchors-operational",
+      "title": "The numbers that decide things",
+      "estimatedMinutes": 6,
+      "intro": "Four references with operational weight. Three come from a handbook or a regulation, and one is the wind pattern of the state you live in.",
+      "anchors": [
+        {
+          "id": "demonstrated-crosswind",
+          "label": "Cessna 172 maximum demonstrated crosswind",
+          "value": 15,
+          "unit": "kt",
+          "note": "A demonstration, not a limit. Certification only required about 11 kt for this type. The number tells you what a test pilot did and nothing about what you can do.",
+          "source": "Textron Aviation, Cessna 172S Pilot's Operating Handbook, section 4: maximum demonstrated crosswind component 15 kt. FAR 23 required demonstration at 0.2 Vso, about 11 kt for this type."
+        },
+        {
+          "id": "gust-threshold",
+          "label": "The gust reporting threshold",
+          "value": 10,
+          "unit": "kt",
+          "note": "A METAR only reports a gust when the peak exceeds the mean by this much. So a report with no G group can still have gusts of nine knots in it, which is enough to move a light aircraft on short final.",
+          "source": "ICAO Annex 3 and the METAR code: gusts are reported when the maximum exceeds the mean wind speed by 10 kt or more."
+        },
+        {
+          "id": "sea-breeze",
+          "label": "Florida sea breeze, established",
+          "value": 12,
+          "unit": "kt",
+          "note": "Sets in by late morning from both coasts on most summer days. Reliable enough to plan around: the calm flying is before it arrives, and the convection is where the two fronts meet.",
+          "source": "Typical established sea breeze strength over the Florida peninsula, commonly 10 to 15 kt by early afternoon in summer, from National Weather Service local climatology."
+        },
+        {
+          "id": "jetstream",
+          "label": "Jet stream core",
+          "value": 120,
+          "unit": "kt",
+          "note": "Near the tropopause, and the reason an eastbound transcontinental flight is an hour shorter than the same route westbound. Cores over 200 kt are recorded in winter.",
+          "source": "Typical jet stream core speeds near the tropopause, commonly 100 to 150 kt with winter maxima above 200 kt, from upper air analyses."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "wind.subdivision",
+      "title": "Subdivision",
+      "estimatedMinutes": 8,
+      "strategy": "subdivision",
+      "prose": "Subdivision for wind means splitting one wind into the two components that matter, which is the single most used piece of arithmetic in practical flying.\n\nThe three fractions carry it: half at 30 degrees, seven tenths at 45, nine tenths at 60. Everything else is rounding to the nearest of those.\n\nThe discipline is doing the steps in the same sequence every time, because the parts are easy to swap. Angle first, then the fraction, then the multiplication, then which side. Getting the crosswind onto the wrong side of the runway is a real error and it puts the aircraft's controls the wrong way at the moment they matter.",
+      "workedExample": {
+        "setup": "You are inbound to runway 18 and the tower gives you the wind as 230 at 18, gusting 26.",
+        "steps": [
+          "Angle first. Runway 18 points 180 degrees. The wind is from 230. The difference is 50 degrees.",
+          "Pick the fraction. Fifty is between 45 and 60, nearer 45, so use seven tenths and expect to be a touch low.",
+          "Work the gust, not the mean. Seven tenths of 26 is about 18 knots of crosswind.",
+          "Which side? The wind is from 230 and the runway heads 180, so the wind is coming from the right of the nose. Right crosswind, so the right wing goes down and left rudder holds the nose straight.",
+          "Compare against your number. Eighteen knots is above the demonstrated 15, and well above any sensible personal limit for a low hours pilot."
+        ],
+        "result": "About 18 knots from the right, which is a diversion or a different runway rather than an approach. Note that the mean wind alone would have given 13 knots, comfortably inside the book figure. Working the mean rather than the gust turns a clear decision into a marginal one, and it is the most common way this calculation gets done wrong."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "wind.personal-referent",
+      "title": "Personal referent",
+      "estimatedMinutes": 7,
+      "strategy": "personal-referent",
+      "prose": "Wind is the one weather quantity you can measure with your body, and the Beaufort scale exists because for most of history that was the only way anybody measured it.\n\nWhat makes it a personal referent rather than a lookup table is that you calibrate it against yourself: how the wind feels on your face, what it does to your hair, at what point you have to raise your voice, at what point walking into it takes effort. Those thresholds are yours and they are stable.\n\nThe technique is to check a report against your body every time you see one, until the association forms. It takes a few weeks and after that a wind speed arrives when you step outside.",
+      "workedExample": {
+        "setup": "You step outside in the afternoon and want to know the wind before you look at a report.",
+        "steps": [
+          "Start with your own thresholds. You know that below about 8 knots you do not notice it, and that at about 25 you have to lean.",
+          "Check what it is doing to you. You feel it clearly and steadily on your face, your hair is being moved continuously rather than in gusts, and you are not adjusting your stance at all.",
+          "Check something with a known response. The trees at the edge of the field: small branches are moving continuously and the whole crown is not swaying. That is force 4.",
+          "Check something else, because one indicator can mislead. The flag on the pole is standing straight out and holding there rather than lifting and dropping.",
+          "Two indicators agreeing on force 4 puts it at 11 to 16 knots."
+        ],
+        "result": "About 14 knots. Checked against the METAR afterwards: 12 gusting 18. The estimate landed between the mean and the gust, which is the usual outcome, because what your body reports is closer to the peak than to the average. Knowing that about yourself is worth as much as the estimate."
+      }
+    },
+    {
+      "type": "band",
+      "id": "wind.decision-bands",
+      "title": "What does the wind decide",
+      "estimatedMinutes": 5,
+      "question": "Wind is judged by what it rules out rather than by its speed. Sort each condition into the band that describes what it changes about the day.",
+      "bands": [
+        {
+          "label": "Does not matter",
+          "range": "under about 8 kt",
+          "guidance": "Any runway, any direction, no technique required beyond the ordinary. The windsock hangs or stirs. Most Florida mornings in summer."
+        },
+        {
+          "label": "Decides the runway",
+          "range": "about 8 to 15 kt",
+          "guidance": "Now you pick the runway rather than taking the one you were given, and the crosswind component becomes a real number worth working out. The windsock is straight out."
+        },
+        {
+          "label": "Decides whether you go",
+          "range": "about 15 to 25 kt",
+          "guidance": "At the demonstrated crosswind and beyond it, depending on the angle. A low hours pilot stays on the ground. Trees sway and the aircraft moves at the tie downs."
+        },
+        {
+          "label": "Nobody light is flying",
+          "range": "over about 25 kt",
+          "guidance": "Whole trees in motion, walking is affected. Light aircraft are tied down and airline operations start seeing delays. The decision has been made for everybody."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "wind.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The wind questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. Worth doing in bursts, because the crosswind arithmetic has to become fast rather than merely correct: it gets done on approach, out loud, while flying, and a method that takes twenty seconds is a method you will not use."
+    },
+    {
+      "type": "field",
+      "id": "wind.guess-then-check",
+      "title": "Guess the wind before you check it, twenty times",
+      "estimatedMinutes": 30,
+      "task": "For two weeks, every time you step outside, estimate the wind speed in knots and the direction to the nearest thirty degrees before looking at anything. Then check it against the METAR for your nearest airport. Keep a list of the pairs. Twenty of them is enough to see your bias, and everybody has one: most people run high, because what your body notices is closer to the gusts than to the mean.",
+      "report": "Enter your average estimate and the average reported wind across your twenty checks, both in knots."
+    },
+    {
+      "type": "field",
+      "id": "wind.crosswind-for-your-field",
+      "title": "Work the crosswind for your nearest airfield, ten times",
+      "estimatedMinutes": 25,
+      "task": "Find the runway headings for your nearest airfield. Take ten real METARs across a couple of weeks, and for each one work out which runway you would use and what the crosswind component would be, on the gust rather than on the mean. Do it in your head first and write the answer down, then check with a calculator. What you are training is speed rather than accuracy: the target is under five seconds, out loud, because that is the amount of time this calculation actually gets in the air.",
+      "report": "Enter the airfield, the largest crosswind component you found in knots, and whether it was above or below 15 kt."
+    },
+    {
+      "type": "drill",
+      "id": "wind.d1",
+      "question": "The wind speed when a flag is standing straight out and small branches are moving continuously.",
+      "answer": { "value": 14, "unit": "kt" },
+      "references": ["wind.light-breeze", "wind.fresh-breeze"]
+    },
+    {
+      "type": "drill",
+      "id": "wind.d2",
+      "question": "The crosswind component on runway 09 with the wind from 130 at 20 kt.",
+      "answer": { "value": 13, "unit": "kt" },
+      "references": ["wind.gust-threshold", "wind.fresh-breeze"]
+    },
+    {
+      "type": "drill",
+      "id": "wind.d3",
+      "question": "The crosswind component on runway 18 with the wind from 210 at 24 kt.",
+      "answer": { "value": 12, "unit": "kt" },
+      "references": ["wind.gust-threshold", "wind.fresh-breeze"]
+    },
+    {
+      "type": "drill",
+      "id": "wind.d4",
+      "question": "The wind speed at which walking into it takes noticeable effort and umbrellas become unusable.",
+      "answer": { "value": 30, "unit": "kt" },
+      "references": ["wind.fresh-breeze", "wind.jetstream"]
+    },
+    {
+      "type": "drill",
+      "id": "wind.d5",
+      "question": "The headwind component on runway 27 with the wind from 300 at 25 kt.",
+      "answer": { "value": 22, "unit": "kt" },
+      "references": ["wind.demonstrated-crosswind", "wind.jetstream"]
+    }
+  ]
+}

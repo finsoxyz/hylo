@@ -200,6 +200,33 @@ const NAMED_LENGTH = RANGES.map((range) => ({ ...range, toBase: range.metres }))
 const NAMED_LENGTH_LOW = 0.01;
 const NAMED_LENGTH_HIGH = 12000;
 
+/* Rewrite a chip set so every chip is labelled and dialled in one given
+ * symbol, rather than each one picking its own rung.
+ *
+ * This exists for the unit that is written in one symbol throughout and whose
+ * symbol is not the family's base: atmospheric pressure is quoted in hPa by
+ * every aviation document in the world, and a dial offering "100 to 1000 kPa"
+ * against a question about a QNH of 1013 is correct arithmetic and the wrong
+ * instrument. When the content is unambiguous about what it is written in, the
+ * chips follow it.
+ */
+function inSymbol(chips, symbol, factor) {
+  return chips.map((chip) => {
+    const min = chip.toBase(chip.min) / factor;
+    const max = chip.toBase(chip.max) / factor;
+    return {
+      ...chip,
+      label: label(min, max, symbol),
+      unit: symbol,
+      min,
+      max,
+      ticks: [1, 2, 3, 5, 7, 10].map((step) => step * min),
+      decimals: min >= 10 ? 0 : min >= 1 ? 1 : 2,
+      toBase: (value) => value * factor,
+    };
+  });
+}
+
 /**
  * The chip set for one unit's drills, given the span of their answers on the
  * family's base symbol.
@@ -207,8 +234,13 @@ const NAMED_LENGTH_HIGH = 12000;
  * `unitSymbol` is the base symbol the span is written in, taken from the
  * content rather than named here, so a unit this module has never heard of
  * still gets a usable dial.
+ *
+ * `symbol` is the symbol the unit's answers are actually written in, passed
+ * only when every answer on this family agrees. A unit writing some answers in
+ * g and some in kg has no single right symbol for its chips, so it does not get
+ * one and each chip picks its own rung instead.
  */
-export function rangesFor({ unitSymbol, low, high }) {
+export function rangesFor({ unitSymbol, low, high, symbol = null }) {
   const rule = intervalRuleFor(unitSymbol);
   if (rule) return linearChips(low, high, unitSymbol);
 
@@ -216,5 +248,12 @@ export function rangesFor({ unitSymbol, low, high }) {
     return NAMED_LENGTH;
   }
 
-  return decadeChips(Math.max(low, Number.MIN_VALUE), high, unitSymbol);
+  const chips = decadeChips(Math.max(low, Number.MIN_VALUE), high, unitSymbol);
+
+  const written = symbol === null ? null : parseUnit(symbol);
+  if (written && written.base === unitSymbol && written.factor !== 1) {
+    return inSymbol(chips, symbol, written.factor);
+  }
+
+  return chips;
 }

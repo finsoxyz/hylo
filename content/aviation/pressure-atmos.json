@@ -1,0 +1,321 @@
+{
+  "id": "pressure-atmos",
+  "tier": "aviation",
+  "title": "Atmospheric pressure",
+  "estimatedMinutes": 58,
+  "objectives": [
+    "Give the standard sea level pressure in hPa and in inHg, and say what standard means in that sentence.",
+    "Work out how far an altimeter reads out from a pressure setting error, using the 30 ft per hPa rule.",
+    "Judge whether a given QNH is a high, a low or ordinary, and say what weather goes with it."
+  ],
+  "summary": "An altimeter is a barometer with a scale marked in feet. That single sentence explains every quirk in this unit: why it needs a setting, why the setting has to be updated in flight, and why an aircraft flying from high pressure into low pressure is lower than the instrument says. The standard atmosphere fixes sea level at 1013.25 hPa and 15 degrees Celsius, and those two figures are the reference everything is measured against rather than a description of any real day. Near sea level, pressure falls about 1 hPa for every 30 ft of climb, and that number does double duty: it is also how far the altimeter reads out for every hPa the setting is wrong by. The band worth carrying is narrow. Sea level pressure sits between about 950 and 1050 hPa almost all the time, so 1013 is the middle, below 1000 is a deep low, and above 1030 is a strong high. Aviation still quotes inches of mercury in the United States, where 29.92 inHg is the same pressure as 1013.25 hPa.",
+  "furtherReading": [
+    "International Civil Aviation Organization, Manual of the ICAO Standard Atmosphere, Doc 7488, which is where 1013.25 hPa, 15 degrees Celsius and the 6.5 degrees per kilometre lapse rate are defined.",
+    "FAA Pilot's Handbook of Aeronautical Knowledge, chapter 7, on altimetry, altimeter settings and the errors that arise from pressure and temperature.",
+    "World Meteorological Organization records for extreme sea level pressure: 1083.8 hPa at Agata, Siberia in December 1968, and 870 hPa in Typhoon Tip in October 1979.",
+    "National Hurricane Center archives, which publish minimum central pressure for every Atlantic storm and are the fastest way to build a feel for what the bottom of the pressure range means."
+  ],
+  "glossary": [
+    { "term": "Hectopascal", "symbol": "hPa", "definition": "A hundred pascals, and the unit aviation and meteorology quote pressure in worldwide. Identical in size to the older millibar." },
+    { "term": "Inch of mercury", "symbol": "inHg", "definition": "The pressure unit used for altimeter settings in the United States and Canada. One inHg is 33.86 hPa, and 29.92 inHg is standard." },
+    { "term": "QNH", "symbol": "", "definition": "The altimeter setting that makes the instrument read height above mean sea level. What a tower gives you on first contact." },
+    { "term": "QFE", "symbol": "", "definition": "The setting that makes the altimeter read zero on the airfield. Used in some countries and for some operations, rarely in the United States." },
+    { "term": "Standard pressure", "symbol": "", "definition": "1013.25 hPa, or 29.92 inHg. Set above the transition altitude so that every aircraft up there is measuring against the same reference." },
+    { "term": "Transition altitude", "symbol": "", "definition": "The altitude at which an aircraft switches from the local setting to the standard one. 18 000 ft in the United States, much lower in most of Europe." },
+    { "term": "Pressure altitude", "symbol": "", "definition": "What the altimeter reads with the standard setting dialled in. The basis of flight levels and of every performance chart." },
+    { "term": "Density altitude", "symbol": "", "definition": "Pressure altitude corrected for temperature. The height the aircraft thinks it is at, which on a hot Florida afternoon is well above the ground." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "pressure-atmos.altimeter-is-a-barometer",
+      "title": "The altimeter is a barometer with the wrong scale printed on it",
+      "estimatedMinutes": 7,
+      "prose": "There is no instrument in a light aircraft that measures height. The altimeter measures pressure, and the dial has been marked in feet on the assumption that pressure falls with height in a particular way.\n\nThat assumption is the standard atmosphere, and it is a fiction. It says sea level pressure is 1013.25 hPa, sea level temperature is 15 degrees Celsius, and temperature falls at 6.5 degrees per kilometre up to 11 km. No real day matches it. It exists so that instruments, performance charts and flight levels can all be built against one agreed reference rather than against whatever the weather happens to be doing.\n\nSo the altimeter has a knob. You dial in what the pressure at sea level actually is today, the instrument shifts its scale, and the needle then reads height above sea level. That setting is QNH, and getting it from someone before you fly is not a formality.\n\nHere is the number that makes all of this workable. Near sea level, pressure falls about 1 hPa for every 30 ft you climb. Some sources say 27 ft, which is closer at exactly sea level, and 30 is the figure used in practice because you can do arithmetic with it in your head.\n\nThat one relationship does two jobs. It tells you how pressure changes with height, and it tells you how wrong your altimeter is when the setting is wrong. Set 1013 when the real pressure is 993, twenty hectopascals out, and the altimeter reads 600 ft high. You believe you are 600 ft higher than you are.\n\nWhich direction that error runs is worth getting right permanently, because it is the one that kills people. Flying from an area of high pressure into an area of low pressure without updating the setting, the real pressure around you is falling, the altimeter interprets that as a climb, and it reads higher than you actually are. You are lower than the instrument says.\n\nThe phrase is: high to low, look out below. It is not elegant and it has saved lives."
+      ,
+      "visual": "pressure-atmos.setting-error",
+      "visualSpec": {
+        "kind": "cross-section",
+        "note": "An aircraft flying level from a high pressure region into a low pressure one, with the pressure surface it is following sloping downward beneath it while the altimeter needle stays put. The gap between the indicated altitude and the real height is shaded, and the terrain rises into it. This is the drawing that has to make the direction of the error unforgettable.",
+        "elements": [
+          { "label": "high pressure", "detail": "1030 hPa at the left, the pressure surface high above the terrain" },
+          { "label": "low pressure", "detail": "1000 hPa at the right, the same pressure surface much closer to the terrain" },
+          { "label": "the aircraft", "detail": "flying a constant indicated altitude, so descending along the sloping surface" },
+          { "label": "the error", "detail": "30 hPa at 30 ft each, so about 900 ft, shaded between the indicated and the real height" },
+          { "label": "the terrain", "detail": "rising into the shaded gap" }
+        ],
+        "monospaceValues": ["1030 hPa", "1000 hPa", "30 ft", "900 ft"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "pressure-atmos.two-units",
+      "title": "Hectopascals, millibars and inches of mercury",
+      "estimatedMinutes": 6,
+      "prose": "Three units, two of which are the same thing and one of which is genuinely different.\n\nThe hectopascal is a hundred pascals, and the pascal is the coherent SI unit of pressure: one newton spread over one square metre. Atmospheric pressure is about 101 325 pascals, which is an awkward number, so meteorology uses the hectopascal and gets 1013.25.\n\nThe millibar is the older name for exactly the same quantity. One millibar is one hectopascal, precisely, with no rounding. The bar was defined as 100 000 pascals, a millibar is a thousandth of that, which is 100 pascals, which is a hectopascal. When meteorology switched names in the 1980s no number changed anywhere, which is why old charts and new charts are directly comparable and why you will still hear both words used interchangeably by people who have been doing this a while.\n\nThe inch of mercury is the different one. It comes from the original barometer: a tube of mercury standing in a dish, with the height of the column measuring the pressure pushing it up. Standard pressure holds a column about 760 mm tall, which is 29.92 inches, and that is where the number comes from.\n\nOne inHg is 33.86 hPa. So the whole useful range of atmospheric pressure, roughly 950 to 1050 hPa, is only about 28.0 to 31.0 inHg. The inch scale is compressed: a change of one hundredth of an inch is a third of a hectopascal, which is why American altimeter settings are quoted to two decimal places and why the numbers sound so much finer than they are.\n\nThe United States and Canada use inHg for altimeter settings. Essentially everywhere else uses hPa. Both appear on weather charts, both are used in international operations, and a career that goes anywhere will need both.\n\nThe pair worth fixing in memory is 1013.25 hPa and 29.92 inHg. Those are the same pressure, they are the standard setting, and they are the two numbers you will dial into an altimeter more often than any others."
+      ,
+      "visual": "pressure-atmos.two-scales",
+      "visualSpec": {
+        "kind": "dual-scale",
+        "note": "One horizontal pressure scale with hPa above and inHg below, aligned so the same pressure sits at the same position, spanning only the real range of about 950 to 1050 hPa. The compression of the inch scale should be visible as the tick spacing rather than described. Standard marked once on both.",
+        "elements": [
+          { "label": "standard", "detail": "1013.25 hPa and 29.92 inHg, marked at the same point" },
+          { "label": "deep low", "detail": "960 hPa, 28.35 inHg" },
+          { "label": "strong high", "detail": "1040 hPa, 30.71 inHg" },
+          { "label": "the millibar", "detail": "a note that the hPa scale is also the mb scale, with no second row drawn" },
+          { "label": "the mercury column", "detail": "a small inset showing 760 mm of mercury at standard, which is where the inch scale comes from" }
+        ],
+        "monospaceValues": ["1013.25 hPa", "29.92 inHg", "760 mm", "33.86 hPa"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "pressure-atmos.flight-levels",
+      "title": "Why everybody up high sets the same wrong number",
+      "estimatedMinutes": 6,
+      "prose": "Above a certain altitude every aircraft stops using the local pressure setting and dials in 1013.25 hPa, or 29.92 inHg, regardless of what the weather is doing. In the United States that happens at 18 000 ft. In most of Europe it is far lower, commonly 3000 to 6000 ft, and it varies by country and sometimes by airfield.\n\nOn the face of it this is perverse. Everybody deliberately sets a value that is not the actual pressure, so every altimeter up there is reading an altitude that is not the actual altitude.\n\nThe reason is that above the terrain the question changes. Down low, what matters is your height above the ground, so the altimeter has to be right in absolute terms. Up high, nothing is close to the ground and the only thing that matters is your height relative to the other aircraft, most of which you cannot see.\n\nIf every aircraft uses the local setting, then two aircraft two hundred miles apart are measuring against two different pressures and their altimeters disagree in a way neither crew can detect. If every aircraft uses the same reference, they may all be wrong about their true height, and they are all wrong by the same amount, so the vertical separation between them is exactly what it says.\n\nAn altitude flown on the standard setting is called a flight level, and it is written in hundreds of feet: FL350 is what the altimeter reads as 35 000 ft with 1013 set. It is not 35 000 ft above sea level unless the day happens to be standard, and it almost never is.\n\nThis is one of the better examples in aviation of a convention that looks like an error and is a safety measure. The system does not need everybody to be right. It needs everybody to be wrong in the same direction by the same amount, which is a cheaper thing to guarantee and, for the question actually being asked, a sufficient one."
+      ,
+      "visual": "pressure-atmos.transition",
+      "visualSpec": {
+        "kind": "cross-section",
+        "note": "Terrain along the bottom, the transition altitude as a horizontal line across the middle, aircraft below it flying on local settings that differ from place to place, aircraft above it all on 1013. The vertical separation above the line is drawn as consistent; below it, the same separation drawn as uncertain.",
+        "elements": [
+          { "label": "below transition", "detail": "aircraft on QNH, two different local settings shown at either end, altitudes labelled in feet" },
+          { "label": "transition altitude", "detail": "18 000 ft in the United States, drawn as the line where the setting changes" },
+          { "label": "above transition", "detail": "aircraft on 1013.25, altitudes labelled as flight levels" },
+          { "label": "separation", "detail": "1000 ft between levels, drawn exactly above the line and with an uncertainty band below it" }
+        ],
+        "monospaceValues": ["18 000 ft", "1013.25", "FL350", "1000 ft"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "pressure-atmos.florida",
+      "title": "What the numbers mean where you live",
+      "estimatedMinutes": 6,
+      "prose": "The whole useful range of sea level pressure is narrow. Almost every reading you will ever see falls between about 980 and 1040 hPa, and the extremes on record are 870 and 1083.8, which is a total spread of about 20% across the entire history of measurement.\n\nThat narrowness is what makes the band structure worth learning, because the differences that matter are small in proportional terms and large in consequence.\n\nAbove about 1030 is a strong high. Sinking air, clear skies, light winds, and in winter in Florida the cool dry mornings that come with a continental air mass pushing south. Good flying weather, and the visibility is usually excellent.\n\nAround 1013 is ordinary. Nothing to say about it, which is why it was chosen as the standard.\n\nBelow about 1000 is a low, and something is happening. Rising air, cloud, rain, wind. In Florida in summer this is often a broad area of low pressure rather than a defined storm, and it produces the afternoon convection the state is known for.\n\nBelow about 980 near you means a tropical system, and this is where the numbers stop being abstract. Central pressure is the single best predictor of a hurricane's strength, better in many ways than the category number, because category is defined on wind speed and pressure is what drives it. A category 1 storm runs around 980 hPa. A category 3 is near 950. A category 5 at landfall is around 920 or below. Hurricane Michael came ashore in the Florida Panhandle in 2018 at 919 hPa, and Camille in 1969 at 900.\n\nSo the difference between an ordinary day and the worst weather event Florida can produce is about 100 hPa, which is 10%. Nothing else you measure in this course has consequences that scale that steeply against so small a proportional change.\n\nFor flying, the operational consequence is that pressure and its rate of change are the earliest warning you get. A pressure falling fast is weather arriving, and it is arriving faster the faster the pressure falls. That is an old sailor's rule and it long predates any of the instruments in an aircraft."
+      ,
+      "visual": "pressure-atmos.band-scale",
+      "visualSpec": {
+        "kind": "band-scale",
+        "note": "The visual BUILD.md section 6 names for pressure: a scale from a deep low to a strong high with typical weather at each. Drawn vertically, spanning 900 to 1050 hPa so the hurricane range is on the same scale as an ordinary day rather than off the end of it. Records marked at the extremes.",
+        "elements": [
+          { "label": "strong high", "detail": "above 1030, sinking air, clear and light winds" },
+          { "label": "ordinary", "detail": "around 1013, marked as the standard" },
+          { "label": "low", "detail": "below 1000, rising air, cloud and rain" },
+          { "label": "tropical system", "detail": "below 980, with category 1 at 980, category 3 at 950, category 5 at 920" },
+          { "label": "records", "detail": "1083.8 hPa Agata 1968 and 870 hPa Typhoon Tip 1979, marked at the ends" }
+        ],
+        "monospaceValues": ["1083.8", "1030", "1013", "980", "950", "920", "870"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "pressure-atmos.anchors-surface",
+      "title": "Pressures at the surface",
+      "estimatedMinutes": 6,
+      "intro": "Four references across the range you will actually meet on the ground. The standard figure is exact by definition; the others are the boundaries of bands rather than points, and that is how to hold them.",
+      "anchors": [
+        {
+          "id": "standard",
+          "label": "Standard sea level pressure",
+          "value": 1013,
+          "unit": "hPa",
+          "note": "Exactly 1013.25 hPa, or 29.92 inHg. Not an average of anything measured: a reference chosen so that instruments and charts worldwide are built against one number.",
+          "source": "ICAO Doc 7488, Manual of the ICAO Standard Atmosphere: sea level pressure 1013.25 hPa, temperature 15 degrees Celsius, density 1.225 kg per cubic metre."
+        },
+        {
+          "id": "strong-high",
+          "label": "Strong high",
+          "value": 1030,
+          "unit": "hPa",
+          "note": "Sinking air, clear skies, good visibility. In Florida this is a winter pattern, arriving behind a front with cool dry air from the north.",
+          "source": "The conventional threshold for a strong surface high in operational meteorology. Readings above 1040 hPa are uncommon outside continental winter anticyclones."
+        },
+        {
+          "id": "low",
+          "label": "A low",
+          "value": 1000,
+          "unit": "hPa",
+          "note": "Rising air, cloud and rain. Below this figure something is happening, and the rate of fall matters more than the value: a pressure dropping 3 hPa in three hours is a system arriving quickly.",
+          "source": "The conventional threshold below which a surface feature is described as a low. Mid-latitude depressions commonly reach 980 to 1000 hPa."
+        },
+        {
+          "id": "hurricane",
+          "label": "Category 5 hurricane, central pressure at landfall",
+          "value": 920,
+          "unit": "hPa",
+          "note": "Central pressure predicts a storm's strength better than the category number does, because category is defined on wind and pressure is what drives it. Michael came ashore in the Panhandle in 2018 at 919 hPa.",
+          "source": "National Hurricane Center storm reports. Hurricane Michael, October 2018, minimum central pressure at landfall 919 hPa. Category 5 landfalls generally fall at or below 920 hPa."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "pressure-atmos.anchors-aloft",
+      "title": "Pressures with height",
+      "estimatedMinutes": 6,
+      "intro": "Four references going up. The pattern to notice is that pressure halves roughly every 18 000 ft, so the drop is fast at first and slows: half the atmosphere by mass is below the altitude an airliner is still climbing through.",
+      "anchors": [
+        {
+          "id": "at-5000",
+          "label": "Pressure at 5000 ft, standard atmosphere",
+          "value": 843,
+          "unit": "hPa",
+          "note": "A general aviation cruising altitude, and already 17% of the atmosphere below you. This is where the 30 ft per hPa rule starts to understate the change, because the relationship is not linear.",
+          "source": "ICAO Standard Atmosphere tables: 843.1 hPa at 5000 ft pressure altitude."
+        },
+        {
+          "id": "at-10000",
+          "label": "Pressure at 10 000 ft, standard atmosphere",
+          "value": 697,
+          "unit": "hPa",
+          "note": "The altitude above which supplemental oxygen requirements begin to bite. Not a coincidence: this is roughly where the partial pressure of oxygen starts to affect judgement measurably.",
+          "source": "ICAO Standard Atmosphere tables: 696.8 hPa at 10 000 ft pressure altitude."
+        },
+        {
+          "id": "at-18000",
+          "label": "Pressure at 18 000 ft, standard atmosphere",
+          "value": 506,
+          "unit": "hPa",
+          "note": "Almost exactly half of sea level, which is why the 500 hPa chart is the one meteorologists reach for first: it divides the atmosphere in half by mass. Also the United States transition altitude, which is a coincidence.",
+          "source": "ICAO Standard Atmosphere tables: 505.9 hPa at 18 000 ft pressure altitude. The 500 hPa level sits at about 18 300 ft on a standard day."
+        },
+        {
+          "id": "at-fl350",
+          "label": "Pressure at FL350, standard atmosphere",
+          "value": 238,
+          "unit": "hPa",
+          "note": "Airliner cruise. Under a quarter of sea level pressure, which is why the cabin has to be pressurised and why the temperature outside is around minus 54 degrees Celsius.",
+          "source": "ICAO Standard Atmosphere tables: 238.4 hPa at 35 000 ft pressure altitude, with a standard temperature of minus 54.3 degrees Celsius."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "pressure-atmos.unit-iteration",
+      "title": "Unit iteration",
+      "estimatedMinutes": 8,
+      "strategy": "unit-iteration",
+      "prose": "Unit iteration here means counting hectopascals at 30 ft each. It is the technique for every altimeter setting question, and it is one of the few pieces of mental arithmetic a pilot does routinely in the air.\n\nThe rule is 1 hPa to 30 ft near the surface. It is an approximation and the true figure is closer to 27 ft at exactly sea level, drifting upward as you climb because the air thins. Thirty is used because it divides well and because the errors it produces are smaller than the errors in everything else in the calculation.\n\nThe discipline is to work out the direction before the size. Getting 600 ft when the answer is 600 ft in the other direction is worse than getting no answer at all, and the direction is where people go wrong under pressure.",
+      "workedExample": {
+        "setup": "You departed an airfield with 1023 set on the altimeter. An hour later the tower gives you a QNH of 1008 and you have not touched the knob.",
+        "steps": [
+          "Get the difference first. 1023 against 1008 is 15 hPa.",
+          "Now the direction, before any arithmetic. The real pressure is lower than what is set. Lower pressure would mean higher altitude to the instrument, so the altimeter is reading high. You are lower than it says.",
+          "Now the size. 15 hPa at 30 ft each is 450 ft.",
+          "State it as a fact about your position, not about the instrument: you are about 450 ft lower than the altimeter is showing.",
+          "Check it against the phrase. You flew from high pressure into low pressure. High to low, look out below. That agrees."
+        ],
+        "result": "About 450 ft low. Four hundred and fifty feet is not academic at circuit height and it is the whole margin on some approaches. The check at the end costs two seconds and catches a reversed sign, which is the only error in this calculation that is dangerous rather than untidy."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "pressure-atmos.bracketing",
+      "title": "Bracketing",
+      "estimatedMinutes": 7,
+      "strategy": "bracketing",
+      "prose": "Bracketing works unusually well for pressure because the range is so narrow. Every surface reading you will ever meet falls between about 950 and 1050 hPa, so you start with a bracket 10% wide before knowing anything at all.\n\nWhat closes it is the weather, and that is the useful direction of inference: pressure and weather are so tightly coupled that seeing one tells you a great deal about the other. Clear and still means high. Overcast and raining means low. That is not a rule of thumb, it is the mechanism.\n\nThe same works going up, where the bracket is the halving rule: pressure roughly halves every 18 000 ft.",
+      "workedExample": {
+        "setup": "You look out of the window at a grey overcast morning with steady rain and a gusty wind, and want to guess the QNH before you check.",
+        "steps": [
+          "Start from the whole range. Between 950 and 1050 hPa, always.",
+          "Cut it in half on the weather. Rain and wind means rising air, which means low pressure. Below 1013.",
+          "Close from below. Is this a tropical system? No, it is ordinary bad weather, no warnings, wind strong but not damaging. So not below 980.",
+          "That leaves 980 to 1013, and the character of the day says it is not at either edge: the wind is noticeable rather than alarming.",
+          "Pick the middle of what is left: around 1000 hPa."
+        ],
+        "result": "About 1000 hPa. Checked against the actual report, days like this usually come in between 995 and 1008. The bracket did all the work and the weather did the closing, which is the general shape: pressure is not something you observe, it is something you infer from what the pressure is doing."
+      }
+    },
+    {
+      "type": "band",
+      "id": "pressure-atmos.qnh-bands",
+      "title": "What is the pressure telling you",
+      "estimatedMinutes": 5,
+      "question": "A pressure reading is a weather forecast in one number. Sort each reading into the band that says what kind of day it is.",
+      "bands": [
+        {
+          "label": "Strong high",
+          "range": "above 1030 hPa",
+          "guidance": "Sinking air. Clear, light winds, good visibility, and in winter a cold morning. Excellent flying weather, with the caveat that sinking air traps haze near the surface in some conditions."
+        },
+        {
+          "label": "Ordinary",
+          "range": "about 1005 to 1030 hPa",
+          "guidance": "Most days. Nothing about the pressure alone tells you much, and you have to look at the sky. The standard setting sits in this band and that is why it was chosen."
+        },
+        {
+          "label": "Low",
+          "range": "about 980 to 1005 hPa",
+          "guidance": "Rising air, cloud, rain, wind. Something is passing through. The rate of change matters more than the value here: falling fast means arriving soon."
+        },
+        {
+          "label": "Tropical system",
+          "range": "below about 980 hPa",
+          "guidance": "In Florida this means a named storm, and the number is a good proxy for how bad. Nothing about flying is routine in this band, and the correct decision is almost always made on the ground the day before."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "pressure-atmos.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The pressure questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. Pressure is worth repeating until the band structure is automatic, because the useful skill is not producing a number, it is hearing a number and knowing immediately what kind of day it describes."
+    },
+    {
+      "type": "field",
+      "id": "pressure-atmos.watch-a-week",
+      "title": "Track the pressure for a week",
+      "estimatedMinutes": 30,
+      "task": "Every morning and every evening for a week, write down the sea level pressure where you are and one line about the weather. Get the pressure from a METAR for your nearest airport rather than from a phone weather app, because the METAR gives you the altimeter setting a pilot would actually use. At the end of the week, look at the two columns together. What you are looking for is the relationship between the direction of change and what happened next, which is much more informative than the values themselves.",
+      "report": "Enter the highest and lowest readings you saw during the week, in hPa, and note whether the largest fall was followed by rain."
+    },
+    {
+      "type": "field",
+      "id": "pressure-atmos.altimeter-arithmetic",
+      "title": "Work five altimeter errors, then check them",
+      "estimatedMinutes": 20,
+      "task": "Take five real METARs from five different airports on the same day, ideally spread across a few hundred miles so the settings differ. For each pair, work out how far an altimeter would read out if you flew from one to the other without resetting, and in which direction. Do the direction first, out loud, before the arithmetic. Then check every one against the 30 ft per hPa rule using a calculator. What you are training is the direction rather than the number, because the number is easy and the direction is the one that goes wrong under pressure.",
+      "report": "Enter the largest pressure difference you found in hPa and the altimeter error it produces in feet."
+    },
+    {
+      "type": "drill",
+      "id": "pressure-atmos.d1",
+      "question": "The standard atmosphere pressure at 18 000 ft, where roughly half the atmosphere is below you.",
+      "answer": { "value": 506, "unit": "hPa" },
+      "references": ["pressure-atmos.at-fl350", "pressure-atmos.at-10000"]
+    },
+    {
+      "type": "drill",
+      "id": "pressure-atmos.d2",
+      "question": "The standard atmosphere pressure at 25 000 ft.",
+      "answer": { "value": 376, "unit": "hPa" },
+      "references": ["pressure-atmos.at-fl350", "pressure-atmos.at-10000"]
+    },
+    {
+      "type": "drill",
+      "id": "pressure-atmos.d3",
+      "question": "The pressure at the top of a climb to 3000 ft from sea level on a standard day.",
+      "answer": { "value": 908, "unit": "hPa" },
+      "references": ["pressure-atmos.at-5000", "pressure-atmos.hurricane"]
+    },
+    {
+      "type": "drill",
+      "id": "pressure-atmos.d4",
+      "question": "The standard atmosphere pressure at 30 000 ft, a low airliner cruising level.",
+      "answer": { "value": 301, "unit": "hPa" },
+      "references": ["pressure-atmos.at-fl350", "pressure-atmos.at-10000"]
+    },
+    {
+      "type": "drill",
+      "id": "pressure-atmos.d5",
+      "question": "The central pressure of a category 3 hurricane approaching the Florida coast.",
+      "answer": { "value": 950, "unit": "hPa" },
+      "references": ["pressure-atmos.hurricane", "pressure-atmos.low"]
+    }
+  ]
+}

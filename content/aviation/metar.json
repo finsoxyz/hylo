@@ -1,0 +1,321 @@
+{
+  "id": "metar",
+  "tier": "aviation",
+  "title": "Reading a METAR",
+  "estimatedMinutes": 58,
+  "objectives": [
+    "Read a METAR aloud as a description of a day, without decoding it group by group.",
+    "Say what a TAF adds that a METAR cannot, and what its validity period means.",
+    "Pull three numbers out of a report and turn them into a decision about whether to fly."
+  ],
+  "summary": "A METAR is a weather observation written in a code that fits on one line, and it is the same code worldwide with a small number of local variations. Reading one fluently is not decoding. Decoding is what you do at first, group by group, translating each into English. Fluency is when the whole line arrives as a picture of a day, and that is the skill this unit is for, because every number in it has already been taught in another unit of this tier. The groups follow a fixed sequence: station, time, wind, visibility, weather, cloud, temperature and dewpoint, pressure. Once that sequence is automatic, the numbers are the ones you already know: knots for wind, metres or statute miles for visibility, hundreds of feet for cloud, degrees Celsius for temperature, hectopascals or inches of mercury for pressure. A TAF is the same vocabulary used to forecast rather than to observe, and it carries a validity period and change groups a METAR has no need for.",
+  "furtherReading": [
+    "ICAO Annex 3, Meteorological Service for International Air Navigation, appendix 3, which is the actual specification for the METAR and TAF codes.",
+    "FAA Aviation Weather Handbook, chapters on observations and forecasts, which covers the United States variations including statute miles and inches of mercury.",
+    "NOAA Aviation Weather Center, aviationweather.gov, where every current METAR and TAF in the United States is published free and in the raw form.",
+    "World Meteorological Organization Manual on Codes, volume I.1, for the parts of the code shared with surface synoptic reporting."
+  ],
+  "glossary": [
+    { "term": "METAR", "symbol": "", "definition": "A routine aerodrome weather observation, issued usually every hour or half hour. A description of what is happening now." },
+    { "term": "TAF", "symbol": "", "definition": "Terminal aerodrome forecast. The same vocabulary used to predict, with a validity period and change groups." },
+    { "term": "SPECI", "symbol": "", "definition": "A special observation issued between routine ones because something changed enough to matter." },
+    { "term": "Z", "symbol": "Z", "definition": "Zulu, which is Coordinated Universal Time. Every aviation time is in it, so nobody has to think about time zones." },
+    { "term": "AUTO", "symbol": "", "definition": "The observation came from an automatic station with no human observer. It cannot report some things, and knowing what it cannot report is part of reading it." },
+    { "term": "CAVOK", "symbol": "", "definition": "Ceiling and visibility OK. Visibility 10 km or more, no cloud below 5000 ft, no significant weather. One word replacing three groups." },
+    { "term": "BKN", "symbol": "", "definition": "Broken cloud, 5 to 7 eighths of the sky. Along with overcast it defines a ceiling; few and scattered do not." },
+    { "term": "TEMPO", "symbol": "", "definition": "In a TAF, a temporary change expected to last under an hour at a time and less than half the period." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "metar.the-sequence",
+      "title": "The sequence never changes, which is the whole trick",
+      "estimatedMinutes": 7,
+      "prose": "Here is a METAR from Orlando on a July afternoon.\n\nMETAR KMCO 121853Z 09012KT 10SM FEW045 SCT250 33/24 A2998\n\nRead group by group it is a puzzle. Read straight through it is a sentence, because the sequence is fixed and every group is in the same place every time.\n\nStation. KMCO, Orlando International.\n\nTime. 121853Z: the twelfth of the month, 18:53 Zulu. Aviation runs entirely on Coordinated Universal Time so that a flight crossing three time zones has one clock. In Florida in summer that is 14:53 local.\n\nWind. 09012KT: from 090 degrees, 12 knots. Direction first, always three digits, always the direction it is coming from. Then the speed, then the unit.\n\nVisibility. 10SM: ten statute miles, which in an American report means ten or more. Elsewhere this group would be four digits of metres and would read 9999.\n\nWeather. Nothing here, which means nothing significant is falling or obscuring. If it were raining there would be a group and it would be in this position.\n\nCloud. FEW045 SCT250: few at 4500 ft, scattered at 25 000 ft. Always three digits, always hundreds of feet, always above the aerodrome rather than above sea level.\n\nTemperature and dewpoint. 33/24: 33 degrees, dewpoint 24. Nine degrees of spread, so by the rule from the visibility unit the convective bases are around 3600 ft, and the report says few at 4500, which is close enough given that the rule is approximate and the day has been heating since morning.\n\nPressure. A2998: 29.98 inches of mercury. In most of the world this would read Q1015.\n\nThat is the whole report. A warm humid afternoon, a light easterly off the Atlantic, excellent visibility, a few fair weather cumulus and high cirrus above them. Good flying weather with convection likely to build later, which is what a Florida July afternoon does.\n\nThe fluency worth building is reading it as that paragraph rather than as eight translations. It comes from repetition and from one habit: read the whole line before decoding any of it, so the shape arrives before the details."
+      ,
+      "visual": "metar.anatomy",
+      "visualSpec": {
+        "kind": "annotated-string",
+        "note": "The example METAR set once in monospace across the top, with each group connected by a leader line to a panel below giving what it is and what it says. The panels run left to right in reading sequence so the fixed structure is visible as a shape. Nothing is translated into a second unit anywhere.",
+        "elements": [
+          { "label": "KMCO", "detail": "station identifier" },
+          { "label": "121853Z", "detail": "day of month and time in UTC" },
+          { "label": "09012KT", "detail": "wind direction and speed" },
+          { "label": "10SM", "detail": "visibility, statute miles in the United States" },
+          { "label": "FEW045 SCT250", "detail": "cloud amount and base in hundreds of feet above the aerodrome" },
+          { "label": "33/24", "detail": "temperature and dewpoint in degrees Celsius" },
+          { "label": "A2998", "detail": "altimeter setting in inches of mercury" }
+        ],
+        "monospaceValues": ["METAR KMCO 121853Z 09012KT 10SM FEW045 SCT250 33/24 A2998"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "metar.what-it-does-not-say",
+      "title": "What the report leaves out, and what an automatic station cannot see",
+      "estimatedMinutes": 7,
+      "prose": "A METAR describes one place at one moment, and a good deal of what matters to a flight is outside both of those.\n\nIt tells you nothing about ten miles down the road, which in Florida in summer is a serious limitation: convection is local, and an airport reporting clear skies can have a cell sitting over the approach path to the next field along.\n\nIt tells you nothing about what happens next. That is a TAF, and the two are used together rather than as alternatives.\n\nAnd it tells you nothing about the air above the lowest cloud layer it can see, because an observer or a ceilometer looking upward cannot see through an overcast.\n\nThen there is the word AUTO, and it changes how much weight the report carries.\n\nAn automatic station measures wind, temperature, dewpoint, pressure and visibility well. It detects precipitation and can usually distinguish rain from snow. What it does not do well is anything requiring judgement about the whole sky. A ceilometer looks straight up in a narrow cone and infers cloud amount from how often it sees cloud passing overhead during a sampling period. A cell sitting stationary five miles to the west is invisible to it. Cloud above 12 000 ft is often not reported at all. Distinguishing between a thunderstorm nearby and heavy rain overhead is beyond it.\n\nSo a METAR marked AUTO from a small field with a thunderstorm on the horizon may read as a perfectly ordinary report. That is not a fault in the instrument, it is the instrument doing exactly what it can, and the gap is filled by a person looking out of a window.\n\nThe general habit worth building is asking what the source of a number was before deciding how much to lean on it. This course has made that point about anchors from building codes against anchors from common repetition, and it is the same idea here with more at stake. A figure produced by a machine that can only see a narrow cone of sky is a good figure about that cone.\n\nThe practical version, which you will hear from every instructor: look outside. The report is what somebody or something measured somewhere else, some minutes ago."
+      ,
+      "visual": "metar.what-it-sees",
+      "visualSpec": {
+        "kind": "plan-with-cone",
+        "note": "A plan view of an aerodrome with the ceilometer's narrow upward cone drawn over it, and a convective cell sitting a few miles away outside the cone. The area the report actually describes is shaded small against the area a departing aircraft will fly through in the next ten minutes, which is drawn large.",
+        "elements": [
+          { "label": "the ceilometer cone", "detail": "a narrow vertical cone over the field, shaded as what is measured" },
+          { "label": "the cell", "detail": "a convective cell five miles west, outside the cone, unreported" },
+          { "label": "the departure path", "detail": "drawn crossing the cell's position, far outside the measured area" },
+          { "label": "what AUTO cannot do", "detail": "a list anchored to the drawing: whole sky amount, cloud above 12 000 ft, thunderstorm against heavy rain" }
+        ],
+        "monospaceValues": ["AUTO"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "metar.taf",
+      "title": "The forecast, and how much of it to believe",
+      "estimatedMinutes": 6,
+      "prose": "A TAF uses the same vocabulary to say what is expected rather than what is observed, and it adds three things a METAR has no need for: a validity period, change groups, and a probability group.\n\nA typical one reads:\n\nTAF KMCO 121120Z 1212/1318 09010KT P6SM SCT040 TEMPO 1218/1222 -TSRA BKN030CB\n\nIssued on the twelfth at 11:20 Zulu, valid from 12:00 on the twelfth to 18:00 on the thirteenth. Wind from 090 at 10 knots, visibility better than six statute miles, scattered cloud at 4000 ft. Then temporarily, between 18:00 and 22:00 Zulu, light thunderstorms with rain and broken cumulonimbus at 3000 ft.\n\nThe change groups are where the useful information is, and each one has a specific meaning worth getting right.\n\nTEMPO means a condition expected to come and go, lasting under an hour at a time and covering less than half the period given. It is a warning that something will happen during that window, not a statement that it will be happening throughout.\n\nBECMG means a permanent change occurring during the window given, after which the new conditions hold.\n\nPROB30 and PROB40 give a probability. Anything above 50% would simply be forecast, so those two are the only ones used, and they mean somebody thought it was a real possibility and not the most likely outcome.\n\nWhat is worth understanding is how much confidence to place in each part. The first few hours of a TAF are usually good. The last twelve are a professional judgement about a chaotic system, and the further out they go the more the forecaster is telling you about the range of possibilities rather than about the day.\n\nThe TEMPO group in that example is the honest part of the forecast. It says: this is Florida in July, there will be a thunderstorm somewhere near this airport in the late afternoon, and no forecaster on Earth can tell you exactly where or exactly when. Read that way, the vagueness stops being a weakness in the forecast and becomes information about the kind of day it is."
+      ,
+      "visual": "metar.taf-timeline",
+      "visualSpec": {
+        "kind": "timeline",
+        "note": "The TAF validity period drawn as a horizontal bar with the hours marked in Zulu and in local time. The base conditions shown across the whole bar, with the TEMPO window drawn as a hatched overlay covering only part of it, so the difference between a condition throughout and a condition sometimes is visible rather than explained.",
+        "elements": [
+          { "label": "validity", "detail": "1212 to 1318, drawn as the full bar with both time bases labelled" },
+          { "label": "base conditions", "detail": "09010KT P6SM SCT040, drawn as the continuous state" },
+          { "label": "TEMPO window", "detail": "1218 to 1222, hatched, covering less than half its own window" },
+          { "label": "confidence", "detail": "a wedge widening toward the right hand end of the bar" }
+        ],
+        "monospaceValues": ["1212/1318", "1218/1222", "TEMPO", "PROB30"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "metar.decision",
+      "title": "Turning a report into a decision",
+      "estimatedMinutes": 6,
+      "prose": "Reading a METAR fluently is not the point. Deciding something is the point, and the decision usually comes down to three numbers and one question.\n\nThe three numbers are the ceiling, the visibility and the crosswind component. Every one of them has been taught in another unit of this tier and this is where they meet.\n\nThe question is whether the flight you planned is still the flight that is available.\n\nWork the Orlando report. Ceiling: FEW045 is few, which does not constitute a ceiling at all, so effectively unlimited. Visibility: 10SM, the top of the scale. Crosswind: wind 090 at 12, and if you are using runway 18 that is 90 degrees off, so the whole 12 knots is across. Twelve knots of crosswind is inside the demonstrated 15 and outside where a very new pilot should be.\n\nSo: excellent weather, and the only live question is the runway. If 09 is available the crosswind disappears entirely, and if it is not, twelve knots across is a real consideration for a low hours pilot and nothing at all for an experienced one.\n\nNotice what happened there. The report was excellent by every measure that gets talked about, and the actual decision turned on the one number that depends on which runway you have. That is the ordinary case. Weather decisions are rarely made on the headline conditions, because obviously bad weather makes the decision for you. They are made in the band where things are fine except for one thing.\n\nThe habit worth building is going straight to the three numbers and then asking what they change, rather than reading the whole report admiringly and forming a general impression. A general impression is exactly what fails in marginal conditions, because a report that is 90% good reads as good.\n\nAnd then look outside anyway."
+      ,
+      "visual": "metar.three-numbers",
+      "visualSpec": {
+        "kind": "decision-panels",
+        "note": "The example METAR across the top, with only three groups picked out and connected to three panels beneath: ceiling, visibility, crosswind. Each panel carries the personal limit as a blank to be filled rather than as a printed figure, and the crosswind panel carries the runway as an input.",
+        "elements": [
+          { "label": "ceiling", "detail": "read from the cloud group, with few and scattered marked as not constituting one" },
+          { "label": "visibility", "detail": "read from the visibility group, with the VFR minimum drawn as a threshold" },
+          { "label": "crosswind", "detail": "computed from the wind group and the runway, with the demonstrated figure drawn as a threshold" },
+          { "label": "your limits", "detail": "three blanks beside the three thresholds, deliberately empty" }
+        ],
+        "monospaceValues": ["FEW045", "10SM", "09012KT"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "metar.anchors-groups",
+      "title": "The numbers the groups carry",
+      "estimatedMinutes": 6,
+      "intro": "Four figures that appear in reports constantly and that have a fixed meaning in the code. Each one is a threshold rather than a measurement, which is why they are worth memorising exactly.",
+      "anchors": [
+        {
+          "id": "cavok-cloud",
+          "label": "CAVOK cloud threshold",
+          "value": 5000,
+          "unit": "ft",
+          "note": "CAVOK requires no cloud below 5000 ft or below the highest minimum sector altitude, whichever is greater, plus 10 km visibility and no significant weather. One word replacing three groups, and it means a genuinely good day.",
+          "source": "ICAO Annex 3: CAVOK is used when visibility is 10 km or more, there is no cloud below 5000 ft or below the highest minimum sector altitude, and no significant weather."
+        },
+        {
+          "id": "ceiling-threshold",
+          "label": "Lowest broken layer that counts as a ceiling",
+          "value": 1000,
+          "unit": "ft",
+          "note": "A ceiling is the lowest broken or overcast layer. Few and scattered never form one however low they are, which is why a report can show cloud at 800 ft and no ceiling at all.",
+          "source": "A ceiling is defined as the height of the lowest layer reported as broken or overcast. 1000 ft is the basic VFR ceiling requirement in FAA 14 CFR 91.155."
+        },
+        {
+          "id": "auto-cloud-limit",
+          "label": "Height above which an automatic station usually reports no cloud",
+          "value": 12000,
+          "unit": "ft",
+          "note": "An automated ceilometer commonly does not report above this height, so a report from an AUTO station showing no high cloud is not evidence that there is none.",
+          "source": "FAA Aviation Weather Handbook on automated surface observing systems: cloud detection is generally limited to 12 000 ft above the station."
+        },
+        {
+          "id": "convective-base",
+          "label": "Cumulus base on a Florida summer afternoon",
+          "value": 3600,
+          "unit": "ft",
+          "note": "From the temperature dewpoint spread rather than from a measurement: nine degrees of spread at 400 ft per degree. Reported cloud bases on such days sit close to this and drift upward through the afternoon.",
+          "source": "Derived from the lifting condensation level rule of 400 ft per degree Celsius of spread, applied to a typical July Orlando report of 33/24."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "metar.anchors-thresholds",
+      "title": "The thresholds a report is read against",
+      "estimatedMinutes": 6,
+      "intro": "Four heights that decide what a report permits. All four come from regulation or from a handbook, and all four are read out of a METAR within the first few seconds of looking at one.",
+      "anchors": [
+        {
+          "id": "vfr-ceiling",
+          "label": "Basic VFR ceiling",
+          "value": 1000,
+          "unit": "ft",
+          "note": "Below a broken or overcast layer at this height, visual flight is not available in controlled airspace. Paired with the three statute mile visibility requirement, these two numbers do most of the deciding.",
+          "source": "FAA 14 CFR 91.155 and the definition of basic VFR weather minimums: 1000 ft ceiling and 3 statute miles visibility in controlled airspace."
+        },
+        {
+          "id": "circuit-height",
+          "label": "Circuit height at a typical airfield",
+          "value": 1000,
+          "unit": "ft",
+          "note": "Above the aerodrome elevation, not above sea level. It coincides with the VFR ceiling requirement for a reason: a ceiling below circuit height means the circuit cannot be flown visually.",
+          "source": "FAA Airplane Flying Handbook and the Aeronautical Information Manual: traffic pattern altitude is commonly 1000 ft above aerodrome elevation for light aircraft."
+        },
+        {
+          "id": "marginal-ceiling",
+          "label": "Ceiling above which conditions are unambiguously good",
+          "value": 3000,
+          "unit": "ft",
+          "note": "The boundary between marginal visual conditions and good ones. Between 1000 and 3000 ft a flight is legal and the options narrow considerably, and that band is where most weather related accidents to visual pilots begin.",
+          "source": "The conventional marginal VFR band used in United States aviation weather products: ceiling 1000 to 3000 ft or visibility 3 to 5 statute miles."
+        },
+        {
+          "id": "cruise-level",
+          "label": "A typical light aircraft cross country level",
+          "value": 5500,
+          "unit": "ft",
+          "note": "Above the convective bases on many days, which is the point: getting on top of the fair weather cumulus is often the difference between a smooth flight and a rough one. The odd figure comes from the hemispheric level rule.",
+          "source": "FAA 14 CFR 91.159 cruising altitudes: VFR flights above 3000 ft AGL fly odd thousands plus 500 ft on easterly headings, even thousands plus 500 ft on westerly."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "metar.subdivision",
+      "title": "Subdivision",
+      "estimatedMinutes": 8,
+      "strategy": "subdivision",
+      "prose": "Subdivision here is the reading method: cut a report into its fixed groups, take the three that decide things, and ignore the rest until the decision is made.\n\nThe fixed sequence is what makes it possible. Because every group sits in the same position in every report, you can go straight to the one you want without reading the ones before it. Cloud is always after weather and before temperature. Wind is always third.\n\nThe error to avoid is reading the whole report and forming an impression. An impression is dominated by the headline conditions, and the headline conditions are almost never what the decision turns on.",
+      "workedExample": {
+        "setup": "You want to fly a training circuit at a field with runways 09 and 27, and you are given: METAR KXYZ 141553Z 34018G26KT 8SM BKN012 OVC030 19/16 A3005",
+        "steps": [
+          "Go to the cloud group first, because it is the one that can stop everything. BKN012: broken at 1200 ft. That is a ceiling, and it is above the 1000 ft minimum but only just.",
+          "Visibility next. 8SM, comfortably above the three mile requirement. Not the problem.",
+          "Wind. 34018G26KT: from 340 at 18, gusting 26. The runways are 090 and 270. Against runway 27, the angle from 340 is 70 degrees, so close to all of it: nine tenths of 26 is about 23 knots of crosswind on the gust.",
+          "Check that against the aircraft and against yourself. Twenty-three knots is well beyond the demonstrated 15, and the other runway is worse: 090 against 340 is 110 degrees, which is more than 90, so still essentially a full crosswind and with a tailwind component as well.",
+          "Now put the three together. Ceiling 200 ft above the circuit height, crosswind well past the aircraft's demonstrated figure on either runway, gusting."
+        ],
+        "result": "The flight is not available, and the crosswind decided it rather than the cloud. The ceiling would have caught the eye first because a low broken layer looks alarming, and it was the legal one of the three. This is the ordinary shape of a weather decision: the thing that stops you is rarely the thing you noticed first."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "metar.bracketing",
+      "title": "Bracketing",
+      "estimatedMinutes": 7,
+      "strategy": "bracketing",
+      "prose": "Bracketing a report means placing the day between two days you have already flown or already studied, before reading any group closely. It is the fast first pass, and its job is to tell you how much attention the rest of the report needs.\n\nThe two brackets that matter are the obviously fine day and the obviously impossible one. Most reports are one or the other, and recognising that in two seconds is what leaves attention available for the ones that are neither.\n\nWhat makes it work in aviation specifically is that the extremes are genuinely common. CAVOK days and thunderstorm days are both frequent, and both decide themselves. The reports worth slowing down for are the middle ones, and bracketing is how you find them.",
+      "workedExample": {
+        "setup": "You are looking at six reports for six airfields along a route and want to know which ones need thinking about.",
+        "steps": [
+          "First pass on the cloud and visibility groups only, nothing else. Two are CAVOK, which is the good bracket. One has OVC004 with a thunderstorm group, which is the bad bracket and needs no further thought.",
+          "That leaves three in the middle. Now read those three properly.",
+          "For each, go to the three numbers: ceiling, visibility, crosswind against the available runways.",
+          "Two of the three come out clear once the numbers are worked. The third has a ceiling of 1500 ft with a TEMPO group in the TAF taking it lower.",
+          "That one is the decision. Everything else was decided by the first pass."
+        ],
+        "result": "One report out of six needed real attention, and it took about a minute to find it. The value of the bracket is not the reports it resolves, it is the attention it frees up for the one it does not, which is the one that will matter."
+      }
+    },
+    {
+      "type": "band",
+      "id": "metar.report-bands",
+      "title": "What kind of report is this",
+      "estimatedMinutes": 5,
+      "question": "Almost every weather report resolves itself in the first two seconds. Sort each report into the band that says how much attention it needs.",
+      "bands": [
+        {
+          "label": "Decides itself, yes",
+          "range": "CAVOK, or a ceiling above 3000 ft with good visibility and light wind",
+          "guidance": "Nothing to work out. Read the wind for the runway and go. Common enough that it is worth being able to recognise instantly, so the attention goes somewhere useful."
+        },
+        {
+          "label": "One thing to check",
+          "range": "everything good except one group",
+          "guidance": "The ordinary case, and usually the wind. Work that one number properly and the rest of the report needs no further reading."
+        },
+        {
+          "label": "Needs the forecast too",
+          "range": "marginal ceiling or visibility, or conditions changing",
+          "guidance": "The METAR alone will not decide it. Read the TAF, look at what the change groups say, and think about what the alternate looks like. This is the band that deserves the time."
+        },
+        {
+          "label": "Decides itself, no",
+          "range": "thunderstorm, ceiling below circuit height, crosswind past the limit",
+          "guidance": "No calculation required and no further reading. The value of recognising this band quickly is entirely in not spending twenty minutes talking yourself into it."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "metar.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. Reading reports is a volume skill more than any other in this course: fluency comes from having read several hundred, and there is no substitute for the count."
+    },
+    {
+      "type": "field",
+      "id": "metar.read-ten-a-day",
+      "title": "Read ten reports a day for a week",
+      "estimatedMinutes": 30,
+      "task": "Pick five airports, including your nearest and at least one outside the United States so you meet metres and hectopascals in a real report. Twice a day for a week, read the current METAR at each one and say out loud what kind of day it describes, before decoding anything. Then check yourself group by group. Seventy reports is enough for the sequence to become automatic, and once it is automatic the reading stops feeling like decoding.",
+      "report": "Enter the five airports you used, and note the lowest ceiling and the strongest wind you saw across the week."
+    },
+    {
+      "type": "field",
+      "id": "metar.forecast-against-observation",
+      "title": "Check a forecast against what happened",
+      "estimatedMinutes": 25,
+      "task": "Take a TAF issued in the morning for your nearest airport, and write down what it says will happen at three specific times during the day. Then go back that evening and find the METARs from those three times. Compare. Do this on three separate days, ideally including one with a TEMPO group in it. What you are calibrating is how much to trust a forecast at six hours out against twenty hours out, and the answer is different enough to change how you plan.",
+      "report": "Enter how many of your nine checks the forecast got right, and note whether the misses clustered in the later hours."
+    },
+    {
+      "type": "drill",
+      "id": "metar.d1",
+      "question": "The cloud base reported by SCT025 in a METAR, above the aerodrome.",
+      "answer": { "value": 2500, "unit": "ft" },
+      "references": ["metar.vfr-ceiling", "metar.convective-base"]
+    },
+    {
+      "type": "drill",
+      "id": "metar.d2",
+      "question": "The cumulus base on an afternoon reporting 31/21, worked from the spread.",
+      "answer": { "value": 4000, "unit": "ft" },
+      "references": ["metar.convective-base", "metar.cavok-cloud"]
+    },
+    {
+      "type": "drill",
+      "id": "metar.d3",
+      "question": "The lowest broken layer that still leaves an ordinary circuit flyable with room above it.",
+      "answer": { "value": 1500, "unit": "ft" },
+      "references": ["metar.circuit-height", "metar.marginal-ceiling"]
+    },
+    {
+      "type": "drill",
+      "id": "metar.d4",
+      "question": "The height a light aircraft would cross country at on an easterly heading, above convective cloud bases.",
+      "answer": { "value": 5500, "unit": "ft" },
+      "references": ["metar.cavok-cloud", "metar.auto-cloud-limit"]
+    },
+    {
+      "type": "drill",
+      "id": "metar.d5",
+      "question": "The cloud base reported by OVC008, and whether a circuit is available beneath it.",
+      "answer": { "value": 800, "unit": "ft" },
+      "references": [{ "label": "the lowest layer a report will give", "value": 100, "unit": "ft" }, "metar.vfr-ceiling"]
+    }
+  ]
+}

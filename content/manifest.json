@@ -22,7 +22,13 @@
     "aviation": {
       "title": "Aviation and weather",
       "units": [
-        "altitude"
+        "altitude",
+        "airspeed",
+        "pressure-atmos",
+        "visibility",
+        "wind",
+        "mass-balance",
+        "metar"
       ]
     }
   }

@@ -161,14 +161,21 @@ function buildUnit(raw, file) {
    * from the other. */
   const spans = new Map();
   for (const drill of drills) {
-    const span = spans.get(drill.baseUnit) ?? { low: Infinity, high: -Infinity };
+    const span = spans.get(drill.baseUnit) ?? { low: Infinity, high: -Infinity, symbols: new Set() };
     span.low = Math.min(span.low, drill.answerBase);
     span.high = Math.max(span.high, drill.answerBase);
+    /* The symbol the answers on this family carry. When every one of them
+     * agrees, the chips take that symbol too, so a pressure unit quoted in hPa
+     * throughout gets a dial in hPa rather than in the family's base symbol.
+     * When they disagree there is no single right answer and each chip picks
+     * its own rung. */
+    span.symbols.add(drill.answer.unit);
     spans.set(drill.baseUnit, span);
   }
   const ranges = new Map();
   for (const [unitSymbol, span] of spans) {
-    ranges.set(unitSymbol, rangesFor({ unitSymbol, low: span.low, high: span.high }));
+    const symbol = span.symbols.size === 1 ? [...span.symbols][0] : null;
+    ranges.set(unitSymbol, rangesFor({ unitSymbol, low: span.low, high: span.high, symbol }));
   }
   for (const drill of drills) {
     drill.ranges = ranges.get(drill.baseUnit);

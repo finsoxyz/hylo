@@ -1,0 +1,321 @@
+{
+  "id": "airspeed",
+  "tier": "aviation",
+  "title": "Airspeed",
+  "estimatedMinutes": 58,
+  "objectives": [
+    "Give the key speeds of a Cessna 172 in knots from memory, and say what each one is for.",
+    "Explain why aviation uses the knot rather than km/h, in terms of what a nautical mile is.",
+    "Say why true airspeed and indicated airspeed diverge with height, and by roughly how much."
+  ],
+  "summary": "Aviation runs on knots, and unlike most of the mixed units in this tier the knot is not a historical accident that survived out of inertia. A nautical mile is one minute of latitude, so a speed in knots against a chart in degrees and minutes gives you position arithmetic with no factor in it. That is a real advantage and it is why the unit is used at sea and in the air worldwide, including in countries that are otherwise entirely metric. The knot is also exactly defined against the metric system: one knot is 1.852 km/h, because a nautical mile has been exactly 1852 m since 1929. The speeds worth carrying are the ones printed on the airspeed indicator of the aircraft you will train on: a stall near 48 kt, rotation near 55 kt, best glide at 68 kt, cruise near 122 kt. Then one relationship that catches everybody: the airspeed indicator reads low as you climb, by roughly 2% per thousand feet, because it measures pressure rather than speed.",
+  "furtherReading": [
+    "International Hydrographic Conference, Monaco 1929, which fixed the international nautical mile at exactly 1852 m. The United States adopted it in 1954.",
+    "Textron Aviation, Cessna 172S Skyhawk Pilot's Operating Handbook, section 2, which lists every airspeed limitation with its colour coding on the indicator.",
+    "FAA Pilot's Handbook of Aeronautical Knowledge, chapter 8, on the pitot-static system and why indicated, corrected and true airspeed differ from one another.",
+    "ICAO Annex 5, Units of Measurement to be Used in Air and Ground Operations, which is the document that actually decides which units aviation uses and lists the knot as a permitted non-SI alternative."
+  ],
+  "glossary": [
+    { "term": "Knot", "symbol": "kt", "definition": "One nautical mile per hour, which is exactly 1.852 km/h. The unit of speed in the air and at sea." },
+    { "term": "Nautical mile", "symbol": "NM", "definition": "Exactly 1852 m since 1929, chosen because it is very close to one minute of latitude along a meridian." },
+    { "term": "Indicated airspeed", "symbol": "KIAS", "definition": "What the airspeed indicator reads. It measures air pressure rather than speed, so it reads low as the air thins." },
+    { "term": "True airspeed", "symbol": "KTAS", "definition": "How fast the aircraft is actually moving through the air. Higher than indicated at altitude, by roughly 2% per thousand feet." },
+    { "term": "Ground speed", "symbol": "GS", "definition": "True airspeed adjusted for the wind. The number that decides how long a flight takes." },
+    { "term": "Vs0", "symbol": "", "definition": "The stall speed with flaps and gear extended, in the landing configuration. The bottom of the white arc on the indicator." },
+    { "term": "Vne", "symbol": "", "definition": "Never exceed speed. The red line on the airspeed indicator." },
+    { "term": "Mach number", "symbol": "M", "definition": "Speed as a fraction of the local speed of sound. Airliners cruise on Mach rather than on knots because the limit that matters up there is the speed of sound." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "airspeed.why-knots",
+      "title": "The one mixed unit that actually earns its place",
+      "estimatedMinutes": 7,
+      "prose": "Most of the units this tier teaches are historical accidents that became too expensive to change. Feet for altitude is one. The knot is not.\n\nA nautical mile is one minute of latitude. Latitude runs from 0 at the equator to 90 degrees at the pole, each degree is 60 minutes, so a quarter of the way around the Earth is 5400 minutes, and each of those minutes is a nautical mile.\n\nThat gives you something genuinely useful. On any chart with latitude marked down the side, you can measure distance with dividers against the latitude scale, and there is no conversion anywhere in the operation. Sixty nautical miles is one degree of latitude. A speed in knots is nautical miles per hour, so an hour at 120 knots moves you two degrees of latitude, and you can read that straight off the chart.\n\nNothing about metric units is worse here. It is that the nautical mile happens to be built out of the same angular measure the chart is built out of, and no metric length is.\n\nThe definition has been tidied up since. The old definition varied with latitude, because the Earth is not a sphere and a minute of latitude is slightly longer near the poles than at the equator. In 1929 an international conference fixed the nautical mile at exactly 1852 m, chosen to sit near the average, and it has been an exactly metric quantity ever since. The United States held out until 1954 with a slightly different figure, which is a nice illustration of how these things actually get settled.\n\nSo one knot is exactly 1.852 km/h. Not approximately. The definition is metric underneath, in the same way the inch has been exactly 25.4 mm since 1959.\n\nThe practical shortcut is that a knot is a bit under two kilometres per hour, so knots roughly doubled gives km/h with about 8% to come off. But do not build your intuition that way. Build it directly: learn what 60 knots feels like on approach and what 450 knots means at cruise, and let the km/h figure be the thing you work out on the rare occasion somebody asks."
+      ,
+      "visual": "airspeed.latitude-scale",
+      "visualSpec": {
+        "kind": "chart-with-scale",
+        "note": "A chart edge with latitude marked in degrees and minutes down one side, and a distance measured against it with dividers. The point of the drawing is that the same scale serves both, so no factor appears anywhere. A km scale is drawn alongside, deliberately not lining up with anything.",
+        "elements": [
+          { "label": "latitude scale", "detail": "degrees and minutes down the chart edge, 1 minute marked as 1 NM" },
+          { "label": "one degree", "detail": "60 minutes, so 60 NM, spanned by dividers" },
+          { "label": "the exact value", "detail": "1 NM = 1852 m, fixed in 1929, shown as a note rather than as a scale" },
+          { "label": "a kilometre scale", "detail": "drawn alongside at true relative length, its ticks landing between the latitude ticks" }
+        ],
+        "monospaceValues": ["1 NM", "1852 m", "60 NM", "1.852 km/h"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "airspeed.the-indicator-lies",
+      "title": "The airspeed indicator does not measure speed",
+      "estimatedMinutes": 7,
+      "prose": "An airspeed indicator is a pressure gauge. It measures the difference between the pressure in a forward-facing tube and the pressure in a flush port on the side of the fuselage, and it displays that difference on a dial marked in knots.\n\nThe difference between those two pressures depends on how fast you are going and on how dense the air is. At sea level on a standard day the dial is right. As you climb, the air thins, the pressure difference for a given speed drops, and the dial reads low.\n\nThe rule of thumb is about 2% per thousand feet. At 10 000 ft, an indicated 100 knots is about 120 knots true. At FL350 the gap is enormous: an airliner indicating around 280 knots is doing around 480 knots true.\n\nHere is the part that matters, and it is the reason nobody tries to fix the instrument. The dial being wrong about your speed through the air is a feature.\n\nWhat keeps an aircraft flying is the pressure difference across the wing, and that depends on exactly the same thing the airspeed indicator measures. So an aircraft stalls at the same indicated airspeed at every altitude, in every air density, at every temperature. A Cessna 172 stalls at 48 knots indicated at sea level in Florida in August and at 48 knots indicated at 10 000 ft over the Rockies in January, even though its true speed through the air in the second case is far higher.\n\nThat is why every limitation in the handbook is an indicated speed. Stall, rotation, flap extension, never exceed: all indicated, all valid at any altitude without correction. If the instrument had been built to show true airspeed, every one of those numbers would have to be recalculated for the conditions, in the air, while flying the aircraft.\n\nSo the instrument reads the thing the wing cares about. True airspeed matters for navigation, and for navigation you have time to work it out."
+      ,
+      "visual": "airspeed.ias-vs-tas",
+      "visualSpec": {
+        "kind": "diverging-lines",
+        "note": "Altitude up the side, speed across. Indicated airspeed drawn as a vertical line, unchanging with height, with the stall speed marked on it at every altitude to make the point. True airspeed diverging away from it to the right as height increases. The gap between them is shaded and labelled at three heights.",
+        "elements": [
+          { "label": "stall, indicated", "detail": "48 kt, a straight vertical line from sea level to 14 000 ft" },
+          { "label": "stall, true", "detail": "the same stall diverging right with height, reaching about 58 kt at 10 000 ft" },
+          { "label": "the rule", "detail": "about 2% per 1000 ft, marked once" },
+          { "label": "airliner cruise", "detail": "280 kt indicated against 480 kt true at FL350, at the top of the drawing" }
+        ],
+        "monospaceValues": ["48 kt", "2%", "280 kt", "480 kt"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "airspeed.the-numbers-on-the-dial",
+      "title": "The colours on the dial are the whole aircraft",
+      "estimatedMinutes": 6,
+      "prose": "The airspeed indicator of a light aircraft carries coloured arcs, and between them they encode most of what the aircraft can and cannot do. Learn them once as a picture and you have the speeds without memorising a list.\n\nThe white arc runs from the stall speed with full flaps to the maximum speed at which flaps may be extended. On a Cessna 172S that is roughly 40 to 85 knots. Inside the white arc, flaps are allowed. Above it, they are not, and the reason is structural: flaps are large surfaces on a light hinge and the air load past that speed will damage them.\n\nThe green arc runs from the stall speed clean to the maximum structural cruising speed, roughly 48 to 129 knots. This is normal operation. You should spend almost all of your flying inside it.\n\nThe yellow arc runs from there to the never exceed speed, 129 to 163 knots. This is the caution range: permitted in smooth air only. The distinction matters because the limit is not about the air load at that speed, it is about the air load at that speed plus a gust.\n\nThe red line at 163 knots is never exceed, and it means what it says.\n\nSo the aircraft's entire speed envelope spans about 40 to 163 knots, a factor of four from the slowest it can fly to the fastest it may. That is a narrow band, and it is worth pausing on because it shapes everything about how light aircraft are flown. A car spans a factor of thirty between its slowest useful speed and its top speed. An aircraft that goes below the bottom of its band stops flying.\n\nTwo more numbers, off the dial, that are worth carrying. Rotation is around 55 knots, which is where you lift the nose on takeoff. Best glide is 68 knots, which is the speed that gets you furthest without an engine, and it is the single most useful number in the aircraft on the worst day you will ever have in it."
+      ,
+      "visual": "airspeed.the-arcs",
+      "visualSpec": {
+        "kind": "instrument-face",
+        "note": "The airspeed indicator drawn as the round instrument it is, with the arcs at their true angular positions and each boundary dimensioned to its speed. Rotation and best glide marked outside the dial with leader lines, because they are not on a real instrument.",
+        "elements": [
+          { "label": "white arc", "detail": "40 to 85 kt, flap operating range" },
+          { "label": "green arc", "detail": "48 to 129 kt, normal operating range" },
+          { "label": "yellow arc", "detail": "129 to 163 kt, smooth air only" },
+          { "label": "red line", "detail": "163 kt, never exceed" },
+          { "label": "rotation", "detail": "55 kt, marked outside the dial" },
+          { "label": "best glide", "detail": "68 kt, marked outside the dial" }
+        ],
+        "monospaceValues": ["40 kt", "48 kt", "85 kt", "129 kt", "163 kt"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "airspeed.mach",
+      "title": "Why airliners stop using knots",
+      "estimatedMinutes": 6,
+      "prose": "Climb high enough and the number on the dial changes character. An airliner in the cruise is not flown at a speed in knots at all. It is flown at a Mach number, a fraction of the local speed of sound, typically around 0.78 to 0.85.\n\nThe reason is that the limit which matters up there is not structural and not aerodynamic in the ordinary sense. It is the speed of sound. Air flowing over the upper surface of a wing accelerates, so parts of the airflow reach the speed of sound while the aircraft as a whole is still well below it, and when they do, shock waves form and the drag rises steeply. That is the wall an airliner is flying just underneath.\n\nThe speed of sound is not constant. It depends only on temperature, and it falls as the air gets colder with height: 340 m/s at sea level on a standard day, about 295 m/s at the tropopause. So an aircraft holding a constant Mach number is holding a constant fraction of a number that is itself moving.\n\nThat produces something worth understanding. Climbing at a constant indicated airspeed, your Mach number rises, because true airspeed is climbing and the speed of sound is falling. Somewhere in the climb the two considerations swap over, and the aircraft transitions from flying an indicated speed to flying a Mach number. On a typical airliner departure that happens around 26 000 to 30 000 ft.\n\nHigh in the cruise the two limits close in on each other from both sides. Below, the stall speed in true terms is rising as the air thins. Above, the Mach limit is coming down as it gets colder. The gap between them narrows, and at the top of an airliner's range it can be a few tens of knots wide. Pilots call it coffin corner, which is a piece of aviation vocabulary that is a good deal more dramatic than the flying involved, and which describes something real.\n\nNone of this affects a Cessna 172. At 122 knots true, an aircraft is at about Mach 0.19, and the speed of sound is not a consideration in any way. It is worth knowing because it is the reason the units change as you move up through the industry, and because a career in aviation eventually reaches the aircraft where it applies."
+      ,
+      "visual": "airspeed.coffin-corner",
+      "visualSpec": {
+        "kind": "envelope-diagram",
+        "note": "Altitude up the side, true airspeed across. The stall boundary rising to the right with height, the Mach boundary falling to the left, and the shrinking gap between them at the top. The cruise point marked inside the gap. Nothing else on the drawing.",
+        "elements": [
+          { "label": "stall boundary", "detail": "true airspeed for the stall, rising with height" },
+          { "label": "Mach boundary", "detail": "the speed of sound limit, falling with height as temperature drops" },
+          { "label": "the gap", "detail": "shaded, narrowing toward the top of the drawing" },
+          { "label": "cruise", "detail": "a point inside the gap at FL350, labelled M 0.78" },
+          { "label": "tropopause", "detail": "a horizontal line at 11 km, above which the temperature stops falling" }
+        ],
+        "monospaceValues": ["M 0.78", "FL350", "340 m/s", "295 m/s"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "airspeed.anchors-trainer",
+      "title": "The speeds of the aircraft you will train on",
+      "estimatedMinutes": 6,
+      "intro": "Four numbers from the Cessna 172S handbook. These are the ones to know without looking, because three of them are decisions you make in the first minute of a flight and the fourth is one you make on the worst day of your flying life.",
+      "anchors": [
+        {
+          "id": "stall-landing",
+          "label": "Stall speed, landing configuration",
+          "value": 40,
+          "unit": "kt",
+          "note": "Full flaps, at maximum landing mass. The bottom of the white arc. Lighter than maximum and it is lower still, which is why an aircraft flown solo lands more slowly than the book says.",
+          "source": "Textron Aviation, Cessna 172S Pilot's Operating Handbook, section 2: Vso 40 KCAS at 2550 lb, flaps 30 degrees."
+        },
+        {
+          "id": "rotate",
+          "label": "Rotation speed",
+          "value": 55,
+          "unit": "kt",
+          "note": "Where you lift the nosewheel on takeoff. Comfortably above the stall, which is the entire point: an aircraft rotated too early leaves the ground with no margin.",
+          "source": "Textron Aviation, Cessna 172S Pilot's Operating Handbook, section 4: normal takeoff rotation at 55 KIAS."
+        },
+        {
+          "id": "best-glide",
+          "label": "Best glide speed",
+          "value": 68,
+          "unit": "kt",
+          "note": "The speed that covers the most ground per foot of height lost with the engine stopped. Worth more than any other number in the aircraft, and the one to have without thinking.",
+          "source": "Textron Aviation, Cessna 172S Pilot's Operating Handbook, section 3: best glide 68 KIAS at 2550 lb, giving roughly 1.5 NM per 1000 ft."
+        },
+        {
+          "id": "cruise",
+          "label": "Cruise speed",
+          "value": 122,
+          "unit": "kt",
+          "note": "True airspeed at a normal cruise setting. The indicated figure is lower, and the gap widens with height at about 2% per thousand feet.",
+          "source": "Textron Aviation, Cessna 172S specification: maximum cruise 124 KTAS at 8000 ft, typical cruise settings giving about 122 KTAS."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "airspeed.anchors-limits",
+      "title": "Limits, and the aircraft above",
+      "estimatedMinutes": 6,
+      "intro": "Four more, two of them limits on the trainer and two from the aircraft at the other end of a career. The jump between them is the point: a factor of four in speed and a factor of seventy in mass.",
+      "anchors": [
+        {
+          "id": "flap-limit",
+          "label": "Maximum flap extension speed",
+          "value": 85,
+          "unit": "kt",
+          "note": "The top of the white arc. A structural limit on the flaps themselves rather than on the aircraft, which is why exceeding it damages a surface rather than the airframe.",
+          "source": "Textron Aviation, Cessna 172S Pilot's Operating Handbook, section 2: Vfe 85 KIAS for 10 to 30 degrees of flap, 110 KIAS for 10 degrees."
+        },
+        {
+          "id": "never-exceed",
+          "label": "Never exceed speed",
+          "value": 163,
+          "unit": "kt",
+          "note": "The red line. Between the top of the green arc at 129 and this figure lies the yellow arc, permitted in smooth air only, because the limit is the air load at that speed plus a gust rather than at that speed alone.",
+          "source": "Textron Aviation, Cessna 172S Pilot's Operating Handbook, section 2: Vne 163 KIAS."
+        },
+        {
+          "id": "jet-approach",
+          "label": "Airliner on final approach",
+          "value": 140,
+          "unit": "kt",
+          "note": "A 737 crosses the threshold at roughly the speed a Cessna 172 must not exceed at all. Worth carrying because it explains runway lengths, wake turbulence separation, and why light aircraft and jets are sequenced apart.",
+          "source": "Boeing 737-800 flight crew operating manual approach speeds, which run roughly 135 to 150 KIAS depending on landing mass and flap setting."
+        },
+        {
+          "id": "jet-cruise",
+          "label": "Airliner at cruise, true airspeed",
+          "value": 450,
+          "unit": "kt",
+          "note": "Flown as a Mach number rather than as a speed in knots. The indicated airspeed at that point is closer to 280 kt, which is the gap the pressure instrument produces at height.",
+          "source": "Boeing 737-800 at Mach 0.785 at flight level 350 in the standard atmosphere, which is about 453 KTAS."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "airspeed.bracketing",
+      "title": "Bracketing",
+      "estimatedMinutes": 8,
+      "strategy": "bracketing",
+      "prose": "Bracketing in airspeed leans on the arcs. The instrument itself is a bracket set: below the white arc it does not fly, inside the green it is normal, past the red it comes apart. Any speed you are asked to judge can be placed against those boundaries before any number is produced.\n\nThe move that makes it work is asking what the aircraft is doing rather than what it looks like. An aircraft configured with flaps down and gear extended is by definition inside the white arc, so it is between 40 and 85 knots and you have a factor of two before you have thought at all.\n\nThe error to avoid is bracketing a jet against a light aircraft. The two do not overlap usefully: a 737's approach speed is above a 172's never exceed. Bracket within a class.",
+      "workedExample": {
+        "setup": "You are watching a Cessna 172 in the circuit at your local field, on the downwind leg with one stage of flap out, and want its speed.",
+        "steps": [
+          "Read the configuration. Flaps are out, so it is inside the white arc: between 40 and 85 knots.",
+          "Close from the bottom. It is nowhere near the stall, because it is flying level and steady and the pilot wants a margin. So above 60.",
+          "Close from the top. Flaps at 10 degrees means it is being slowed deliberately for the approach, so it is not near the flap limit either. Below 85 and not close to it.",
+          "That leaves 60 to 85. The circuit is normally flown at a specific speed that sits comfortably inside the flap range and leaves room to slow further on final.",
+          "Pick the point: around 75 to 80 knots."
+        ],
+        "result": "About 80 knots, which is the figure a 172 downwind is usually flown at. The whole estimate came from reading the flaps, which is the general shape of this in aviation: the configuration tells you the band, and the band is usually narrow enough that the answer follows."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "airspeed.unit-iteration",
+      "title": "Unit iteration",
+      "estimatedMinutes": 7,
+      "strategy": "unit-iteration",
+      "prose": "Unit iteration in airspeed means counting distance covered per unit of time, and it is the technique that turns a speed into the thing you actually want, which is when you will get there.\n\nThe useful fact is that a knot is a nautical mile per hour, so a speed in knots is directly a rate in miles per hour with no arithmetic at all. At 120 knots you cover 2 NM every minute. At 60 knots, 1 NM a minute. That relationship is exact and it is why the knot survives.\n\nSo the count is in minutes, and the reference unit is the nautical mile. Nothing needs converting and no calculator is involved, which matters because this is arithmetic done while flying an aircraft.",
+      "workedExample": {
+        "setup": "You are cruising at 120 knots and the next waypoint is 34 NM ahead. How long?",
+        "steps": [
+          "Convert the speed into a rate you can count with. 120 knots is 120 NM in 60 minutes, which is 2 NM every minute.",
+          "Count the distance in those units. 34 NM at 2 NM a minute is 17 minutes.",
+          "Now correct for the wind, because ground speed is what actually matters. With a 15 knot headwind your ground speed is 105 knots, which is 1.75 NM a minute.",
+          "Recount: 34 divided by 1.75 is a little over 19 minutes.",
+          "Round the way the answer will be used. Call it 20 minutes, because you are going to write it on a flight log and fly it, not quote it to three digits."
+        ],
+        "result": "About 20 minutes. Notice that the headwind cost you three minutes on a twenty minute leg, which is 15%, from a wind that is an eighth of your airspeed. Wind matters more than people expect, and the aviation tier's wind unit takes that up properly."
+      }
+    },
+    {
+      "type": "band",
+      "id": "airspeed.arc-bands",
+      "title": "Which arc is it in",
+      "estimatedMinutes": 5,
+      "question": "A pilot reads the airspeed indicator categorically far more often than numerically. The question in the air is not what the number is, it is whether the number is where it should be. Sort each situation into the arc it belongs to.",
+      "bands": [
+        {
+          "label": "Below the white arc",
+          "range": "under 40 kt",
+          "guidance": "Not flying. On the ground, or stalled. There is no legitimate airborne situation in this band."
+        },
+        {
+          "label": "White arc",
+          "range": "40 to 85 kt",
+          "guidance": "Flaps permitted. Approach, landing, short field takeoff, slow flight practice. Everything that happens near the ground happens here."
+        },
+        {
+          "label": "Green arc",
+          "range": "48 to 129 kt",
+          "guidance": "Normal operation, flaps up. Climb, cruise, descent. Almost every minute of almost every flight."
+        },
+        {
+          "label": "Yellow arc and above",
+          "range": "over 129 kt",
+          "guidance": "Smooth air only, and above 163 kt not at all. Reached in a descent, usually by accident, and the correct response is to reduce power and raise the nose rather than to watch it."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "airspeed.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The airspeed questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. Knots are worth grinding until they arrive without a comparison attached, because in the air there is no time to work anything out and the number has to mean something on its own."
+    },
+    {
+      "type": "field",
+      "id": "airspeed.read-an-indicator",
+      "title": "Read a real airspeed indicator",
+      "estimatedMinutes": 30,
+      "task": "Get to an airfield and look at an airspeed indicator in a light aircraft, either on a visit, at an open day, or in a simulator if that is what is available. Write down the four arc boundaries before you look at the handbook, then check them. Different types carry different numbers and the differences are informative: a faster aircraft has a green arc that starts higher, and a heavier one has a white arc that starts higher too. If you cannot get to an aircraft, use a flight simulator, which models the instrument accurately.",
+      "report": "Enter the aircraft type and the four boundaries you read: bottom and top of the white arc, top of the green arc, and the red line, all in knots."
+    },
+    {
+      "type": "field",
+      "id": "airspeed.time-a-leg",
+      "title": "Plan a real leg and time it",
+      "estimatedMinutes": 25,
+      "task": "Pick two airfields in Florida roughly 40 to 80 NM apart on a chart. Measure the distance against the latitude scale rather than against a printed scale bar, which is the point of the exercise. Work out the time at 120 knots with no wind, then look up the current wind at altitude and work it out again with the wind included. Then check your figure against a flight planning tool. What you are looking for is whether your no-wind figure and the tool's agree, because if they do not the error is in your distance rather than in your arithmetic.",
+      "report": "Enter the two airfields, the distance in nautical miles, your no-wind time and your with-wind time in minutes."
+    },
+    {
+      "type": "drill",
+      "id": "airspeed.d1",
+      "question": "The speed a Cessna 172 is flown at on final approach, full flaps, at normal landing mass.",
+      "answer": { "value": 65, "unit": "kt" },
+      "references": ["airspeed.stall-landing", "airspeed.flap-limit"]
+    },
+    {
+      "type": "drill",
+      "id": "airspeed.d2",
+      "question": "The speed a Cessna 172 climbs at for the best rate of climb after takeoff.",
+      "answer": { "value": 74, "unit": "kt" },
+      "references": ["airspeed.rotate", "airspeed.flap-limit"]
+    },
+    {
+      "type": "drill",
+      "id": "airspeed.d3",
+      "question": "The maximum structural cruising speed of a Cessna 172, the top of the green arc.",
+      "answer": { "value": 129, "unit": "kt" },
+      "references": ["airspeed.cruise", "airspeed.never-exceed"]
+    },
+    {
+      "type": "drill",
+      "id": "airspeed.d4",
+      "question": "The speed an airliner is climbing at below 10 000 ft, indicated.",
+      "answer": { "value": 250, "unit": "kt" },
+      "references": ["airspeed.jet-approach", "airspeed.jet-cruise"]
+    },
+    {
+      "type": "drill",
+      "id": "airspeed.d5",
+      "question": "The true airspeed of a Cessna 172 cruising at 10 000 ft while the indicator reads 105 kt.",
+      "answer": { "value": 126, "unit": "kt" },
+      "references": ["airspeed.cruise", "airspeed.jet-approach"]
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "id": "visibility",
+  "tier": "aviation",
+  "title": "Visibility and cloud",
+  "estimatedMinutes": 56,
+  "objectives": [
+    "Say what 9999 means in a METAR, and what visibility figure separates VFR from IFR in the United States.",
+    "Estimate a cloud base from the temperature and the dewpoint, and say why the method works.",
+    "Judge a reported visibility against something you can see from where you are standing."
+  ],
+  "summary": "Visibility is the one weather quantity that decides whether you fly at all, and it is reported in two different units depending on where you are: metres almost everywhere, statute miles in the United States. A METAR reporting 9999 means ten kilometres or more, which is the top of the scale rather than a measurement. Below that the numbers matter enormously and the differences are small: the gap between a legal visual flight and an illegal one is a few thousand metres, and the gap between a usable instrument approach and a diversion is a couple of hundred. Cloud is reported separately, in eighths of the sky covered and in hundreds of feet above the airfield, and the base can be estimated from two numbers already in the report: the temperature and the dewpoint. Every degree of spread between them is about 400 ft of cloud base. That relationship is not a rule of thumb, it comes straight out of how fast rising air cools, and it is one of the more satisfying pieces of arithmetic in aviation.",
+  "furtherReading": [
+    "ICAO Annex 3, Meteorological Service for International Air Navigation, on how visibility and runway visual range are measured and reported.",
+    "FAA 14 CFR 91.155, the basic visual flight rules weather minimums table. It is short, it is legally binding, and it is worth reading once in the original rather than in summary.",
+    "FAA Pilot's Handbook of Aeronautical Knowledge, chapter 12, on cloud formation, the lifting condensation level and the temperature dewpoint spread.",
+    "ICAO Annex 14, Aerodromes, on approach categories and the runway visual range minima that define CAT I, II and III."
+  ],
+  "glossary": [
+    { "term": "Visibility", "symbol": "m", "definition": "The greatest distance at which an object of a given size can be seen and identified. Reported in metres almost everywhere and in statute miles in the United States." },
+    { "term": "9999", "symbol": "", "definition": "The METAR code for visibility of ten kilometres or more. The top of the scale rather than a measured value." },
+    { "term": "Runway visual range", "symbol": "RVR", "definition": "Visibility measured along the runway itself by instruments beside it. Reported in metres, or in feet in the United States, and it governs whether an approach may be started." },
+    { "term": "Ceiling", "symbol": "", "definition": "The height above the airfield of the lowest broken or overcast cloud layer. Reported in hundreds of feet." },
+    { "term": "Dewpoint", "symbol": "°C", "definition": "The temperature air must be cooled to before its water vapour condenses. Always at or below the air temperature." },
+    { "term": "Spread", "symbol": "°C", "definition": "The difference between temperature and dewpoint. Small spread means moisture close to condensing, so low cloud or fog." },
+    { "term": "Octa", "symbol": "", "definition": "One eighth of the sky. Cloud cover is reported as few, scattered, broken or overcast, which are 1 to 2, 3 to 4, 5 to 7 and 8 octas." },
+    { "term": "VFR", "symbol": "", "definition": "Visual flight rules. Flying by reference to what you can see outside, which requires a minimum visibility and a minimum distance from cloud." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "visibility.two-units",
+      "title": "Metres almost everywhere, miles in one place",
+      "estimatedMinutes": 6,
+      "prose": "Visibility is reported in metres in most of the world and in statute miles in the United States, and unlike the knot there is no good reason for the split. It is simply where each system happened to settle.\n\nA METAR from almost anywhere reads the visibility as a four digit group in metres. 0800 means eight hundred metres. 3000 means three kilometres. And 9999 means ten kilometres or more, which is a code rather than a measurement: it is the top of the scale, and a day with fifty kilometres of visibility reports the same 9999 as a day with exactly ten.\n\nAn American METAR reads it in statute miles with the letters SM: 10SM, 3SM, 1/2SM. Note the statute mile, not the nautical mile, which is a genuine trap because every distance in aviation is nautical except this one. A statute mile is 1609 m and a nautical mile is 1852 m, so they differ by about 15%, which is enough to matter and small enough to slip past.\n\nThe boundaries worth carrying, because they are the ones with legal weight in the United States:\n\nThree statute miles, which is 4800 m, is the basic visual flight requirement in most controlled airspace. Below it you are not flying visually.\n\nOne statute mile, 1600 m, is where things get restrictive even under instrument rules at many airports.\n\nHalf a statute mile, 800 m, is around the bottom for an ordinary instrument approach.\n\nThe metric equivalents are worth having as well as the mile figures, because international operations report in metres and the conversion is not something to be doing while planning a diversion. Learn 4800 m and 1600 m as their own numbers, alongside three miles and one mile, rather than as translations of each other.\n\nThat instruction is a deliberate exception to how the rest of this course works, and the reason is the rule this tier operates under: in aviation both systems are the operating environment, so both have to be native. Everywhere else in the course, holding two figures side by side is exactly what you are being trained out of."
+      ,
+      "visual": "visibility.two-scales",
+      "visualSpec": {
+        "kind": "dual-scale",
+        "note": "One horizontal distance scale from 0 to 10 km, with metres above and statute miles below, aligned so the same distance sits at the same position. The legal boundaries marked as vertical lines crossing both rows. 9999 marked at the right hand end as a cap rather than as a value.",
+        "elements": [
+          { "label": "CAT I minimum", "detail": "550 m RVR" },
+          { "label": "1 statute mile", "detail": "1600 m" },
+          { "label": "3 statute miles", "detail": "4800 m, marked as the basic VFR requirement" },
+          { "label": "9999", "detail": "10 km or more, drawn as a cap at the end of the scale rather than a tick" }
+        ],
+        "monospaceValues": ["550 m", "1600 m", "4800 m", "9999"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "visibility.cloud-base",
+      "title": "Reading a cloud base off two numbers in the report",
+      "estimatedMinutes": 7,
+      "prose": "Every METAR gives you the temperature and the dewpoint, and between them they tell you where the cloud base is without anybody measuring it.\n\nThe dewpoint is the temperature the air has to be cooled to before its water vapour condenses. Air rising off a warm surface cools as it goes up, and when it reaches its dewpoint the water comes out as cloud. So the height of the cloud base is the height at which the rising air has cooled by the spread between the two.\n\nRising unsaturated air cools at about 3 degrees Celsius per thousand feet. The dewpoint of that air falls too as it expands, at about half a degree per thousand feet. So the gap between them closes at about 2.5 degrees per thousand feet.\n\nThat gives the rule: divide the spread by 2.5 and multiply by a thousand for the base in feet. Or, more usefully, 400 ft for every degree of spread.\n\nWork one. Temperature 31, dewpoint 24. Spread of 7 degrees. Seven times 400 is 2800 ft, so the cumulus bases that afternoon sit near 2800 ft above the airfield. On a Florida summer afternoon that is exactly what you see.\n\nSpread of 2 degrees is 800 ft, which is a low grey day. Spread of zero means the air is already saturated at the surface, which is fog, and the cloud base is on the ground.\n\nA caution about what this does and does not tell you. It gives the base of convective cloud formed by air rising from the surface, which is the common summer case and the one a light aircraft cares about most. It does not give the base of a layer that arrived from somewhere else at altitude, and it does not work when the air near the ground is not the air that formed the cloud. Used inside its case it is remarkably good, and pilots use it constantly.\n\nThe deeper reason it is worth knowing is that it is the only method in this tier that predicts something rather than reporting it. Every other figure is measured and transmitted; this one you work out from what you already have."
+      ,
+      "visual": "visibility.spread-to-base",
+      "visualSpec": {
+        "kind": "vertical-profile",
+        "note": "Height up the side in feet. Two lines rising from the surface: the air temperature falling at 3 degrees per thousand feet and the dewpoint falling at half a degree per thousand feet. Where they meet, cloud is drawn. The spread at the surface is dimensioned and the convergence height is dimensioned against it.",
+        "elements": [
+          { "label": "surface", "detail": "temperature 31 and dewpoint 24 marked, the 7 degree spread dimensioned between them" },
+          { "label": "temperature line", "detail": "falling at 3 degrees per 1000 ft" },
+          { "label": "dewpoint line", "detail": "falling at 0.5 degrees per 1000 ft" },
+          { "label": "the meeting", "detail": "at 2800 ft, with cloud drawn on it and the height dimensioned" },
+          { "label": "the rule", "detail": "400 ft per degree, written once beside the convergence" }
+        ],
+        "monospaceValues": ["31", "24", "7", "400 ft", "2800 ft"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "visibility.categories",
+      "title": "The categories, and how far you can see down a runway",
+      "estimatedMinutes": 6,
+      "prose": "Runway visual range is different from visibility and the distinction is load bearing. Visibility is a general figure for the aerodrome, assessed by an observer or by an instrument in one place. RVR is measured along the runway itself, by transmissometers beside the touchdown zone, and it is what actually governs whether an approach may be flown.\n\nRVR is reported in metres in most of the world and in feet in the United States, which is a second unit split inside a unit split.\n\nThe categories that go with it are worth carrying because they define what equipment an airport and an aircraft need, and therefore what your options are on a bad day.\n\nA category I approach needs an RVR of about 550 m and a decision height of 200 ft. That is the ordinary instrument approach, available at most airports with an instrument landing system, and it is what a newly qualified instrument pilot flies.\n\nCategory II drops to about 300 m RVR and 100 ft decision height, and needs additional equipment on the ground, additional equipment in the aircraft, and additional training for the crew.\n\nCategory III goes below that in stages, down to operations with no decision height at all where the aircraft lands itself and the crew monitors. The lowest categories are flown into fog that a person could not walk across confidently.\n\nWhat those numbers mean physically is worth pausing on. Two hundred feet of decision height, on a three degree approach, is about half a nautical mile from the touchdown zone. At an approach speed of 140 knots you are about thirteen seconds from the threshold when you look up. If what you see is not the runway, you go around, and that decision has to be made in the time it takes to read this sentence.\n\nThe general point is one this tier keeps making. These are not round numbers and they are not arbitrary. Each one is the result of somebody working out what a crew can actually do in the time available, and the units they are written in are the units the equipment reports."
+      ,
+      "visual": "visibility.approach-geometry",
+      "visualSpec": {
+        "kind": "approach-profile",
+        "note": "A three degree glidepath drawn to scale against a runway, with the decision heights for CAT I, II and III marked on it and the horizontal distance from the threshold dimensioned at each. The RVR for each category drawn along the ground as a length, so the two quantities are compared on the same drawing.",
+        "elements": [
+          { "label": "CAT I", "detail": "200 ft decision height, about half a nautical mile out, 550 m RVR" },
+          { "label": "CAT II", "detail": "100 ft decision height, 300 m RVR" },
+          { "label": "CAT III", "detail": "below 100 ft, down to no decision height, 175 m RVR and less" },
+          { "label": "the glidepath", "detail": "3 degrees, drawn to scale so the shallowness is visible" },
+          { "label": "time to threshold", "detail": "13 seconds at 140 kt from the CAT I decision height" }
+        ],
+        "monospaceValues": ["200 ft", "550 m", "100 ft", "300 m", "3°"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "visibility.florida",
+      "title": "What limits visibility where you are",
+      "estimatedMinutes": 6,
+      "prose": "On a clear day the limit on how far you can see is not the air. It is the curvature of the Earth, and it depends only on how high your eye is.\n\nThe relationship is that the distance to the horizon in nautical miles is about 1.23 times the square root of your height in feet. Standing on a beach with your eye 6 ft up, the horizon is about 3 NM away. At 1000 ft in a light aircraft it is 39 NM. At 3000 ft it is 67 NM. At FL350 it is 230 NM.\n\nThat is worth having because it puts an upper bound on every visibility question in the air, and because it explains something people find surprising: climbing a little buys a lot of horizon early on, and then very little later. The square root is doing that. Getting from the ground to 1000 ft multiplies your horizon by about thirteen. Getting from 30 000 to 35 000 adds about 8%.\n\nOn a poor day the limit is what is in the air, and in Florida that is a specific and predictable list.\n\nHaze and humidity are the ordinary summer limit, and they take a nominally clear day down to eight or ten kilometres without any cloud being involved. Afternoon thunderstorms cut visibility to a few hundred metres inside the rain shaft while remaining excellent a mile away, which is why summer flying is often a matter of routing around rather than turning back. Morning fog on the ground is a winter and early spring pattern, usually burning off by mid morning. And smoke from prescribed burns is a real seasonal factor inland in spring.\n\nThe practical habit worth building is checking a reported visibility against something you can actually see. Pick out landmarks at known distances from wherever you spend your time: a tower, a water tank, a line of buildings, an airport beacon. Learn how far each one is. Then a reported 10 km stops being a number and becomes a statement about whether you can see the water tank, which is a thing you can check by looking up.\n\nThat is the same technique as every other unit in this course, applied to a quantity most people never think to anchor at all."
+      ,
+      "visual": "visibility.horizon",
+      "visualSpec": {
+        "kind": "curve-with-marks",
+        "note": "Horizon distance against eye height, drawn as the square root curve it is, with the steep early gain and the flat later section both visible. Marks at standing height, 1000 ft, 3000 ft and FL350. Underneath, on a straight scale, the Florida visibility limiters drawn as bands so the two kinds of limit sit on one drawing.",
+        "elements": [
+          { "label": "standing on a beach", "detail": "eye at 6 ft, horizon about 3 NM" },
+          { "label": "1000 ft", "detail": "horizon 39 NM" },
+          { "label": "3000 ft", "detail": "horizon 67 NM" },
+          { "label": "FL350", "detail": "horizon 230 NM" },
+          { "label": "what actually limits it", "detail": "summer haze at 8 to 10 km, rain shaft at a few hundred metres, fog below 1 km, drawn as bands" }
+        ],
+        "monospaceValues": ["3 NM", "39 NM", "67 NM", "230 NM"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "visibility.anchors-limits",
+      "title": "The numbers with legal weight",
+      "estimatedMinutes": 6,
+      "intro": "Four references that decide whether a flight happens. Every one of them comes from a regulation or an approach specification rather than from practice, which is what makes them worth memorising exactly.",
+      "anchors": [
+        {
+          "id": "cat-one",
+          "label": "Category I approach, minimum RVR",
+          "value": 550,
+          "unit": "m",
+          "note": "The ordinary instrument approach, paired with a 200 ft decision height. Below this figure a CAT I approach may not be started, and the aircraft goes somewhere else.",
+          "source": "ICAO Annex 14 and Annex 6 approach category definitions: Category I, decision height not lower than 60 m (200 ft) and RVR not less than 550 m."
+        },
+        {
+          "id": "one-mile",
+          "label": "One statute mile",
+          "value": 1600,
+          "unit": "m",
+          "note": "A boundary that appears throughout the United States rules. Worth holding as 1600 m as well as as one mile, because international reports give metres and there is no time to convert while planning an alternate.",
+          "source": "A statute mile is exactly 1609.344 m. It appears as a visibility minimum throughout FAA 14 CFR 91.155 and in approach minima."
+        },
+        {
+          "id": "vfr-minimum",
+          "label": "Basic visual flight minimum visibility",
+          "value": 4800,
+          "unit": "m",
+          "note": "Three statute miles, which is the requirement in most controlled airspace below 10 000 ft. Below it, visual flight is not permitted and the decision has been made for you.",
+          "source": "FAA 14 CFR 91.155: 3 statute miles flight visibility in Class C, D and E airspace below 10 000 ft MSL, which is 4828 m."
+        },
+        {
+          "id": "nine-nine-nine-nine",
+          "label": "Reported 9999",
+          "value": 10000,
+          "unit": "m",
+          "note": "Ten kilometres or more. The top of the scale rather than a measurement, so a day with fifty kilometres of visibility reports the same figure as a day with exactly ten.",
+          "source": "ICAO Annex 3 and the METAR code: visibility of 10 km or more is reported as 9999."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "visibility.anchors-weather",
+      "title": "What the weather actually gives you",
+      "estimatedMinutes": 6,
+      "intro": "Four references for what visibility a given condition produces. These are bands rather than figures, and holding them as bands is the point: the useful skill is hearing a number and knowing what kind of day it describes.",
+      "anchors": [
+        {
+          "id": "fog",
+          "label": "Moderate fog",
+          "value": 400,
+          "unit": "m",
+          "note": "Fog is defined as visibility below 1000 m; below 200 m it is dense and airports begin closing to most traffic. Between those, an instrument approach is possible and a visual one is not.",
+          "source": "WMO and ICAO definitions: fog is obscuration reducing visibility below 1000 m. Dense fog is conventionally below 200 m."
+        },
+        {
+          "id": "heavy-rain",
+          "label": "Inside a heavy rain shaft",
+          "value": 1500,
+          "unit": "m",
+          "note": "Localised and temporary, which is what makes summer convection a routing problem rather than a cancellation. A mile outside the shaft the visibility can be excellent.",
+          "source": "Operational observations of visibility in heavy rain, commonly 1000 to 2000 m. METARs record this as a temporary reduction with the rain group present."
+        },
+        {
+          "id": "summer-haze",
+          "label": "Florida summer haze",
+          "value": 8000,
+          "unit": "m",
+          "note": "The ordinary limit on a nominally clear summer day, with no cloud involved at all. It sits just below the 9999 cap, so the report changes from 9999 to a number and that change is the signal.",
+          "source": "Typical reported visibility at Florida airports on humid summer afternoons, commonly 7 to 10 km with no obscuration reported other than haze."
+        },
+        {
+          "id": "horizon-3000",
+          "label": "Horizon from 3000 ft",
+          "value": 124000,
+          "unit": "m",
+          "note": "The geometric limit rather than a weather figure: 67 NM. Nothing you see on a clear day at that height is further away than this, and the number scales as the square root of height.",
+          "source": "Horizon distance in nautical miles is about 1.23 times the square root of eye height in feet. At 3000 ft that is 67 NM, which is 124 km."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "visibility.subdivision",
+      "title": "Subdivision",
+      "estimatedMinutes": 8,
+      "strategy": "subdivision",
+      "prose": "Subdivision for visibility means cutting the distance to the limit of what you can see into landmarks you know the distance to, then adding them up. It is the technique that turns a reported figure into something you can check, and checking is the whole point: a reported visibility is an observation made somewhere else, and what matters is what you can see from where you are.\n\nThe preparation is what makes it work. Learn the distance to four or five things you can see from wherever you spend your time, and the technique becomes available permanently.\n\nThe error to avoid is judging visibility by whether something looks clear. Contrast falls off long before an object disappears, so a landmark at the limit of visibility looks faint rather than absent, and people call the visibility as the distance to the last object they can see sharply, which is consistently short.",
+      "workedExample": {
+        "setup": "You are standing at your local airfield and want to check the reported visibility of 8 km against what you can actually see.",
+        "steps": [
+          "Start with what you know. The far end of the runway is 1500 m away, and it is perfectly sharp.",
+          "Next landmark out. There is a water tower you established at 4 km. It is visible and clearly shaped, but the colour has gone grey.",
+          "Next. A line of towers on the ridge, which you know is about 9 km. You can just make out the shape of the nearest one, without detail.",
+          "Now reason about the limit rather than about the last sharp thing. You can see the 9 km tower, so the visibility is at least 9 km, even though it looks faint.",
+          "Compare against the report. Reported 8 km, and you can see something at 9 km. Those agree within the precision either of you is working to."
+        ],
+        "result": "About 9 km, and the report is consistent. Notice the step that mattered: taking the faint tower as evidence of what is visible rather than as evidence of poor visibility. Judging by sharpness rather than by presence is the standard error and it runs about 30% short."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "visibility.unit-iteration",
+      "title": "Unit iteration",
+      "estimatedMinutes": 7,
+      "strategy": "unit-iteration",
+      "prose": "Unit iteration here is the spread rule, counting 400 ft of cloud base for every degree of spread between temperature and dewpoint. It is the one calculation in this unit that produces a figure nobody measured.\n\nThe count is tiny, which is what makes it usable in the air: a spread is rarely more than about fifteen degrees, so you are multiplying a single digit or a low double digit by four hundred.\n\nThe discipline is remembering what the answer is a height above. The rule gives the base above the surface the air rose from, which is the airfield, not sea level. On flat ground in Florida those are nearly the same and the distinction is easy to forget. In terrain it is the difference between a usable number and a dangerous one.",
+      "workedExample": {
+        "setup": "A METAR gives you a temperature of 31 and a dewpoint of 24, on a Florida afternoon in July, and you want to know where the cumulus bases will be.",
+        "steps": [
+          "Take the spread. 31 minus 24 is 7 degrees.",
+          "Count 400 ft for each. Seven fours are twenty-eight, so 2800 ft.",
+          "Say what that height is above. The airfield, because that is where the rising air started. The field is close to sea level, so in this case it is also 2800 ft above sea level.",
+          "Sanity check against the sky. Are there cumulus? Yes, scattered, flat bottomed, and the bases all sit at the same height, which is what the rule predicts and is worth noticing as confirmation that the mechanism is the one you assumed.",
+          "Check what it means operationally. Cloud at 2800 ft leaves usable airspace beneath it, so a visual flight is possible below the cloud, and the tops are what you would need to think about if you wanted to be above it."
+        ],
+        "result": "About 2800 ft above the field. The rule is good to a few hundred feet in this case and useless when the cloud came from somewhere else, which is why the sanity check against what the sky is actually doing is part of the method rather than an optional extra."
+      }
+    },
+    {
+      "type": "band",
+      "id": "visibility.flight-bands",
+      "title": "Can you fly in it",
+      "estimatedMinutes": 5,
+      "question": "Weather decisions are categorical. A pilot does not ask what the visibility is, they ask what kind of flight is available. Sort each report into the band that describes what it permits.",
+      "bands": [
+        {
+          "label": "Good visual",
+          "range": "over about 8 km with cloud above 3000 ft",
+          "guidance": "Everything is available. Visual navigation, training, sightseeing. In Florida the summer version of this still has haze in it and the horizon can be indistinct over water even when the reported figure is high."
+        },
+        {
+          "label": "Marginal visual",
+          "range": "about 5 to 8 km, or cloud between 1000 and 3000 ft",
+          "guidance": "Legal and uncomfortable. Navigation by landmark gets harder, the options narrow, and this is the band where most weather-related accidents to visual pilots begin."
+        },
+        {
+          "label": "Instrument",
+          "range": "under about 5 km, or cloud below 1000 ft",
+          "guidance": "Visual flight is not permitted. An instrument rating, an instrument-capable aircraft and an instrument approach at the destination are all required, and so is an alternate."
+        },
+        {
+          "label": "Low instrument",
+          "range": "under about 1600 m, or cloud below 500 ft",
+          "guidance": "Approaching the limits of an ordinary approach. Below 550 m RVR a category I approach may not be started at all. Decisions in this band are made on the ground, in advance, with fuel for somewhere else."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "visibility.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 8,
+      "intro": "The visibility questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. This unit rewards repetition because the numbers are close together and the consequences are not: the difference between 4800 m and 1600 m is the difference between a normal flight and one that needs an instrument rating."
+    },
+    {
+      "type": "field",
+      "id": "visibility.map-your-landmarks",
+      "title": "Map five landmarks and learn their distances",
+      "estimatedMinutes": 25,
+      "task": "From a place you can see a long way, ideally somewhere you spend time regularly, pick five landmarks at increasing distances and identify each one on a map. Measure the distance to each. You want one under a kilometre, one around 2 to 3 km, one around 5, one around 10 and one as far as you can find. Write the list down and keep it. From then on, every visibility report has something to be checked against, and after a few weeks you will be able to call the visibility by looking out of a window.",
+      "report": "Enter the distances to your five landmarks in metres, nearest first."
+    },
+    {
+      "type": "field",
+      "id": "visibility.predict-a-cloud-base",
+      "title": "Predict a cloud base, then look at it",
+      "estimatedMinutes": 20,
+      "task": "On a day with scattered cumulus, get the temperature and dewpoint from the METAR for your nearest airport and work out the base with the 400 ft per degree rule. Write it down. Then find the actual reported ceiling in the same METAR, which is given in hundreds of feet above the field. Do this on five separate days, ideally including at least one day with cloud that arrived as a layer rather than building from the surface. What you are testing is not the rule, which is well established. It is which days the rule applies to.",
+      "report": "Enter your predicted base and the reported base in feet, for the day the two agreed best and the day they agreed worst."
+    },
+    {
+      "type": "drill",
+      "id": "visibility.d1",
+      "question": "The visibility inside a bank of fog thinning enough that an approach is becoming possible.",
+      "answer": { "value": 450, "unit": "m" },
+      "references": ["visibility.fog", "visibility.cat-one"]
+    },
+    {
+      "type": "drill",
+      "id": "visibility.d2",
+      "question": "The visibility on a hazy but cloudless Florida afternoon in August.",
+      "answer": { "value": 9000, "unit": "m" },
+      "references": ["visibility.summer-haze", "visibility.nine-nine-nine-nine"]
+    },
+    {
+      "type": "drill",
+      "id": "visibility.d3",
+      "question": "The visibility under a rain shower heavy enough to slow traffic on the road.",
+      "answer": { "value": 2500, "unit": "m" },
+      "references": ["visibility.heavy-rain", "visibility.vfr-minimum"]
+    },
+    {
+      "type": "drill",
+      "id": "visibility.d4",
+      "question": "How far the horizon is from a light aircraft at 1000 ft on a clear day.",
+      "answer": { "value": 72, "unit": "km" },
+      "references": ["visibility.nine-nine-nine-nine", "visibility.horizon-3000"]
+    },
+    {
+      "type": "drill",
+      "id": "visibility.d5",
+      "question": "How far the horizon is from an airliner at FL350.",
+      "answer": { "value": 426, "unit": "km" },
+      "references": ["visibility.horizon-3000", { "label": "the distance from Orlando to Atlanta", "value": 650, "unit": "km" }]
+    }
+  ]
+}

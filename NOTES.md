@@ -694,7 +694,66 @@ reads the aviation unit list out of the manifest rather than naming it.
 the site under `/gradation/` deliberately so the Pages subpath is what gets exercised rather
 than a domain root. Dev only, like everything else under `tools/` and `tests/`.
 
-## Known gap at this stage
+## Step 10, stage 3: the rest of the aviation tier
+
+Six units written: `airspeed`, `pressure-atmos`, `visibility`, `wind`, `mass-balance`, `metar`.
+The tier is now the seven units section 6 specifies and the audit passes on it: 46 teaching
+lessons against 40 practice.
+
+**The tier's exemption is stated inside the content, not just enforced by the linter.**
+`tools/lint-rules.mjs` allows imperial tokens under `content/aviation/`, which is a permission.
+Several of these units also say out loud why the permission exists and that it stops at the tier
+boundary. `visibility` is the clearest case: it tells the learner to hold 4800 m and three
+statute miles as two separate figures rather than as translations of each other, and then says
+that this is a deliberate exception to how the rest of the course works. Leaving that unsaid
+would read as the course quietly abandoning its own rule.
+
+**One unit argues that its mixed unit is correct.** The knot is not a historical accident: a
+nautical mile is a minute of latitude, so chart work in knots carries no factor at all, and the
+unit has been exactly 1852 m since 1929. Saying so is more useful than treating every non-metric
+unit in aviation as something to be tolerated, and BUILD.md section 12c asks for positions.
+
+**Atmospheric pressure does not fit a log dial and the content works around it.** Surface
+pressure spans about 950 to 1050 hPa, which is a fifth of a decade, so a decade chip set cannot
+subdivide it usefully and every surface value lands at the bottom edge of one chip. The unit's
+drills are therefore pressures aloft, which span 300 to 950 hPa and dial cleanly, and the
+surface band is taught through the anchors and the band lesson, where categorical judgement
+belongs anyway. The alternative was a third chip mode in `js/ranges.js` for a quantity with a
+true zero and a narrow working range, which is a real gap and is recorded below rather than
+built.
+
+**`rangesFor` now takes the symbol the content is written in.** Pressure surfaced this: the
+family base for hPa is Pa, so the chips came out as kPa, and a dial reading "100 to 1000 kPa"
+against a question about a QNH of 1013 is correct arithmetic and the wrong instrument. When
+every drill answer on a family agrees on one symbol, `js/content.js` passes it through and the
+chips take it. When they disagree, as in `mass` with its mixture of g and kg, there is no single
+right answer and each chip picks its own rung as before.
+
+**The density dimension was added to the validator.** `mass-balance` carries anchors in kg/L,
+which `tools/validate-content.mjs` had no dimension for and rejected as an unknown unit. The
+table now knows kg/m3, kg/L and g/cm3.
+
+**Every drill answer in the tier is written in one symbol per unit.** Airspeed in kt, pressure in
+hPa, mass in kg, visibility in m and km, cloud in ft. This is not tidiness: a reference in a
+different decimal family resolves to a base value that is wrong by a factor and nothing in the
+pipeline notices, as recorded in stage 2.
+
+**"order" is banned and the METAR unit is about the order of the groups.** Eleven findings in one
+pass, most of them in that unit, plus two in `wind` and `mass-balance` where a worked example
+described the steps to take in order. "Sequence" carries all of them. The lesson id changed from
+`metar.the-order` to `metar.the-sequence` as part of the same fix, which is worth noting because
+a lesson id appears in stored progress: nobody has progress against it yet, and if this had been
+a shipped unit the rename would have needed a migration.
+
+## Known gaps
+
+**A quantity with a narrow working range has no chip mode.** `js/ranges.js` offers log decades
+and, for interval scales, linear chips. Atmospheric surface pressure is neither: it has a true
+zero, so it is not an interval scale, and its working range is a fifth of a decade, so decades
+cannot subdivide it. `pressure-atmos` works around this in its content. A third mode, linear
+chips for a ratio quantity whose span is under a decade, would remove the workaround and would
+also serve any later unit with the same shape.
+
 
 **The teaching visuals do not exist.** BUILD.md step 9 asks for one inline SVG per `explain`
 segment, built against the tokens. This build's step 9 was the service worker and the visuals
