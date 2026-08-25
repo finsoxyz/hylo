@@ -1,13 +1,24 @@
 {
   "version": 1,
+  "foundation": [
+    "base-units",
+    "prefixes",
+    "no-conversion",
+    "how-this-works"
+  ],
   "tiers": {
     "core": {
       "title": "Core",
-      "units": ["length", "temperature"]
+      "units": [
+        "length",
+        "temperature"
+      ]
     },
     "aviation": {
       "title": "Aviation and weather",
-      "units": ["altitude"]
+      "units": [
+        "altitude"
+      ]
     }
   }
 }

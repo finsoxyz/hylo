@@ -1,0 +1,87 @@
+{
+  "id": "no-conversion",
+  "tier": "foundation",
+  "title": "Why there is nothing to work out",
+  "estimatedMinutes": 20,
+  "objectives": [
+    "State the relationship between the metre, the litre and the kilogram, and say why it is a design decision rather than a coincidence.",
+    "Explain what it means for a system of units to be coherent, and give one example of a derived unit that carries no multiplying factor.",
+    "Say why the absence of arithmetic inside the system is what makes an estimate possible at all."
+  ],
+  "summary": "A cube one tenth of a metre on each side holds one litre. Fill that litre with water and it weighs very close to one kilogram. Scale the cube up to a full metre on each side and it holds a thousand litres, which is a tonne of water. None of that is coincidence: the units were built that way on purpose in the 1790s, so that a person who knew one of them knew all three. The general property is called coherence, and it means the derived units are assembled from the base units with a factor of exactly one. A newton is a kilogram metre per second squared. A joule is a newton metre. A watt is a joule per second. No number appears anywhere in that chain. The reason this matters for estimation, rather than for physics homework, is that mental effort is finite. A system that demands arithmetic at every step spends the whole budget on the arithmetic, and the estimate never gets made.",
+  "furtherReading": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019, section 2.3.4 and table 4, on coherent derived units.",
+    "Resolution 6 of the 12th General Conference on Weights and Measures, 1964, which abolished the mass-based definition of the litre and made it exactly one cubic decimetre.",
+    "Ken Alder, The Measure of All Things (2002), chapters on the design of the system rather than on the survey, for how deliberately the litre and the gram were tied to the metre.",
+    "Kroll and Stewart, Category Interference in Translation and Picture Naming, Journal of Memory and Language 33, 1994. The Revised Hierarchical Model, and the evidence that a second language can be translated without the meaning ever being accessed."
+  ],
+  "glossary": [
+    { "term": "Coherent", "symbol": "", "definition": "A system in which every derived unit is built from base units with a multiplying factor of exactly one, so no correction number appears in the working." },
+    { "term": "Litre", "symbol": "L", "definition": "A thousandth of a cubic metre, and exactly the volume of a cube one decimetre on each side. Accepted for use with SI but not itself a base unit." },
+    { "term": "Tonne", "symbol": "t", "definition": "A thousand kilograms, and very nearly the mass of a cubic metre of water." },
+    { "term": "Hectare", "symbol": "ha", "definition": "Ten thousand square metres, which is exactly a square 100 m on each side." },
+    { "term": "Newton", "symbol": "N", "definition": "The force that accelerates one kilogram by one metre per second every second. A kilogram metre per second squared, with no factor attached." },
+    { "term": "Joule", "symbol": "J", "definition": "One newton acting through one metre. The unit of energy." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "no-conversion.water-cube",
+      "title": "The cube that ties three units together",
+      "estimatedMinutes": 7,
+      "prose": "Take a cube one decimetre on each side. That is 10 cm each way, roughly the size of a large mug or a small tissue box.\n\nIt holds one litre. Exactly one litre, by definition since 1964.\n\nFill it with water and it weighs almost exactly one kilogram.\n\nNow scale the cube up to a full metre on each side, about the size of a washing machine. It holds a thousand litres, and if it is full of water it holds a tonne, which is a thousand kilograms.\n\nThat chain runs from a length to a volume to a mass without a single number entering that was not already a power of ten, and it was designed that way deliberately. The people who built this system in the 1790s could have defined the unit of mass independently and let the relationship fall where it fell. They tied it to water and to the metre on purpose, so that anybody who knew how long a metre was could work out roughly what a volume of water weighed without being told.\n\nThe word almost is doing real work above, and it is worth being precise about where. Between 1901 and 1964 the litre was formally defined as the volume of one kilogram of water at its maximum density, which is at about 4 degrees Celsius rather than at freezing. That definition and the cubic decimetre turned out to disagree by 28 parts per million, so for sixty-three years a litre was 1.000028 cubic decimetres and every precise volume measurement in the world carried the discrepancy.\n\nIn 1964 the conference gave up on water and made the litre exactly one cubic decimetre, which is the definition in force now. Water is no longer part of the definition at all. It is just a very convenient substance that happens to sit close to the round number, and it is close enough that you should absolutely use it for estimating and should not use it for anything that has to be right to the fourth digit."
+      ,
+      "visual": "no-conversion.water-cube",
+      "visualSpec": {
+        "kind": "nested-cubes",
+        "note": "Two cubes at true relative scale, the decimetre cube drawn inside the metre cube so the thousandfold relationship is seen rather than stated. Each face labelled with its edge length, each cube labelled with its volume and the mass of water it holds.",
+        "elements": [
+          { "label": "1 dm cube", "detail": "edge 10 cm, volume 1 L, water mass 1 kg" },
+          { "label": "1 m cube", "detail": "edge 1 m, volume 1000 L, water mass 1 t, with the small cube shown in one corner at true scale" },
+          { "label": "the 28 ppm note", "detail": "a callout marking where the old water-based litre sat against the cubic decimetre, at a scale exaggerated enough to be visible" }
+        ],
+        "monospaceValues": ["1 dm", "1 L", "1 kg", "1 m", "1000 L", "1 t"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "no-conversion.coherence",
+      "title": "Coherence, and the factor that is always one",
+      "estimatedMinutes": 6,
+      "prose": "Here is the general version of what the cube demonstrated.\n\nA newton is the force that accelerates one kilogram by one metre per second every second. Write that out and it is a kilogram metre per second squared. There is no number in it.\n\nA joule is one newton acting through one metre. A watt is one joule per second. A pascal is one newton spread over one square metre. Every link in that chain carries a multiplying factor of exactly one, which is what the word coherent means when the SI Brochure uses it.\n\nSo if you know a mass in kilograms and a distance in metres and a time in seconds, the energy comes out in joules and the power comes out in watts and nothing needs correcting on the way. You will meet this again properly in the extended tier. What matters now is the shape of it.\n\nThe contrast is not really with any particular other system. It is with the general situation where each quantity carries its own history, its own unit named after a trade or a body part, and its own factor connecting it to its neighbours. In that situation every step between quantities is a lookup, and a lookup is something you can get wrong, and something you have to be taught, and something that occupies working memory while you are doing it.\n\nCoherence removes the lookup. Not by making the arithmetic easier, but by removing the arithmetic.\n\nThat is a strange thing to describe as the main feature of a measurement system, because it sounds like a convenience rather than a capability. It is a capability. It is the reason a person raised metric can stand in an unfamiliar room and say eight metres without appearing to do anything, and it is the specific thing this course is trying to install."
+      ,
+      "visual": "no-conversion.coherent-chain",
+      "visualSpec": {
+        "kind": "chain-diagram",
+        "note": "Base units on the left, derived units to the right, each connection drawn as a plain line carrying only an operation symbol. The absence of any number on any line is the entire content of the drawing, so nothing else may appear on it.",
+        "elements": [
+          { "label": "kg, m, s", "detail": "the three base units this chain uses" },
+          { "label": "N", "detail": "kg times m divided by s squared" },
+          { "label": "J", "detail": "N times m" },
+          { "label": "W", "detail": "J divided by s" },
+          { "label": "Pa", "detail": "N divided by m squared" }
+        ],
+        "monospaceValues": ["N", "J", "W", "Pa"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "no-conversion.why-it-matters",
+      "title": "Arithmetic is not free",
+      "estimatedMinutes": 6,
+      "prose": "You already have measurement intuition. You look at a car and you know roughly how long it is, without measuring and without calculating. You hear a speed and you know whether it is fast. Whatever your first system of units is, you run it directly: the quantity arrives, the meaning arrives with it, and no step happens in between that you could describe.\n\nThat directness is the whole target. Everything else in this course is machinery for getting there.\n\nThe research on second language learners is unusually relevant here, and it is the reason this course is built the way it is. Late learners route the new language back through the old one to reach the meaning, and with practice the direct link from the new word to the concept strengthens and the detour drops away. The finding that shaped this product is bleaker than that, though: the backward step, from the new language to the old, can be performed without the meaning being accessed at all. The words map to each other directly, and you can become fast at it while understanding nothing new.\n\nA measurement value pair does exactly the same thing. Learn that a particular metric figure sits beside a particular familiar figure and you have built a lexical link, not an intuition. You will get faster at retrieving it, and you will never get better at judging the quantity, because judging the quantity is not what you are practising.\n\nSo the arithmetic is not the problem. Speed at the arithmetic is the problem. It is a local maximum that feels like progress and is a dead end, and the only exit is to stop taking the detour, which is uncomfortable at first and works.\n\nThat is why this course will not show you the familiar figure. Not on the drill screen, not on the feedback screen, not in a settings toggle you can turn on when it gets hard. The next lesson explains exactly what it does instead, and why the one exception exists."
+      ,
+      "visual": "no-conversion.two-paths",
+      "visualSpec": {
+        "kind": "path-comparison",
+        "note": "Two routes from a quantity to its meaning. The long route detours through a familiar figure and is drawn heavier, as the practised one. The direct route is drawn thin, as the one that needs the repetitions. No imperial value appears on the drawing: the detour node is labelled by its role, never by a number.",
+        "elements": [
+          { "label": "the detour", "detail": "quantity, then a familiar figure, then meaning. Drawn thick to show it is the practised path." },
+          { "label": "the direct path", "detail": "quantity straight to meaning. Drawn thin, marked as the one being trained." },
+          { "label": "the short circuit", "detail": "a line from quantity to the familiar figure and back, bypassing meaning entirely, marked as the failure mode" }
+        ],
+        "monospaceValues": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "prefixes",
+  "tier": "foundation",
+  "title": "One ladder, from milli to kilo",
+  "estimatedMinutes": 22,
+  "objectives": [
+    "Move a quantity up or down the decimal ladder without doing arithmetic on paper, and say what each step is worth.",
+    "Explain why mm and Mm are separated by a factor of a thousand million, and why the capital letter is not decoration.",
+    "Say why the centimetre survives when the ladder officially prefers steps of a thousand."
+  ],
+  "summary": "The prefixes are not extra units. A kilometre is a metre with the decimal point moved three places, and so is a millimetre in the other direction. The ladder runs milli, centi, deci, the bare unit, deca, hecto, kilo, and each step is a factor of ten. Only four of those steps get regular use in ordinary life: milli, centi, the bare unit, and kilo. The prefixes came out of the 1795 French law with a deliberate asymmetry, Greek roots for the multiples and Latin roots for the submultiples, so that a reader could hear from the word itself which way the quantity went. Case carries meaning: m is milli and M is mega, so mm and Mm differ by a factor of a thousand million, and writing one for the other is not a typo but a different quantity. The centimetre is a survivor from an older scheme and it survives because human bodies and human furniture happen to sit at that size.",
+  "furtherReading": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019, section 3 and table 7, which lists every prefix from quecto to quetta.",
+    "Loi du 18 germinal an III (7 April 1795), the French law that introduced the prefix names. The text is short and the Greek and Latin split is visible in it.",
+    "Resolution 12 of the 11th General Conference on Weights and Measures, 1960, which is where the prefixes were fixed in the form still used.",
+    "BIPM press material on the 2022 addition of ronna, quetta, ronto and quecto, added because global data storage was about to run out of prefixes."
+  ],
+  "glossary": [
+    { "term": "Prefix", "symbol": "", "definition": "A syllable placed in front of a unit symbol that multiplies it by a power of ten. Never a new unit, always the same unit rewritten." },
+    { "term": "Milli", "symbol": "m", "definition": "One thousandth. A millimetre is a thousandth of a metre; a millilitre is a thousandth of a litre." },
+    { "term": "Centi", "symbol": "c", "definition": "One hundredth. Survives mainly in the centimetre, because human-scale things happen to land there." },
+    { "term": "Deci", "symbol": "d", "definition": "One tenth. Rarely said aloud, but the decimetre is the edge of a cube holding one litre." },
+    { "term": "Kilo", "symbol": "k", "definition": "One thousand. Always a lowercase k; the capital K is the kelvin." },
+    { "term": "Mega", "symbol": "M", "definition": "One million. The capital M distinguishes it from milli, and the two differ by a factor of a thousand million." },
+    { "term": "Micro", "symbol": "µ", "definition": "One millionth. Written with the Greek letter mu." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "prefixes.one-ladder",
+      "title": "There is only one unit here",
+      "estimatedMinutes": 7,
+      "prose": "A kilometre is not a unit. It is a metre with a prefix stuck on the front, and the prefix means one thousand.\n\nThat sentence is the single most useful thing in this whole sequence, and it takes about four seconds to read and considerably longer to believe. Almost everyone arriving from a non-metric background treats the centimetre and the metre as two separate things that have to be reconciled, in the way a yard and a fathom are two separate things. They are not. They are one thing written at two zoom levels, and moving between them is not a calculation. It is noticing where the decimal point is.\n\nThe ladder, from the bottom:\n\nmilli, one thousandth. centi, one hundredth. deci, one tenth. Then the bare unit. Then deca, ten. hecto, a hundred. kilo, a thousand.\n\nSeven rungs, six of which are a single factor of ten apart from their neighbours. Four of them do almost all the work in ordinary life: milli, centi, the bare unit, and kilo. Deca and hecto are close to extinct outside a couple of trades, and deci survives almost entirely inside the decimetre, which is the edge length of a cube that holds exactly one litre.\n\nSo when you read 2400 mm, 240 cm, and 2.4 m, you are not reading three measurements. You are reading one measurement written three ways, and a person raised metric does not convert between them any more than you convert between 1500 and one and a half thousand. They read the same.\n\nThat is the property this whole course is built on. Within the system there is nothing to work out, which frees the entire mental budget for the thing that actually matters, which is knowing how big 2.4 m is without being told."
+      ,
+      "visual": "prefixes.ladder",
+      "visualSpec": {
+        "kind": "decimal-ladder",
+        "note": "One quantity written at every rung of the ladder, stacked vertically with the decimal point aligned down a single column so the eye sees the point moving and the digits staying put. This is the visual BUILD.md section 6 names for prefixes. No second quantity, no comparison, nothing else on the drawing.",
+        "elements": [
+          { "label": "mm", "detail": "2400 mm" },
+          { "label": "cm", "detail": "240 cm" },
+          { "label": "dm", "detail": "24 dm" },
+          { "label": "m", "detail": "2.4 m" },
+          { "label": "dam", "detail": "0.24 dam" },
+          { "label": "hm", "detail": "0.024 hm" },
+          { "label": "km", "detail": "0.0024 km" }
+        ],
+        "monospaceValues": ["2400 mm", "240 cm", "24 dm", "2.4 m", "0.0024 km"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "prefixes.greek-and-latin",
+      "title": "Why the big ones sound Greek",
+      "estimatedMinutes": 6,
+      "prose": "The prefix names were not chosen for their sound. They were chosen in 1795, in a French law, with a rule behind them that has survived unchanged for over two centuries and that almost nobody is ever told.\n\nThe multiples take Greek roots. Deca from deka, ten. Hecto from hekaton, a hundred. Kilo from khilioi, a thousand. The submultiples take Latin roots. Deci from decimus, a tenth. Centi from centum, a hundred. Milli from mille, a thousand.\n\nSo the word itself tells you which way the quantity moved, before you have thought about the number at all. Greek root, bigger. Latin root, smaller. Once you have heard it you cannot unhear it, and a hectare stops being a word you have to look up.\n\nThe scheme originally had a rung above kilo that has since vanished. Myria, from the Greek for ten thousand, gave the myriametre, and French road distances were quoted in myriametres well into the nineteenth century before the prefix was dropped for being redundant against the kilometre.\n\nThe modern ladder has since grown enormously in both directions, and the reason is not physics. Ronna and quetta, for ten to the twenty-seventh and ten to the thirtieth, were added in 2022 largely because the people who count stored data were about to run out of names. That is how these things actually get decided: not because a committee foresaw a need, but because a trade started writing numbers it had no word for.\n\nThe practical takeaway from all of this is about case, and it will bite you if you skip it. Milli is a lowercase m and mega is a capital M. So mm and Mm are separated by a factor of a thousand million, and the difference between them, on a page, is whether somebody held down the shift key. Kilo is a lowercase k, always, because the capital K is already taken by the kelvin. These are not typographic preferences. They are the difference between a millimetre and a megametre."
+      ,
+      "visual": "prefixes.roots",
+      "visualSpec": {
+        "kind": "split-etymology",
+        "note": "The ladder drawn once more, but split at the bare unit, with the Greek-rooted names above and the Latin-rooted names below, each carrying its source word. The case trap is a callout to one side pairing mm against Mm at true relative weight rather than as text.",
+        "elements": [
+          { "label": "above the unit", "detail": "deca from deka, hecto from hekaton, kilo from khilioi, mega from megas, all marked Greek" },
+          { "label": "below the unit", "detail": "deci from decimus, centi from centum, milli from mille, all marked Latin" },
+          { "label": "the case trap", "detail": "mm against Mm, with the factor between them shown as a gap rather than stated" },
+          { "label": "myria", "detail": "drawn faded above kilo and struck through, the rung that was dropped" }
+        ],
+        "monospaceValues": ["mm", "Mm", "km", "kg", "K"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "prefixes.centimetre",
+      "title": "The centimetre should not exist, and it is the one you will use most",
+      "estimatedMinutes": 6,
+      "prose": "The official ladder prefers to move in steps of a thousand. Millimetre, metre, kilometre. Milligram, gram, kilogram. Scientific and engineering work sticks to that, and a mechanical drawing produced anywhere in the world will give every dimension in millimetres, including one that is two metres long, written as 2000 mm.\n\nBy that logic the centimetre is a leftover. It sits at a hundredth, on a rung the thousand-step scheme skips, and it survives from an older French scheme that used every rung.\n\nIt survives because of you. Specifically, because of the size of human bodies and the things they handle. A hand is about 8 cm across the palm. A fingernail is about 1 cm. A phone is about 15 cm long. A person is between 150 and 190 cm tall. Everything at arm's length lands in the range where the centimetre gives you a number between about 1 and about 200, which is a range human beings are comfortable holding in their heads.\n\nThe millimetre would give you 1500 for a phone, and the metre would give you 0.15, and both are worse for talking about a phone even though all three are correct.\n\nThis is worth knowing because it tells you how to choose a unit when you are the one writing the number down. Pick the rung that puts the value between roughly 1 and 1000, and say it out loud. Nobody says 0.004 km. They say 4 m. Nobody says 4000 mm for a room, and nobody says 0.0000012 m for a bacterium either. Pick the rung that makes the number ordinary and the units will follow you rather than the other way round.\n\nMetric-raised people do this without noticing, which is exactly why it is worth naming here. The habit is not knowledge about the system. It is knowledge about which rung the world tends to sit on for a given kind of thing, and that is a thing you build by exposure, which is what the next forty lessons are for.",
+      "visual": "prefixes.human-band",
+      "visualSpec": {
+        "kind": "range-band",
+        "note": "The ladder laid horizontally with the band where each rung produces a number between 1 and 1000 shaded on it, and a row of everyday objects placed at their true size along the bottom so the reader sees the centimetre band coinciding with arm's reach.",
+        "elements": [
+          { "label": "mm band", "detail": "shaded from 1 mm to 1000 mm, annotated as the workshop and drawing rung" },
+          { "label": "cm band", "detail": "shaded from 1 cm to 1000 cm, annotated as the body and furniture rung" },
+          { "label": "m band", "detail": "shaded from 1 m to 1000 m, annotated as the building and field rung" },
+          { "label": "km band", "detail": "shaded from 1 km upward, annotated as the travel rung" },
+          { "label": "objects", "detail": "fingernail, hand span, phone, person, doorway, placed at true relative size beneath the bands" }
+        ],
+        "monospaceValues": ["1 cm", "8 cm", "15 cm", "170 cm", "2.4 m"]
+      }
+    },
+    {
+      "type": "explore",
+      "id": "prefixes.explore-ladder",
+      "explorer": "prefix-ladder",
+      "title": "The prefix ladder",
+      "estimatedMinutes": 5,
+      "intro": "Pick a unit, pick a prefix, and read what comes out. The list underneath shows the same quantity written on every step of the ladder, and the number is the only thing that moves. This is the property the whole course rests on: within the system there is nothing to work out. A kilometre is not a new unit standing beside the metre and needing to be reconciled with it. It is the same unit with the decimal point somewhere else, and once that lands you stop treating cm and m as two things to hold apart.",
+      "bases": [
+        { "label": "m", "value": "m" },
+        { "label": "g", "value": "g" },
+        { "label": "L", "value": "L" }
+      ],
+      "examples": [
+        { "unit": "mm", "text": "A millimetre is the thickness of a credit card, near enough. It is the smallest step you will ever be asked to judge by eye." },
+        { "unit": "cm", "text": "A centimetre is roughly the width of your little fingernail. Check yours; if it is 1.2, use 1.2." },
+        { "unit": "dm", "text": "A decimetre is ten centimetres. Nobody says it out loud, but it is the edge of a litre cube, which is why the litre is the size it is." },
+        { "unit": "m", "text": "A metre is a long step, a door opening laid flat with a little to spare, or the height of a kitchen worktop plus your hand." },
+        { "unit": "km", "text": "A kilometre is about twelve minutes of ordinary walking, or two and a half laps of a running track." },
+        { "unit": "mg", "text": "A milligram is a grain of table salt. Every medicine label in the house is written in it." },
+        { "unit": "g", "text": "A gram is a paperclip, or a banknote. Small enough that you meet it mostly in food packaging." },
+        { "unit": "kg", "text": "A kilogram is a litre of water, near enough, which is not a coincidence. It is also a bag of sugar." },
+        { "unit": "mL", "text": "A millilitre is a cubic centimetre, and every syringe is marked in millilitres. A teaspoon holds about five of them." },
+        { "unit": "cL", "text": "A centilitre shows up on European drink labels and almost nowhere else. 33 cL is a can." },
+        { "unit": "L", "text": "A litre is a large drink bottle, or the water a kettle holds when you fill it for two." },
+        { "unit": "hL", "text": "A hectolitre is a hundred litres. Breweries and grain merchants use it; you will not." }
+      ]
+    }
+  ]
+}

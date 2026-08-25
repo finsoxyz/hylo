@@ -285,7 +285,10 @@ test.describe('the explorations on the unit page', () => {
 
   test('all five are reachable from a unit page', async ({ page }) => {
     const found = new Set();
-    for (const unitId of ['length', 'temperature', 'altitude']) {
+    // The prefix ladder lives on the foundation sequence rather than on a
+    // tier unit, which is its permanent home: the ladder is what the whole
+    // foundation is about. BUILD.md 6, unit zero.
+    for (const unitId of ['prefixes', 'length', 'temperature', 'altitude']) {
       await openUnit(page, unitId);
       for (const value of await page.locator(SEL.exploration).evaluateAll(
         (nodes) => nodes.map((node) => node.dataset.explorer),
@@ -359,7 +362,7 @@ test.describe('the explorations on the unit page', () => {
   });
 
   test('the prefix ladder writes one quantity at every step', async ({ page }) => {
-    await openUnit(page, 'length');
+    await openUnit(page, 'prefixes');
     const block = await openExploration(page, 'prefix-ladder');
 
     const rows = block.locator(`${SEL.ladderRows} li`);
@@ -416,7 +419,7 @@ test.describe('the explorations on the unit page', () => {
   });
 
   test('a core tier exploration states no imperial figure anywhere', async ({ page }) => {
-    for (const unitId of ['length', 'temperature']) {
+    for (const unitId of ['prefixes', 'length', 'temperature']) {
       await openUnit(page, unitId);
       const blocks = page.locator(SEL.exploration);
       const count = await blocks.count();

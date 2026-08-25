@@ -182,6 +182,11 @@ function buildUnit(raw, file) {
     estimatedMinutes: raw.estimatedMinutes,
     summary: raw.summary ?? '',
     furtherReading: raw.furtherReading ?? [],
+    /* The terms this unit introduces, gathered by js/render/glossary.js.
+     * BUILD.md section 12c asks for a glossary of every term and symbol, and
+     * keeping the definitions beside the unit that teaches them is what stops
+     * the two drifting apart. */
+    glossary: Array.isArray(raw.glossary) ? raw.glossary : [],
     lessons,
     drills,
     anchors,
@@ -193,11 +198,25 @@ function buildUnit(raw, file) {
 /* The whole course                                                          */
 /* ------------------------------------------------------------------------ */
 
+/* BUILD.md section 6, "unit zero". The foundation sequence is listed in the
+ * manifest as a sibling of the tiers rather than as one of them, because it is
+ * not a tier: it carries no drills, no anchors and no scheduling, and a learner
+ * works through it once. `tools/validate-content.mjs` reads the same array and
+ * rejects "foundation" as a key inside `tiers`. */
+const FOUNDATION_TIER = 'foundation';
+
 /**
  * Read the manifest and every unit it lists.
  *
- * Returns `{ tiers, units, unitOrder, drills, anchors }`. `drills` is the flat
- * list in manifest order, which is what the scheduler draws a block from.
+ * Returns `{ tiers, foundation, units, unitOrder, drills, anchors }`. `drills`
+ * is the flat list in manifest order, which is what the scheduler draws a block
+ * from.
+ *
+ * Foundation units land in `units`, so `#/unit/<id>` resolves them and the unit
+ * page paints them, but deliberately not in `unitOrder` or `drills`. Those two
+ * are what the scheduler and `js/progress.js` walk, and a unit with no drills
+ * can never be marked done: counted among the rest it would sit in "units done"
+ * as an unreachable remainder for the life of the course.
  */
 export async function loadContent({ base = CONTENT_BASE } = {}) {
   const manifestPath = `${base}${MANIFEST}`;
@@ -216,7 +235,19 @@ export async function loadContent({ base = CONTENT_BASE } = {}) {
     for (const unitId of unitIds) wanted.push({ tierId, unitId, path: `${base}${tierId}/${unitId}.json` });
   }
 
-  const loaded = await Promise.all(wanted.map(async (entry) => buildUnit(await readJson(entry.path), entry.path)));
+  const foundationIds = manifest.foundation ?? [];
+  if (!Array.isArray(foundationIds)) {
+    throw new ContentError(manifestPath, 'foundation', 'must be an array of unit ids');
+  }
+  const foundationWanted = foundationIds.map((unitId) => ({
+    unitId,
+    path: `${base}${FOUNDATION_TIER}/${unitId}.json`,
+  }));
+
+  const [loaded, foundationLoaded] = await Promise.all([
+    Promise.all(wanted.map(async (entry) => buildUnit(await readJson(entry.path), entry.path))),
+    Promise.all(foundationWanted.map(async (entry) => buildUnit(await readJson(entry.path), entry.path))),
+  ]);
 
   const units = new Map();
   const anchors = new Map();
@@ -226,9 +257,11 @@ export async function loadContent({ base = CONTENT_BASE } = {}) {
     for (const [id, anchor] of unit.anchors) anchors.set(id, anchor);
     drills.push(...unit.drills);
   }
+  for (const unit of foundationLoaded) units.set(unit.id, unit);
 
   return {
     tiers,
+    foundation: foundationLoaded.map((unit) => unit.id),
     units,
     unitOrder: loaded.map((unit) => unit.id),
     drills,

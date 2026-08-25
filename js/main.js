@@ -1,7 +1,8 @@
 /* Bootstrap.
  *
  * Read the content, put the learner's display choices on the document, wire
- * the six screens of BUILD.md section 11 to the router, and start it. Nothing
+ * the screens to the router, and start it. Section 11 names six; section 12c
+ * adds the syllabus and the glossary, both painted from the content. Nothing
  * else belongs here: every screen paints itself and `js/router.js` decides
  * which one is running.
  */
@@ -11,9 +12,11 @@ import { loadContent } from './content.js';
 import { store } from './store.js';
 import { el, link } from './render/dom.js';
 import { createShell } from './render/shell.js';
+import { mountGlossary } from './render/glossary.js';
 import { mountRail } from './render/rail.js';
 import { mountSession } from './render/session.js';
 import { mountSettings, applyPreferences } from './render/settings.js';
+import { mountSyllabus } from './render/syllabus.js';
 import { mountToday } from './render/today.js';
 import { mountTransfer } from './render/transfer.js';
 import { mountUnit } from './render/unit.js';
@@ -67,6 +70,8 @@ function start(content) {
     session: { enter: ({ go }) => mountSession({ mount, content, store, go }) },
     rail: { enter: () => mountRail({ mount, content, store }) },
     unit: { enter: ({ params }) => mountUnit({ mount, content, store, params }) },
+    syllabus: { enter: () => mountSyllabus({ mount, content }) },
+    glossary: { enter: () => mountGlossary({ mount, content }) },
     transfer: { enter: () => mountTransfer({ mount, store }) },
     settings: { enter: ({ go }) => mountSettings({ mount, content, store, go }) },
     'not-found': { enter: notFound },

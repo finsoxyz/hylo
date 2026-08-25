@@ -24,6 +24,10 @@ const STATUS_LINE = {
   done: 'Marked done. Corrections for this unit are switched off for good.',
 };
 
+/* The foundation sequence has no status of its own: there is nothing to mark
+ * done because there is nothing scored. */
+const FOUNDATION_STATUS_LINE = 'Part of the foundation sequence. Nothing here is scored or scheduled, and reading it changes no review date.';
+
 const LESSON_LABEL = {
   explain: 'Reading',
   anchor: 'References',
@@ -310,6 +314,11 @@ export function mountUnit({ mount, content, store, params, clock = () => new Dat
     return;
   }
 
+  /* BUILD.md section 6, unit zero: the foundation sequence teaches and is read
+   * once, with no drills and no scheduling. Several panels on this page report
+   * on machinery it deliberately does not have. */
+  const isFoundation = unit.tier === 'foundation';
+
   /* Every exploration the learner has opened on this visit, so they can all be
    * closed when the route changes. */
   const built = [];
@@ -322,23 +331,29 @@ export function mountUnit({ mount, content, store, params, clock = () => new Dat
     const head = el('div', 'stack');
     head.dataset.viewHead = '';
     head.tabIndex = -1;
-    head.append(el('p', 'eyebrow', content.tiers.find((tier) => tier.id === unit.tier)?.title ?? unit.tier));
+    head.append(el('p', 'eyebrow', isFoundation ? 'Foundation' : content.tiers.find((tier) => tier.id === unit.tier)?.title ?? unit.tier));
     head.append(el('h1', 'transfer-title', unit.title ?? unit.id));
-    head.append(el('p', 'prose', STATUS_LINE[progress.status] ?? ''));
+    head.append(el('p', 'prose', isFoundation ? FOUNDATION_STATUS_LINE : STATUS_LINE[progress.status] ?? ''));
 
     const counts = el('dl', 'summary');
     if (typeof unit.estimatedMinutes === 'number') {
       counts.append(el('dt', '', 'Time in this unit'), el('dd', 'value', `about ${unit.estimatedMinutes} minutes`));
     }
     counts.append(el('dt', '', 'Lessons read'), el('dd', 'value', `${progress.lessonsSeen} of ${progress.lessonsTotal}`));
-    counts.append(el('dt', '', 'Anchors met'), el('dd', 'value', `${progress.anchorsMet} of ${progress.anchorsTotal}`));
-    counts.append(el('dt', '', 'Due now'), el('dd', 'value', String(progress.dueNow)));
+    if (!isFoundation) {
+      counts.append(el('dt', '', 'Anchors met'), el('dd', 'value', `${progress.anchorsMet} of ${progress.anchorsTotal}`));
+      counts.append(el('dt', '', 'Due now'), el('dd', 'value', String(progress.dueNow)));
+    }
     head.append(counts);
     head.append(progressBar(progress.fraction, `${unit.title ?? unit.id} is ${Math.round(progress.fraction * 100)} out of 100 through.`));
     head.append(link('Back to the course map', toHash('rail'), { className: 'link', testid: 'unit-back' }));
 
-    const nodes = [head, objectives(unit), accuracy(record.rollingAccuracy, progress)];
-    nodes.push(anchorList(unit), explorations(unit, content, built));
+    /* A foundation unit has no drills and no anchors by design, so the panels
+     * that report on them are left out rather than shown empty. An accuracy
+     * record that can never fill reads as a fault in the page. */
+    const nodes = [head, objectives(unit)];
+    if (!isFoundation) nodes.push(accuracy(record.rollingAccuracy, progress), anchorList(unit));
+    nodes.push(explorations(unit, content, built));
     nodes.push(lessonList(unit, state), fieldTasks(unit, store), closing(unit));
 
     mount.replaceChildren(...nodes.filter(Boolean));

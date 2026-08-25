@@ -1,0 +1,90 @@
+{
+  "id": "base-units",
+  "tier": "foundation",
+  "title": "The units everything else is built from",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "Name the four base units this course actually uses and say what each one measures, without reaching for a comparison.",
+    "Explain why the kilogram was redefined in 2019 and what did not change when it was.",
+    "Say what makes a measurement standard trustworthy, in terms of who agrees to it rather than what it is made of."
+  ],
+  "summary": "The metric system has seven base units and this course uses four of them: the metre, the kilogram, the second, and the kelvin, which you will meet as the degree Celsius. Every other quantity in the course is built from those by multiplying and dividing: a speed is a length over a time, an area is a length twice, a density is a mass over a volume. That is the whole architecture. The units were originally pegged to things people could point at, a quarter of the Earth's meridian and a metal cylinder in a vault, and every one of those pegs turned out to be less stable than the thing it was defining. Since 2019 all seven are fixed to constants of nature instead, which changed nothing about how large any of them are and everything about who is able to reproduce one. The United States signed the treaty that governs all of this in 1875 and has never left it.",
+  "furtherReading": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019. Chapter 2 defines all seven base units. It is written for metrologists but the definitions themselves are short and readable.",
+    "The Metre Convention of 20 May 1875, and the list of its original signatory states, published at bipm.org.",
+    "Stephan Schlamminger and others, writing on the Kibble balance for the National Institute of Standards and Technology. NIST's public account of the 2019 redefinition is unusually clear about what the change did and did not do.",
+    "Terry Quinn, From Artefacts to Atoms: The BIPM and the Search for Ultimate Measurement Standards (2011). Quinn ran the BIPM for a decade and writes about the drifting kilogram from inside the room."
+  ],
+  "glossary": [
+    { "term": "Base unit", "symbol": "", "definition": "One of the seven units the metric system defines directly rather than building from others. The metre, kilogram, second, ampere, kelvin, mole and candela." },
+    { "term": "Derived unit", "symbol": "", "definition": "A unit built by multiplying or dividing base units. A metre per second is a derived unit; so is a square metre." },
+    { "term": "SI", "symbol": "SI", "definition": "The International System of Units, the modern metric system, governed by the treaty signed in Paris in 1875." },
+    { "term": "Metre", "symbol": "m", "definition": "The base unit of length. Since 1983, the distance light travels in vacuum in 1/299 792 458 of a second." },
+    { "term": "Kilogram", "symbol": "kg", "definition": "The base unit of mass. Since 2019, fixed by the Planck constant rather than by a metal cylinder." },
+    { "term": "Second", "symbol": "s", "definition": "The base unit of time. Since 1967, 9 192 631 770 periods of a particular transition in the caesium-133 atom." },
+    { "term": "Kelvin", "symbol": "K", "definition": "The base unit of temperature. A kelvin and a degree Celsius are the same size; they start counting from different places." },
+    { "term": "BIPM", "symbol": "", "definition": "The International Bureau of Weights and Measures, at Sevres near Paris, which keeps the standards the treaty established." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "base-units.seven",
+      "title": "Seven units, four of which you need",
+      "estimatedMinutes": 6,
+      "prose": "There are seven base units. The metre for length, the kilogram for mass, the second for time, the ampere for electric current, the kelvin for temperature, the mole for amount of substance, and the candela for luminous intensity.\n\nFour of those will carry almost everything you do here. Length, mass, time, temperature. The ampere belongs to electrical work, the mole to chemistry, and the candela to lighting design, and none of them will help you judge how wide a room is.\n\nWhat matters is not the list. It is that the list is short, and that everything else is assembled from it. A speed is a length divided by a time. An area is a length used twice. A volume is a length used three times. A density is a mass divided by a volume. A pressure is a force spread over an area, and a force is a mass being accelerated, which is a mass times a length divided by a time twice over.\n\nRead that last sentence again, because it is doing more work than it looks. A pascal, the unit an aircraft altimeter is ultimately reading, unpacks into kilograms, metres and seconds and nothing else. There is no separate pressure standard kept in a vault somewhere. There does not need to be one.\n\nThat property has a name worth knowing: the system is coherent. The derived units are built from the base units with a multiplying factor of exactly one, never 12 or 5280 or 16. When you multiply a length in metres by a length in metres you get an area in square metres, and no correction factor appears anywhere in the working.\n\nThis is the structural reason the course exists in the shape it does. If you build a genuine feel for four base quantities, the derived ones do not each need their own separate intuition installed from scratch. They inherit. Get a feel for the metre and the second and you are most of the way to a feel for the metre per second, which is more than can be said for most systems of measurement, including the one you grew up using.",
+      "visual": "base-units.coherence-tree",
+      "visualSpec": {
+        "kind": "derivation-tree",
+        "note": "Four base units across the top, the derived quantities the course teaches hanging below them, each line labelled with the operation rather than with a number. The point the drawing must make is that no line carries a conversion factor.",
+        "elements": [
+          { "label": "m", "detail": "metre, length" },
+          { "label": "kg", "detail": "kilogram, mass" },
+          { "label": "s", "detail": "second, time" },
+          { "label": "K", "detail": "kelvin, temperature, shown alongside the degree Celsius" },
+          { "label": "m squared", "detail": "from m times m, the area unit" },
+          { "label": "m per s", "detail": "from m divided by s, the speed unit" },
+          { "label": "kg per m cubed", "detail": "from kg divided by m used three times, density" },
+          { "label": "Pa", "detail": "from kg, m and s only, the pressure unit" }
+        ],
+        "monospaceValues": ["m", "kg", "s", "K", "m/s", "Pa"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "base-units.kilogram",
+      "title": "The one that was made of metal",
+      "estimatedMinutes": 7,
+      "prose": "Until 2019 the kilogram was a lump of platinum and iridium sitting under three nested glass bells in a basement at Sevres, outside Paris. It was cast in 1889. It had a name, the International Prototype of the Kilogram, and it was not a very good representation of a kilogram. It was the kilogram. If it had been scratched, the kilogram would have changed.\n\nCopies were made and distributed to the states that signed the treaty, and every few decades the copies were brought back and weighed against the original. Over roughly a century they drifted apart by something near 50 micrograms.\n\nHere is the part that should stop you. Nobody could say who moved. The prototype was the definition, so by definition it weighed exactly one kilogram on every day of its existence. If it shed material, the kilogram got smaller and every scale on the planet was quietly wrong together. The measurement said the copies and the original had separated by 50 micrograms and could not say which way, because there was no more fundamental thing to check either against.\n\nThat is a genuinely uncomfortable position for the base unit of mass, and it was the last one still in it. Everything else had been moved to a reproducible definition decades earlier.\n\nOn 20 May 2019 the kilogram was redefined by fixing the Planck constant at exactly 6.626 070 15 times ten to the minus 34 joule seconds. That reads as an odd way to define a mass, and it is, until you notice what it buys. A properly equipped laboratory can now build an instrument called a Kibble balance and realise a kilogram from that constant, from scratch, without ever having seen the cylinder at Sevres.\n\nThe cylinder is still there. It is now an object of historical interest with a very well characterised mass, which is a considerable demotion.",
+      "visual": "base-units.ipk-drift",
+      "visualSpec": {
+        "kind": "divergence-plot",
+        "note": "The prototype drawn as a flat line at zero because it defines zero, with the national copies drifting away from it across a century. The drawing must make the ambiguity visible: the axis is labelled as a difference, never as an absolute mass, because no absolute mass was available.",
+        "elements": [
+          { "label": "the prototype", "detail": "a horizontal line at exactly zero, annotated as the definition rather than as a measurement" },
+          { "label": "national copies", "detail": "a spread of lines diverging upward from 1889 to 1989, ending near 50 micrograms apart" },
+          { "label": "1889", "detail": "the cylinder is cast and the copies are distributed" },
+          { "label": "2019", "detail": "the definition moves to the Planck constant and the line stops meaning anything" }
+        ],
+        "monospaceValues": ["50 µg", "1889", "1989", "2019"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "base-units.what-changed",
+      "title": "What the redefinition changed, and what it did not",
+      "estimatedMinutes": 5,
+      "prose": "A kilogram of sugar did not become lighter in May 2019. Nothing in any shop or any laboratory measured differently the following morning. The redefinitions were designed to be invisible at the point of use, and the constants were fixed at whatever values made the new definitions agree with the old ones as closely as the measurements allowed.\n\nWhat changed is who is able to make one.\n\nUnder the old definition there was exactly one kilogram in the world and everything else was a copy of a copy of it, with the uncertainty growing at every step. Under the new one, the definition is a number in a document, and any laboratory with the right instrument can realise the unit directly. The chain back to Paris is gone. So is the risk that a fire or a clumsy technician in one basement would move the world's mass scale.\n\nThe same reasoning had already been applied to the metre in 1983 and to the second in 1967, and the pattern is identical each time: a standard that was an object becomes a standard that is a relationship, and the object is retired.\n\nCarry the general point into the rest of the course, because it is what an anchor is. When you learn that a ceiling in an American house sits near 2.4 m, you are not learning a fact about ceilings. You are learning what happens when a framing convention meets a lumber mill. The value holds because enough people build to it. Change the convention and the anchor moves, which is why every anchor in this course names where its figure came from and why the ones drawn from written standards are the ones worth trusting most."
+      ,
+      "visual": "base-units.artifact-to-constant",
+      "visualSpec": {
+        "kind": "before-after-pair",
+        "note": "Two ways of getting a unit, drawn side by side. On the left a single object with copies radiating from it and the uncertainty growing at each hop. On the right the same unit reached independently by several laboratories from one written constant, with no hops at all.",
+        "elements": [
+          { "label": "before 2019", "detail": "one cylinder, copies radiating outward, each hop drawn thicker to show uncertainty accumulating" },
+          { "label": "after 2019", "detail": "a fixed constant at the centre, laboratories reaching it independently, no chain between them" }
+        ],
+        "monospaceValues": ["1 kg", "6.626 070 15 e-34"]
+      }
+    }
+  ]
+}

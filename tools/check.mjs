@@ -37,6 +37,11 @@ function offlineBlocker() {
 
 const steps = [
   { name: 'content', command: process.execPath, args: ['tools/validate-content.mjs', ...passthrough] },
+  // The section 14 criteria no per-file check can decide: the balance between
+  // teaching and practice, the lesson count each tier carries, and whether all
+  // twenty units exist. It runs after the validator so a malformed file is
+  // reported once, by the script that can name the parser error.
+  { name: 'audit', command: process.execPath, args: ['tools/audit-content.mjs'] },
   { name: 'rules', command: process.execPath, args: ['tools/lint-rules.mjs'] },
   // The precache list in sw.js is hand maintained. This compares it against
   // the files on disk so a unit added later cannot fall out of the cache

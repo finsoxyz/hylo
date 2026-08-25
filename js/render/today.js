@@ -79,6 +79,36 @@ export function mountToday({ mount, content, store, go, clock = () => new Date()
 
   const nodes = [head];
 
+  /* The foundation sequence, offered while any of it is unread. It is not part
+   * of the session and never becomes due, so Today is the only place it can be
+   * surfaced at all. BUILD.md section 3 rule 6 rules out treating an unread
+   * sequence as something owed, so this states what it is and stops. */
+  const foundation = (content.foundation ?? [])
+    .map((unitId) => content.units.get(unitId))
+    .filter(Boolean);
+  const unreadFoundation = foundation.filter((unit) => {
+    const seen = new Set(state.units?.[unit.id]?.lessonsSeen ?? []);
+    return unit.lessons.some((lesson) => lesson.teaching && !seen.has(lesson.id));
+  });
+
+  if (unreadFoundation.length > 0) {
+    const panel = el('section', 'panel');
+    panel.dataset.testid = 'foundation-offer';
+    panel.append(
+      el('p', 'section-label', 'Foundation'),
+      el('h2', 'panel__title', 'Start with the groundwork'),
+      el('p', 'prose', 'What the base units are, how the prefixes work as one decimal ladder, and how this course goes about things. It takes under an hour to read, it is not scored, and it makes everything after it shorter.'),
+    );
+    const row = el('div', 'panel__actions');
+    row.append(link(
+      unreadFoundation.length === foundation.length ? 'Read the first part' : 'Carry on reading',
+      toHash('unit', { unitId: unreadFoundation[0].id }),
+      { className: 'link', testid: 'foundation-offer-go' },
+    ));
+    panel.append(row);
+    nodes.push(panel);
+  }
+
   /* The export offer. Dismissing it restarts the fortnight rather than
    * switching it off, which is what `shouldOfferExport` already implements. */
   if (shouldOfferExport(state, now)) {

@@ -1,0 +1,86 @@
+{
+  "id": "how-this-works",
+  "tier": "foundation",
+  "title": "How to use this course",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "Describe what a daily session contains and what happens if you stop in the middle of one.",
+    "Say what the course does after a bad miss, and why it never shows you the figure from the system you grew up with.",
+    "Explain how a unit gets marked done, and why one good session is not enough to do it."
+  ],
+  "summary": "A session is about ten minutes and never more than fourteen. It opens with a short warm-up on references that are due, gives you one new piece of teaching, runs a block of eight to twelve estimates mixed across units, and closes. You can stop at any point and the course resumes at the same item. Feedback on an estimate is immediate, factual, and stated only in metric: the true value, your value, and the size and direction of the miss. After a bad miss the course may show one correction at the end of the block, which names the reasoning that went wrong and points you at a technique. It never states the figure from the system you grew up with, it appears at most once for any given reference, and it switches off permanently for a unit once that unit is marked done. A unit is marked done when your recent misses settle under the tolerance across at least three separate sessions. A missed day is not a failure state and nothing in the course will treat it as one.",
+  "furtherReading": [
+    "Pashler, Cepeda, Wixted and Rohrer, When Does Feedback Facilitate Learning of Words?, Journal of Experimental Psychology: Learning, Memory, and Cognition 31(1), 2005. The study behind the error-contingent rule.",
+    "Joram, Gabriele, Bertheau, Gelman and Subrahmanyam, Children's Use of the Reference Point Strategy for Measurement Estimation, Journal for Research in Mathematics Education 36(1), 2005.",
+    "Piotr Wozniak's published description of the SM-2 algorithm, which is the scheduler this course uses with two deliberate changes, both documented in the course's own notes.",
+    "Ruwisch and Huss, editors, work on measurement estimation strategies in schooling, for the finding that reference-point strategies have to be taught rather than discovered."
+  ],
+  "glossary": [
+    { "term": "Anchor", "symbol": "", "definition": "A reference object whose size you hold in memory and compare things against. Every anchor in this course names where its figure came from." },
+    { "term": "Drill", "symbol": "", "definition": "One estimation question. You pick a range, dial a value, and commit." },
+    { "term": "Band", "symbol": "", "definition": "A judgement question with categories rather than numbers. Whether something is jacket weather rather than how many degrees it is." },
+    { "term": "Field task", "symbol": "", "definition": "Something you do away from the screen and report back afterwards. Pacing a room, weighing your bag, measuring your own step." },
+    { "term": "Done", "symbol": "", "definition": "The state a unit reaches when recent misses settle under the tolerance across at least three separate sessions. Corrections for that unit then stop for good." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "how-this-works.session",
+      "title": "What ten minutes looks like",
+      "estimatedMinutes": 6,
+      "prose": "A session has four parts and takes about ten minutes. The hard cap is fourteen, and the course will end a session rather than run past it.\n\nIt opens with a warm-up: three references that have come round for review, no new material. Then one new piece of teaching, which might be a reading passage, a set of references, a technique, or a judgement question. Then the block, which is eight to twelve estimates mixed across whatever units you have started. Then it closes, which is where any correction appears and where a task to do away from the screen gets offered if one is waiting.\n\nThe estimates are mixed on purpose. It would be easier to do all the length questions together and then all the mass questions, and it would work considerably worse. Mixed retrieval is harder in the moment and holds better afterwards, which is one of the more reliable findings in the whole literature on practice, and it is the reason the block never sorts itself by unit.\n\nYou can leave in the middle. State is written continuously, so closing the tab during a block and coming back tomorrow resumes at the same item with the answers you already gave intact. There is no penalty and nothing is lost.\n\nA word about days you skip, because most courses handle this badly. Nothing here counts consecutive days at you, nothing turns red, and no copy anywhere will suggest that a gap has undone your work. A gap has not undone your work. The scheduler simply finds more waiting for you when you come back, which is the honest consequence and the only one the course will mention.\n\nThere is also a longer weekly session available and never required. It is assembled from the week you actually had: your weakest units, the tasks you skipped, and a mixed challenge. If you did nothing that week it turns into an ordinary long session rather than into a lecture about the week you did nothing.",
+      "visual": "how-this-works.session-shape",
+      "visualSpec": {
+        "kind": "time-bar",
+        "note": "One horizontal bar representing ten minutes, divided into the four parts at their true relative durations, with the hard cap marked past the end. The drawing must show the drill block is not the majority of the time.",
+        "elements": [
+          { "label": "warm-up", "detail": "about 2 minutes, three references that are due" },
+          { "label": "new ground", "detail": "about 4 minutes, one piece of teaching" },
+          { "label": "the block", "detail": "about 4 minutes, eight to twelve estimates, interleaved" },
+          { "label": "close", "detail": "corrections, then a task away from the screen if one is due" },
+          { "label": "cap", "detail": "a mark at 14 minutes, past which the session ends itself" }
+        ],
+        "monospaceValues": ["10 min", "14 min"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "how-this-works.no-equivalents",
+      "title": "What happens when you get one wrong",
+      "estimatedMinutes": 7,
+      "prose": "Commit an estimate and you get an answer immediately, stated in metric and nothing else. The true value, your value, and how far off you were, as a percentage and a direction. You said 3 m, it is 4.8, so you were 38% under. There is a short segment showing the two values and the gap between them, and then the next question.\n\nNo comparison to the system you grew up with appears there. Not on a correct answer, not on a near miss, not on a bad miss, and not behind a control you can switch on when it gets frustrating. The previous lesson explains why in full; the short version is that seeing the two figures side by side is how a value pair gets built, and a value pair is the thing that stops you ever needing to judge the quantity.\n\nThere is one exception and it is tightly bounded. If you miss badly, by more than about a quarter, and the reference involved has never triggered this before, and the unit is not yet marked done, then a single correction appears at the end of the block. Not when you submit. At the end.\n\nThat panel names what went wrong in your reasoning and points you at the technique that fixes it. It reads something like this: you reached for a familiar figure and translated it, the room is 4.8 m, start from the ceiling next time, it is 2.4 and the room is about two ceilings wide.\n\nNotice what that does not contain. It does not tell you what the room measures in the units you grew up with. An earlier version of this course did exactly that, on the theory that naming the figure you had evidently been thinking in was diagnostically useful. It was a mistake, and an instructive one: saying you landed on a familiar figure and called it 3 m hands over the value pair, because those two figures are roughly the same size. Naming the reasoning without the number does the same diagnostic work and is more useful, because it tells you what to do instead.\n\nEach reference gets that panel at most once, ever. Once a unit is marked done, corrections for it stop permanently and there is no way to bring them back.\n\nThe timing is deliberate too. Immediate feedback keeps you going and supports correction in the moment. Delayed feedback creates room to think and supports retention. The resolution used here is immediate in metric, deferred for the diagnostic, which takes the useful half of both.\n\nOne tier is exempt from all of this. Aviation genuinely runs on a mixed set of units, for reasons of historical standardisation and safety rather than stubbornness, and pretending otherwise would leave you unable to read an altimeter. There the mixed units are taught as first-class content rather than tolerated as a crutch, and moving fluently between them is the skill being trained.",
+      "visual": "how-this-works.feedback-timing",
+      "visualSpec": {
+        "kind": "sequence-strip",
+        "note": "A block of items along a strip, with the immediate metric feedback marked under each one and a single deferred correction marked once at the end. The gap between the miss and the correction is the point of the drawing.",
+        "elements": [
+          { "label": "each item", "detail": "commit, then immediate feedback in metric, then the next item with no pause" },
+          { "label": "a bad miss", "detail": "marked on the strip where it happened, with a dotted line running forward to the end of the block" },
+          { "label": "close", "detail": "one correction panel, naming the reasoning error and the technique, carrying no figure from another system" },
+          { "label": "afterwards", "detail": "that reference marked as spent, shown greyed for the remainder of the strip" }
+        ],
+        "monospaceValues": ["25%", "4.8 m", "2.4 m"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "how-this-works.done",
+      "title": "How the course decides what to show you, and when a unit is finished",
+      "estimatedMinutes": 5,
+      "prose": "Every reference you meet gets a review date. Answer it well and the gap until the next time grows; answer it badly and the gap resets to a day. This is ordinary spaced repetition, with two changes worth knowing about.\n\nThe first is that your answers are not right or wrong. An estimate is off by an amount, and that amount is scored on a ratio rather than as a plain difference, because being out by a factor of two is the same kind of mistake whether you went high or low. The score maps onto a grade, and the mapping is deliberately forgiving: a learner who is reliably within 15% is doing well and must not be reset to a one-day gap forever. An earlier version of this course got that boundary wrong in exactly that way.\n\nThe second is that the first gap after a new reference is three days rather than six. Estimation is closer to a physical skill than to remembering a fact, and it benefits from an extra early repetition. A reference you have physically measured once needs seeing again before most of a week has gone.\n\nA session is capped at 60% new material. The rest is review, and if nothing is due the course fills the gap with whatever you have gone longest without seeing rather than rushing you forward.\n\nA unit is marked done when the average miss across your last twelve estimates in it drops below the tolerance and at least three separate sessions are represented in those twelve. The second condition is the important one. Twelve good answers in a single sitting is a warm hand, not a skill, and the course will not accept it. When a unit is marked done the corrections switch off for it permanently and it is marked on the course map.\n\nDone does not mean finished with. Its references stay in the review rotation, because the point of the whole exercise is that this is still working in a year.\n\nLast thing. Some of what this course teaches cannot be installed at a screen. The tasks that send you out to pace a room, measure your own step, or weigh your bag are the ones that convert a number you have read into a size you know, and they are the highest value fifteen minutes in the entire course. They are always optional. Do them anyway.",
+      "visual": "how-this-works.interval-growth",
+      "visualSpec": {
+        "kind": "interval-ladder",
+        "note": "The growing gaps between reviews drawn along a timeline, with a lapse shown resetting one of them back to a single day. Alongside it, the twelve-estimate window with its three-session requirement drawn as three distinct groups rather than as one run.",
+        "elements": [
+          { "label": "first gap", "detail": "1 day" },
+          { "label": "second gap", "detail": "3 days, marked as the deliberate change from the usual 6" },
+          { "label": "growth", "detail": "each subsequent gap multiplied by the ease factor, drawn to scale" },
+          { "label": "a lapse", "detail": "one bad answer collapsing the gap back to 1 day" },
+          { "label": "the done window", "detail": "twelve estimates shown in three separate session groups, with the tolerance line across them" }
+        ],
+        "monospaceValues": ["1 day", "3 days", "12", "0.12"]
+      }
+    }
+  ]
+}

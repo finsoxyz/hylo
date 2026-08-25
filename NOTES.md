@@ -539,6 +539,100 @@ drawn from the token colours. A PNG set would have meant a binary asset nobody i
 repository can edit and a tool to generate it, which BUILD.md section 4 is explicit about not
 wanting.
 
+## Step 10, stage 1: the audit, the foundation sequence, the syllabus and the glossary
+
+BUILD.md step 10 is the full content set for three tiers. It is being built in four commits,
+one per stage, because seventeen units written to the standard `content/core/length.json` sets
+is not one pass. This stage builds the machinery that decides whether the other three are
+finished, so that the writing is done against a check rather than against a memory.
+
+**The audit is a separate script from the validator, deliberately.**
+`tools/validate-content.mjs` answers "is this file well formed" and works one file at a time.
+`tools/audit-content.mjs` answers "is the course finished", which is a property of the whole
+content set: the balance of teaching against practice, the lesson count per tier, whether all
+twenty units exist. Merging them would mean the per-file schema check could not run until the
+course was complete, which is backwards.
+
+**The ratio is enforced per tier and course wide, never per unit.** BUILD.md section 12 says to
+count `explain`, `strategy` and `explore` against `drill` and `review`, and section 14 asks for
+teaching to be at least half. Held per unit that fails `length`, which carries six teaching
+lessons against eight drills and is right as written: its references are taught across two
+anchor lessons and then drilled. The balance is a property of a tier and that is where the
+script decides it. Per-unit figures are printed and never fail.
+
+**`anchor`, `band` and `field` are counted in neither half.** Section 12 names three types on
+one side and two on the other and does not place the rest. Assigning them would be the script
+inventing a rule the specification declined to write, so they are reported separately as
+supporting content.
+
+**The audit fails at the end of this stage, and that is the correct result.** Three of twenty
+units exist, so it reports a course at 40% teaching against a required 50%, two tiers short of
+their unit count, and an empty extended tier. It is a completion gauge. It turns green at stage
+4 and not before, and `npm run check` is red on that one step until then.
+
+**The foundation sequence is a sibling of the tiers, not a tier.** `manifest.foundation` is an
+array beside `manifest.tiers`, and `tools/validate-content.mjs` already rejected `foundation`
+as a key inside `tiers` before this stage existed. Four units: the base units, the prefix
+ladder, why nothing needs converting inside the system, and how to use the course.
+
+**Foundation units go into `units` but not into `unitOrder` or `drills`.** This is the load
+bearing decision in `js/content.js`. `unitOrder` is what `courseProgress` walks and `drills` is
+what the scheduler draws from. A foundation unit has no drills by design, so it can never be
+marked done; counted among the rest it would sit in "units done" as a remainder that never
+clears, for the life of the course. Keeping it in `units` is what lets `#/unit/<id>` resolve it.
+
+**The course map gives the foundation a plainer row.** `unitRow` prints a progress bar, an
+anchor count and a due count. On a unit with no anchors that reads as something broken rather
+than as something finished, so `foundationRow` prints a title and whether it has been read.
+It also carries its own link testid, `map-foundation-link`, rather than reusing
+`map-unit-link`: the two rows look alike and mean different things, and a test reaching for the
+first unit on the map wants a tier unit. One navigation spec was already doing exactly that.
+
+**The prefix ladder moved to its permanent home.** It sat on `length` because the foundation
+unit did not exist. It is now `prefixes.explore-ladder`, which is where it belongs, since the
+decimal ladder is what that whole unit is about. All five explorations stay claimed and the
+check at `tools/validate-content.mjs` that decides the section 14 criterion still passes.
+
+**The syllabus and the glossary are painted from the content, never listed by hand.** The
+syllabus reads tiers, units, objectives and time estimates out of the loaded content, so a unit
+added to the manifest appears on it without anybody remembering. The glossary gathers an
+optional `glossary` array from each unit file, deduplicates by term, and names every unit that
+introduces one. A term defined twice keeps the first definition and lists both units, which is
+better than showing whichever file happened to load last.
+
+**Neither goes in the nav.** The nav carries four items and BUILD.md section 10 is explicit that
+crowding was the persistent problem across design iterations, especially at 402px. Both are
+reached from the course map, where they belong in any case: one lists what the course covers and
+the other defines the terms it uses.
+
+**The glossary is the screen a conversion table would try to appear on.** It is the one place in
+the product where writing an equivalent would feel like a service to the reader. The module says
+so in its own header and `tests/foundation.spec.js` scans the rendered list for imperial tokens,
+so the rule is enforced rather than remembered.
+
+**Two false positives from the imperial rule, both the same trap.** `in\.` fires on any
+sentence ending in the word "in", and on "Opt-in." at the start of a sentence. Both were prose
+about the metric system with no imperial content whatsoever. The rule is right to be blunt here
+and the fix is to rewrite the sentence, which is what happened. Worth knowing before writing
+seventeen more units: never end a sentence with the word "in".
+
+**Banned vocabulary shapes the prose more than expected.** "order" is banned in user-facing
+copy, which rules out "order of magnitude" and "in order to" throughout the teaching content.
+"Factor of ten" and "step of the ladder" carry the first, and the second is always removable.
+
+## Known gap at this stage
+
+**The teaching visuals do not exist.** BUILD.md step 9 asks for one inline SVG per `explain`
+segment, built against the tokens. This build's step 9 was the service worker and the visuals
+were never built. Every `explain` segment in every unit carries a `visual` name and a
+`visualSpec` describing what the drawing must convey, and `tools/validate-content.mjs` enforces
+the presence of the name, but nothing renders them and there is no `js/visuals/` directory. The
+section 14 criterion that every unit has two `explain` segments each with its own visual is
+therefore not met. The specs are written and complete; the renderer and roughly eighty five
+drawings are their own step. Recorded here rather than quietly left, because a `visual` field
+that resolves to nothing is invisible until somebody looks for the picture.
+
+
 ## Proposed, not built
 
 **One shared value formatter.** `estimator.js`, `estimate-control.js` and `js/ranges.js` each
@@ -557,10 +651,6 @@ answering before the other seventeen units exist.
 **The five interactive explorations now have a home on the unit page.** Built at step 8; the
 section above records how and why.
 
-
-**The prefix ladder belongs to the foundation sequence.** It sits on `length` because the
-foundation unit does not exist yet, and mm to km is its clearest case in any event. When the
-foundation sequence arrives, moving it is a change to two content files and nothing else.
 
 **The scale traveller draws from its own object list rather than from the course.** Every unit's
 anchors could feed it, which would mean the drawing grew as the course did. It was left alone

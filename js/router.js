@@ -34,6 +34,8 @@ const ROUTES = [
   { name: 'session', segments: ['session'] },
   { name: 'rail', segments: ['rail'] },
   { name: 'unit', segments: ['unit', ':unitId'] },
+  { name: 'syllabus', segments: ['syllabus'] },
+  { name: 'glossary', segments: ['glossary'] },
   { name: 'transfer', segments: ['transfer'] },
   { name: 'settings', segments: ['settings'] },
 ];

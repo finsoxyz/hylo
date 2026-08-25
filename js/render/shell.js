@@ -24,7 +24,7 @@ const NAV = [
 
 /* Which nav link reads as current for a route that is not itself in the nav.
  * A unit page is reached from the map and belongs to it. */
-const NAV_PARENT = { unit: 'rail' };
+const NAV_PARENT = { unit: 'rail', syllabus: 'rail', glossary: 'rail' };
 
 /* Fallback titles, used for the announcement when a screen paints no heading.
  * A screen that has one is announced by its own words instead. */
@@ -33,6 +33,8 @@ const TITLES = {
   session: 'Session',
   rail: 'Course map',
   unit: 'Unit',
+  syllabus: 'Syllabus',
+  glossary: 'Glossary',
   transfer: 'Transfer',
   settings: 'Settings',
   'not-found': 'That screen does not exist',

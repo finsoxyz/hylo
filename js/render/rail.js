@@ -72,6 +72,34 @@ function unitRow(unit, state, now) {
   return row;
 }
 
+/* The foundation sequence gets a plainer row than a tier unit does. It carries
+ * no anchors and no drills by design, so `unitRow` would print "0 of 0 anchors
+ * met" and a progress bar that can never move, which reads as something broken
+ * rather than as something finished. BUILD.md section 6: read once, no
+ * scheduling. */
+function foundationRow(unit, state) {
+  const seen = new Set(state.units?.[unit.id]?.lessonsSeen ?? []);
+  const teaching = unit.lessons.filter((lesson) => lesson.teaching);
+  const read = teaching.filter((lesson) => seen.has(lesson.id)).length;
+
+  const row = el('article', 'map-unit');
+  row.dataset.testid = 'map-foundation-unit';
+  row.dataset.unit = unit.id;
+
+  const head = el('div', 'map-unit__head');
+  const title = el('h3', 'map-unit__title');
+  /* A testid of its own rather than "map-unit-link". The two rows look alike
+   * and mean different things: a tier unit has anchors, drills and a status,
+   * and a foundation unit has none of them. A test reaching for the first unit
+   * on the map wants a tier unit. */
+  title.append(link(unit.title ?? unit.id, toHash('unit', { unitId: unit.id }), { testid: 'map-foundation-link' }));
+  head.append(title);
+  head.append(el('p', 'map-unit__status', read === 0 ? 'not read yet' : read >= teaching.length ? 'read' : 'part read'));
+  row.append(head);
+
+  return row;
+}
+
 /** Paint the course map into `mount`. */
 export function mountRail({ mount, content, store, clock = () => new Date() }) {
   const now = clock();
@@ -88,7 +116,42 @@ export function mountRail({ mount, content, store, clock = () => new Date() }) {
     'Every tier, every unit, and every anchor the course teaches. A unit is marked done when its recent drills settle inside the tolerance and three separate sessions are represented, and from that point it stops offering corrections.',
   ));
 
+  /* The syllabus and the glossary live here rather than in the nav. BUILD.md
+   * section 10 is explicit that crowding was the persistent problem, and the
+   * nav already carries four items at 402px. Both belong to the course map in
+   * any event: one lists what the course covers, the other defines the terms
+   * it uses. */
+  const references = el('p', 'action-note');
+  references.append(link('Syllabus', toHash('syllabus'), { className: 'link', testid: 'rail-syllabus' }));
+  references.append(el('span', '', ' and '));
+  references.append(link('glossary', toHash('glossary'), { className: 'link', testid: 'rail-glossary' }));
+  references.append(el('span', '', '.'));
+  head.append(references);
+
   const nodes = [head];
+
+  const foundation = (content.foundation ?? [])
+    .map((unitId) => content.units.get(unitId))
+    .filter(Boolean);
+
+  if (foundation.length > 0) {
+    const section = el('section', 'map-tier');
+    section.dataset.testid = 'map-foundation';
+    section.dataset.tier = 'foundation';
+
+    const foundationHead = el('div', 'map-tier__head');
+    foundationHead.append(el('h2', 'map-tier__title', 'Foundation'));
+    foundationHead.append(el('p', 'map-tier__status', 'read once, not scheduled'));
+    section.append(foundationHead);
+    section.append(el(
+      'p',
+      'prose',
+      'What the base units are, how the prefixes work as one decimal ladder, and how to use this course. Nothing here is drilled or reviewed. Read it before the tiers below, or come back to it whenever a term stops making sense.',
+    ));
+
+    for (const unit of foundation) section.append(foundationRow(unit, state));
+    nodes.push(section);
+  }
 
   for (const tier of content.tiers) {
     const section = el('section', 'map-tier');
