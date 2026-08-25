@@ -516,3 +516,219 @@
     margin-top: auto;
   }
 }
+
+/* ---- The transfer screen ----
+ *
+ * BUILD.md sections 5 and 11. Reading and deciding rather than answering, so
+ * the surfaces here are plain panels rather than the raised task surface. The
+ * card shadow belongs to the drill and to nothing else.
+ */
+
+.transfer-head {
+  gap: var(--space-12);
+}
+
+.transfer-title {
+  font-family: var(--font-display);
+  font-size: var(--t-headline-size);
+  font-weight: var(--t-headline-weight);
+  line-height: var(--t-headline-line);
+  letter-spacing: var(--t-headline-track);
+  color: var(--ink);
+}
+
+.transfer-back a {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  color: var(--accent);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  background: var(--surface);
+  border: var(--border-hairline) solid var(--hairline);
+  border-radius: var(--radius);
+  padding: var(--card-pad-top) var(--card-pad-side) var(--card-pad-bottom);
+}
+
+.panel__title {
+  font-family: var(--font-display);
+  font-size: var(--t-question-size);
+  font-weight: var(--t-question-weight);
+  line-height: var(--t-question-line);
+  color: var(--ink);
+}
+
+.panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  padding-top: var(--space-4);
+}
+
+/* The note under an action. Plain and factual, never an apology, and the two
+ * loud tones are carried by weight and colour rather than by an icon. */
+.panel__note:empty {
+  display: none;
+}
+
+.panel__note {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  color: var(--muted);
+}
+
+.panel__note[data-tone='warn'],
+.panel__note[data-tone='error'] {
+  color: var(--ink);
+  border-left: var(--border-reference) solid var(--accent);
+  padding-left: var(--space-10);
+}
+
+/* ---- The saved state summary ---- */
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: var(--space-6) var(--space-16);
+  margin: 0;
+}
+
+.summary dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  color: var(--label);
+}
+
+.summary dd {
+  margin: 0;
+  font-size: var(--t-reference-size);
+  line-height: var(--t-reference-line);
+  text-align: right;
+}
+
+/* ---- The merge comparison ---- */
+
+/* A display rule beats the `hidden` attribute, so anything given a display
+ * here has to say what hidden means as well. */
+[hidden] {
+  display: none !important;
+}
+
+.compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  border-top: var(--border-hairline) solid var(--rule);
+  padding-top: var(--space-16);
+  margin-top: var(--space-4);
+}
+
+/* Four columns of counts do not fit at 402px, so the table scrolls inside its
+ * own box and the page never scrolls sideways. */
+.compare__table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* The caption sits inside the scrolling box, so it is pinned to the left edge
+ * rather than sliding away from the counts it names. */
+.compare__table caption {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  padding-bottom: var(--space-10);
+  width: max-content;
+}
+
+.compare__table th,
+.compare__table td {
+  padding: var(--row-pad-y) var(--space-12);
+  border-bottom: var(--border-hairline) solid var(--hairline);
+  white-space: nowrap;
+}
+
+.compare__table thead th,
+.compare__table tbody th {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  font-weight: var(--t-row-weight);
+  line-height: var(--t-row-line);
+  color: var(--label);
+  text-align: left;
+}
+
+.compare__table td {
+  font-size: var(--t-reference-size);
+  line-height: var(--t-reference-line);
+  text-align: right;
+}
+
+/* ---- The restore code ---- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.code-box {
+  width: 100%;
+  resize: vertical;
+  padding: var(--space-12);
+  background: var(--ground);
+  color: var(--ink);
+  border: var(--border-hairline) solid var(--rule);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  overflow-wrap: anywhere;
+}
+
+.code-box::placeholder {
+  color: var(--muted);
+}
+
+/* A file input cannot be styled, so the real one is hidden and its label
+ * carries the button. The label stays a label, so a click and the keyboard
+ * both reach the input underneath. */
+.file-button {
+  position: relative;
+  cursor: pointer;
+}
+
+.file-button:focus-within {
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
+
+.status-line {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  color: var(--muted);
+  min-height: 1.5em;
+}
+
+@media (min-width: 900px) {
+  .panel {
+    gap: var(--space-16);
+  }
+
+  .summary {
+    grid-template-columns: minmax(0, 220px) max-content;
+    justify-content: start;
+  }
+
+  .summary dd {
+    text-align: left;
+  }
+}

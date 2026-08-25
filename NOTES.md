@@ -115,6 +115,72 @@ while the preview pane is not compositing, so a marker measured immediately afte
 read as though it never moved. `document.getAnimations().forEach((a) => a.finish())` before
 measuring gives the settled position.
 
+## Step 3: store.js and the state schema
+
+**Two fields beyond the section 5 sketch.** `lastExportedAt` and `exportPromptDismissedAt`.
+BUILD.md section 5 asks for an export offer every 14 days of active use, dismissible, and the
+sketch carries nowhere to record either fact. They sit at the top level rather than in
+`settings`, because `settings` holds what the learner chose and these two are bookkeeping.
+`shouldOfferExport` is written and tested; the banner that surfaces it belongs to the Today
+screen at step 7.
+
+**Nothing is written unless something changed.** The store keeps a dirty flag and `flush`
+returns early when it is clear. Found by the round trip test rather than by reading: the
+`pagehide` flush was writing on every page the learner merely opened, which creates the key on
+a first visit before any answer has been given, and is exactly the "never write on a read" rule
+in section 5. It also meant a reload wrote the previous page's state over anything seeded
+underneath it.
+
+**Merging never removes progress and never turns an imperial reveal back on.** Sticky flags
+merge with a logical or, counts with a maximum, `doneAt` takes the earlier date and `dueAt` the
+later. The second half of that rule is a product rule, not a nicety: if importing an old backup
+could reset `imperialShown` to false, section 3 rule 2 would be defeated by a file, and the
+learner could bring a reveal back for an anchor that has already had its one.
+
+**Two things are taken whole from one side rather than combined.** A unit's `rollingAccuracy`,
+because two devices hold two genuine runs of drills and splicing them invents a history that
+never happened. An anchor's `ease` and `intervalDays`, because they are two halves of one SM-2
+position and mixing them produces a schedule neither device ever computed. The side further
+along wins in both cases.
+
+**A state with nothing in it contributes no settings.** The first rule written was "the device
+used more recently keeps its settings", and it got the main case backwards: importing onto a new
+phone means the empty state on that phone is the more recent one, so the daily target and the
+reduced motion choice were dropped at the moment the learner was carrying them across. Recency
+now decides only when both sides record real work.
+
+**A newer state is refused, not downgraded.** A file written by a later version may carry fields
+this build would drop on its next write, and the learner has no second copy. The unreadable
+value is kept at `gradation.state.v1.recovered` rather than overwritten, for the same reason.
+
+**The restore code goes through TextEncoder.** `btoa` throws above U+00FF, and a field task note
+is free text the learner typed, so it can hold an accent or an emoji. The test seeds both.
+
+**The storage adapter is the server seam.** `localStorage` when the probe write succeeds, an
+in memory Map when it throws, which is private browsing and some `file://` cases. Section 5 asks
+for a schema that drops onto a server backed store with no rewrite; that store is a third
+adapter, and nothing above `store.js` changes.
+
+**Transfer is its own page for now.** `transfer.html` rather than a section inside `index.html`,
+so the step 2 drill surface is untouched and the panel becomes a route at step 7 without
+changing. It deliberately does not create `js/render/session.js`, which is the file the smoke
+tests gate on.
+
+**`[hidden]` needed a rule of its own.** `.compare` sets `display: flex`, which beats the
+`hidden` attribute, so the merge and replace buttons stayed on screen after a refused import.
+Caught by the test, not by looking. `[hidden] { display: none !important }` now sits above the
+component rules.
+
+**Three files outside step 3 changed, all agreed with the repository owner first.**
+`css/components.css` gained the transfer panel rules, since BUILD.md section 4 names three CSS
+files and a fourth would deviate from the tree. `index.html` gained one link to the panel.
+`tools/check.mjs` no longer gates the whole Playwright run on `js/render/session.js`: every spec
+file gates itself and prints its own reason, so a spec covering a built part of the site is no
+longer held back by one covering a part that does not exist yet. The step is renamed from
+`smoke` to `tests` in the summary. `tests/smoke.spec.js` and its `SEL` contract were not
+touched.
+
 ## Proposed, not built
+
 
 Nothing yet.

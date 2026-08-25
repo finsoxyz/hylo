@@ -18,25 +18,27 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const INDEX = fileURLToPath(new URL('../index.html', import.meta.url));
 const PLAYWRIGHT = fileURLToPath(new URL('../node_modules/@playwright/test/package.json', import.meta.url));
-// The smoke tests walk the session flow, which arrives at build step 6.
-const SESSION = fileURLToPath(new URL('../js/render/session.js', import.meta.url));
 
 const passthrough = process.argv.slice(2);
 
-/** Why the smoke tests cannot run yet, or null when they can. */
-function smokeBlocker() {
+/** Why the browser tests cannot run yet, or null when they can. */
+function testsBlocker() {
   if (!existsSync(PLAYWRIGHT)) return 'Playwright is not installed. Run npm install, then npx playwright install chromium';
   if (!existsSync(INDEX)) return 'index.html does not exist yet';
-  if (!existsSync(SESSION)) return 'the session flow does not exist yet (build step 6)';
   return null;
 }
 
 const steps = [
   { name: 'content', command: process.execPath, args: ['tools/validate-content.mjs', ...passthrough] },
   { name: 'rules', command: process.execPath, args: ['tools/lint-rules.mjs'] },
+  // Every spec file under tests/ gates itself on the part of the site it
+  // walks, and prints the reason when it skips. So this step runs as soon as
+  // there is a page to load, and a spec covering a built part of the site is
+  // not held back by a spec covering a part that does not exist yet.
+  //
   // npx is a shell script on Windows, so this one step needs a shell. The node
   // steps must not use one: the interpreter path contains a space.
-  { name: 'smoke', command: 'npx', args: ['playwright', 'test'], shell: true, blocker: smokeBlocker },
+  { name: 'tests', command: 'npx', args: ['playwright', 'test'], shell: true, blocker: testsBlocker },
 ];
 
 const results = [];
