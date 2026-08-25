@@ -30,9 +30,75 @@
         <p class="panel__note" data-storage-note></p>
       </section>
 
+      <section class="panel" aria-labelledby="practice-heading">
+        <p class="section-label">Practice record</p>
+        <h2 class="panel__title" id="practice-heading">Days you practised</h2>
+        <p class="prose">
+          The course writes a day here every time you finish a block. Add a day it never saw, such
+          as practice away from the screen, or correct one it got wrong because the tab sat open.
+          Nothing here pushes you to keep a run going, and a day left out costs you nothing.
+        </p>
+
+        <div class="record" data-record hidden>
+          <table class="record__table">
+            <caption class="section-label">What is recorded</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">Minutes</th>
+                <th scope="col">Drills</th>
+                <th scope="col">Mean miss</th>
+              </tr>
+            </thead>
+            <tbody data-testid="session-rows"></tbody>
+          </table>
+        </div>
+        <p class="panel__note" data-record-empty></p>
+
+        <div class="record__form">
+          <label class="field">
+            <span class="section-label">Day</span>
+            <input type="date" class="input" data-testid="session-date" />
+          </label>
+          <label class="field">
+            <span class="section-label">Minutes</span>
+            <input type="number" min="0" max="600" step="1" inputmode="numeric" class="input" data-testid="session-minutes" />
+          </label>
+          <label class="field">
+            <span class="section-label">Drills</span>
+            <input type="number" min="0" max="500" step="1" inputmode="numeric" class="input" data-testid="session-drills" />
+          </label>
+        </div>
+        <div class="panel__actions">
+          <button type="button" class="button button--secondary" data-testid="save-session">Save this day</button>
+          <button type="button" class="button button--secondary" data-testid="remove-session" disabled>Take this day out</button>
+        </div>
+        <p class="panel__note" data-record-note></p>
+      </section>
+
+      <section class="panel" aria-labelledby="field-heading" data-field-panel hidden>
+        <p class="section-label">Out in the world</p>
+        <h2 class="panel__title" id="field-heading">Field tasks</h2>
+        <p class="prose">
+          A field task is done away from the screen and reported back here, in your own words. Write
+          what you actually measured rather than what you expected. The course stops offering a task
+          once you have reported it.
+        </p>
+        <div class="tasks" data-testid="field-tasks"></div>
+        <p class="panel__note" data-field-note></p>
+      </section>
+
       <section class="panel" aria-labelledby="export-heading">
         <p class="section-label">Export</p>
         <h2 class="panel__title" id="export-heading">Save a file</h2>
+
+        <div class="offer" data-testid="export-offer" hidden>
+          <p class="offer__line" data-offer-line></p>
+          <div class="panel__actions">
+            <button type="button" class="button button--secondary" data-testid="dismiss-export-offer">Not now</button>
+          </div>
+        </div>
+
         <p class="prose">
           Writes everything above to a JSON file named with today's date. Keep it somewhere that is
           backed up. It is plain text, so you can open it and read it.
@@ -123,6 +189,18 @@
           <button type="button" class="button button--secondary" data-testid="reset-state">Clear this device</button>
         </div>
         <p class="panel__note" data-reset-note></p>
+
+        <p class="prose">
+          A session left part way through is held separately, so it can be thrown away on its own. The
+          answers you already gave stay: they were saved as you gave them. Only your place in that
+          session goes.
+        </p>
+        <div class="panel__actions">
+          <button type="button" class="button button--secondary" data-testid="discard-session" disabled>
+            Throw away the unfinished session
+          </button>
+        </div>
+        <p class="panel__note" data-discard-note></p>
       </section>
 
       <p class="status-line" role="status" aria-live="polite" data-status></p>

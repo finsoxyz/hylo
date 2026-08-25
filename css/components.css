@@ -671,6 +671,142 @@
   text-align: right;
 }
 
+/* ---- The practice record ---- *
+ *
+ * The same table treatment as the merge comparison, because it is the same
+ * job: rows of measured counts read across. Every figure is monospace, per
+ * BUILD.md section 10.
+ */
+
+.record__table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.record__table caption {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  padding-bottom: var(--space-10);
+  width: max-content;
+}
+
+.record__table th,
+.record__table td {
+  padding: var(--row-pad-y) var(--space-12);
+  border-bottom: var(--border-hairline) solid var(--hairline);
+  white-space: nowrap;
+}
+
+.record__table thead th,
+.record__table tbody th {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  font-weight: var(--t-row-weight);
+  line-height: var(--t-row-line);
+  color: var(--label);
+  text-align: left;
+}
+
+.record__table td {
+  font-size: var(--t-reference-size);
+  line-height: var(--t-reference-line);
+  text-align: right;
+}
+
+
+/* One field per line at 402px. Three number boxes across is the crowding
+ * BUILD.md section 10 warns about, and the day picker is the widest of them. */
+.record__form {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-10) var(--space-12);
+  background: var(--ground);
+  color: var(--ink);
+  border: var(--border-hairline) solid var(--rule);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+}
+
+/* ---- Field tasks ---- */
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.task-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  border-top: var(--border-hairline) solid var(--rule);
+  padding-top: var(--space-16);
+}
+
+.task-row:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.task-row__title {
+  font-size: var(--t-body-size);
+  line-height: var(--t-body-line);
+  color: var(--ink);
+}
+
+.task-row__state {
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  color: var(--muted);
+}
+
+.note-box {
+  width: 100%;
+  resize: vertical;
+  padding: var(--space-12);
+  background: var(--ground);
+  color: var(--ink);
+  border: var(--border-hairline) solid var(--rule);
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: var(--t-body-size);
+  line-height: var(--t-body-line);
+}
+
+.note-box::placeholder {
+  color: var(--muted);
+}
+
+/* ---- The export offer ----
+ *
+ * BUILD.md section 5 asks for this every fortnight, dismissible and never
+ * modal on launch. So it is a line inside the panel it is about, marked by
+ * the same accent rule the loud notes use and by nothing else.
+ */
+
+.offer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  border-left: var(--border-reference) solid var(--accent);
+  padding-left: var(--space-12);
+}
+
+.offer__line {
+  font-size: var(--t-body-size);
+  line-height: var(--t-body-line);
+  color: var(--ink);
+}
+
 /* ---- The restore code ---- */
 
 .field {
@@ -730,6 +866,13 @@
 
   .summary dd {
     text-align: left;
+  }
+
+  /* Three boxes fit across once there is room for them, and the day picker
+   * takes the extra width because it is the one holding a real value. */
+  .record__form {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
   }
 }
 

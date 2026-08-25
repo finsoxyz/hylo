@@ -168,12 +168,31 @@ function mergeUnit(mine, theirs) {
    * advanced side wins, and a longer window breaks a tie. */
   const mineRoll = Array.isArray(mine.rollingAccuracy) ? mine.rollingAccuracy : [];
   const theirsRoll = Array.isArray(theirs.rollingAccuracy) ? theirs.rollingAccuracy : [];
-  let rolling;
+  let windowSide;
   if (rankTheirs !== rankMine) {
-    rolling = ahead === theirs ? theirsRoll : mineRoll;
+    windowSide = ahead === theirs ? theirs : mine;
   } else {
-    rolling = theirsRoll.length > mineRoll.length ? theirsRoll : mineRoll;
+    windowSide = theirsRoll.length > mineRoll.length ? theirs : mine;
   }
+
+  /* `rollingSessions` is the dates those same scores were given on, so it has
+   * to come from the side the scores came from. Taken separately, a merge
+   * where one device wins the scores and the other wins the dates leaves
+   * `isUnitDone` counting sessions that never produced any of those drills,
+   * which is the "three separate sessions" rule in BUILD.md section 7 answered
+   * from a history that did not happen. */
+  const rolling = Array.isArray(windowSide.rollingAccuracy) ? windowSide.rollingAccuracy : [];
+  const rollingSessions = Array.isArray(windowSide.rollingSessions) ? windowSide.rollingSessions : [];
+
+  /* Reading is one way and has no order to preserve, so the two lists join
+   * rather than one of them winning. A lesson read on either device has been
+   * read, and showing it again as new ground would be the merge undoing it. */
+  const lessonsSeen = [
+    ...new Set([
+      ...(Array.isArray(mine.lessonsSeen) ? mine.lessonsSeen : []),
+      ...(Array.isArray(theirs.lessonsSeen) ? theirs.lessonsSeen : []),
+    ]),
+  ];
 
   return {
     ...mine,
@@ -183,6 +202,8 @@ function mergeUnit(mine, theirs) {
     doneAt: earlierOf(mine.doneAt, theirs.doneAt),
     imperialRevealsUsed: maxNumber(mine.imperialRevealsUsed, theirs.imperialRevealsUsed),
     rollingAccuracy: [...rolling],
+    rollingSessions: [...rollingSessions],
+    lessonsSeen,
   };
 }
 
@@ -203,6 +224,10 @@ function mergeAnchor(mine, theirs) {
     ease: ahead.ease,
     intervalDays: ahead.intervalDays,
     dueAt: laterOf(mine.dueAt, theirs.dueAt),
+    /* The scheduler falls back to the least recently tested anchors when
+     * nothing is due, so the later of the two dates is the true one: the
+     * anchor really was seen then, on one device or the other. */
+    lastTestedAt: laterOf(mine.lastTestedAt, theirs.lastTestedAt),
     reps: maxNumber(mine.reps, theirs.reps),
     lapses: maxNumber(mine.lapses, theirs.lapses),
     /* Sticky. BUILD.md section 3, rule 2: at most once per anchor, ever. */
@@ -306,6 +331,15 @@ export function mergeStates(mine, theirs) {
     fieldTasks: mergeByKey(mine.fieldTasks, theirs.fieldTasks, mergeFieldTask),
     lastExportedAt: laterOf(mine.lastExportedAt, theirs.lastExportedAt),
     exportPromptDismissedAt: laterOf(mine.exportPromptDismissedAt, theirs.exportPromptDismissedAt),
+    /* A session in progress belongs to the device that was running it, and it
+     * is the one thing here a merge keeps from this side unconditionally.
+     * The incoming cursor points into an item list the other device built, so
+     * resuming it here would put the learner part way through a session that
+     * was never theirs. Nothing is lost by dropping it: every answer given
+     * was written to `units` and `anchors` at the time, and those are merged
+     * above. A replace does take the incoming one, which is right, because a
+     * replace is the learner saying this device is now that device. */
+    activeSession: mine.activeSession ?? null,
   };
 }
 

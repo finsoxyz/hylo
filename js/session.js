@@ -56,6 +56,163 @@ function midSentence(label) {
   return text[0].toLowerCase() + text.slice(1);
 }
 
+/* ------------------------------------------------------------------------ */
+/* The practice record                                                       */
+/* ------------------------------------------------------------------------ */
+
+/* One row per date, always. BUILD.md section 5 writes `sessions` as a list of
+ * days, and the merge in js/transfer.js keys it by date, so a second row for a
+ * date the list already holds is a row that a later merge will quietly discard.
+ * Two blocks in one afternoon are one day of practice, and this is where that
+ * is decided rather than in each caller.
+ *
+ * Everything below takes a state and changes it in place. The store's `update`
+ * hands out the live state and writes what comes back, so these are what both
+ * the close of a session and the transfer screen call. Neither touches storage
+ * itself. */
+
+function sessionIndex(state, date) {
+  if (!Array.isArray(state.sessions)) state.sessions = [];
+  return state.sessions.findIndex((row) => row?.date === date);
+}
+
+function sortSessions(state) {
+  state.sessions.sort((a, b) => String(a?.date).localeCompare(String(b?.date)));
+}
+
+function countOf(value) {
+  const number = Number(value);
+  return Number.isFinite(number) && number > 0 ? number : 0;
+}
+
+/* A mean miss over no drills is not a small miss, it is no reading at all, so
+ * it is held as null rather than as a number the summary would then average. */
+function meanOf(row) {
+  /* Read as a number rather than coerced: `Number(null)` is 0, which would
+   * turn a day carrying no accuracy figure into a day of perfect answers. */
+  const mean = row?.meanError;
+  return countOf(row?.drills) > 0 && typeof mean === 'number' && Number.isFinite(mean) ? mean : null;
+}
+
+/** The mean miss over two runs of drills, weighted by how many each holds. */
+function combinedMeanError(a, b) {
+  const aMean = meanOf(a);
+  const bMean = meanOf(b);
+  if (aMean === null) return bMean;
+  if (bMean === null) return aMean;
+  return (aMean * countOf(a.drills) + bMean * countOf(b.drills)) / (countOf(a.drills) + countOf(b.drills));
+}
+
+/**
+ * Add a run of practice to the day it happened on.
+ * Minutes and drills add, and the mean miss is recombined across both runs
+ * rather than the second one overwriting the first. This is what the close of
+ * a session calls, and it is why a second block on the same day shows up as a
+ * longer day rather than as a second day.
+ */
+export function recordSession(state, { date, minutes = 0, drills = 0, meanError = null } = {}) {
+  if (typeof date !== 'string' || date === '') throw new Error('a day of practice needs a date');
+
+  const incoming = { date, minutes: countOf(minutes), drills: countOf(drills), meanError };
+  const at = sessionIndex(state, date);
+
+  if (at === -1) {
+    const row = { ...incoming, meanError: meanOf(incoming) };
+    state.sessions.push(row);
+    sortSessions(state);
+    return row;
+  }
+
+  const existing = state.sessions[at];
+  state.sessions[at] = {
+    ...existing,
+    date,
+    minutes: countOf(existing.minutes) + incoming.minutes,
+    drills: countOf(existing.drills) + incoming.drills,
+    meanError: combinedMeanError(existing, incoming),
+  };
+  return state.sessions[at];
+}
+
+/**
+ * Say what a day held, replacing whatever was recorded for it.
+ * The learner's own figure for a day, from the transfer screen: practice away
+ * from the course, or a correction to a day the course got wrong because the
+ * tab sat open. Unlike `recordSession` this does not add to what is there,
+ * because a correction that added to the figure it was correcting would be
+ * impossible to use.
+ */
+export function setSession(state, { date, minutes = 0, drills = 0, meanError = null } = {}) {
+  if (typeof date !== 'string' || date === '') throw new Error('a day of practice needs a date');
+
+  const typed = { date, minutes: countOf(minutes), drills: countOf(drills), meanError };
+  const row = { ...typed, meanError: meanOf(typed) };
+  const at = sessionIndex(state, date);
+  if (at === -1) {
+    state.sessions.push(row);
+    sortSessions(state);
+  } else {
+    state.sessions[at] = row;
+  }
+  return row;
+}
+
+/** Take a day out of the record. */
+export function removeSession(state, date) {
+  const at = sessionIndex(state, date);
+  if (at === -1) return false;
+  state.sessions.splice(at, 1);
+  return true;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Field tasks                                                               */
+/* ------------------------------------------------------------------------ */
+
+/**
+ * Report back on a field task.
+ * BUILD.md section 6: a field task is performed away from the screen and
+ * self-reported on return, so this is the only way `fieldTasks` is ever
+ * written. Reporting again changes the note and leaves the date alone, because
+ * the day it was done is the day it was done.
+ */
+export function recordFieldTask(state, lessonId, note = '') {
+  if (typeof lessonId !== 'string' || lessonId === '') throw new Error('a field task needs an id');
+  if (!state.fieldTasks || typeof state.fieldTasks !== 'object') state.fieldTasks = {};
+
+  const existing = state.fieldTasks[lessonId];
+  const completedAt = typeof existing?.completedAt === 'string' ? existing.completedAt : new Date().toISOString();
+  state.fieldTasks[lessonId] = { completedAt, note: String(note) };
+  return state.fieldTasks[lessonId];
+}
+
+/** Forget a report, so the task is offered again. */
+export function forgetFieldTask(state, lessonId) {
+  if (!state.fieldTasks?.[lessonId]) return false;
+  delete state.fieldTasks[lessonId];
+  return true;
+}
+
+/* ------------------------------------------------------------------------ */
+/* The session in progress                                                   */
+/* ------------------------------------------------------------------------ */
+
+/** Whether a session was left part way through. */
+export function hasActiveSession(state) {
+  return Array.isArray(state?.[ACTIVE_KEY]?.stepIds) && state[ACTIVE_KEY].stepIds.length > 0;
+}
+
+/**
+ * Throw away the session in progress.
+ * The answers already given stay: they were written to `units` and `anchors`
+ * when they were given, and only the position is held here.
+ */
+export function discardActiveSession(state) {
+  const had = hasActiveSession(state);
+  state[ACTIVE_KEY] = null;
+  return had;
+}
+
 function unitRecord(state, unitId) {
   const existing = state.units[unitId];
   if (existing) return existing;
@@ -350,9 +507,12 @@ export function createSession({ content, store, clock = () => new Date(), blockS
         const meanError = scores.length === 0
           ? null
           : scores.reduce((sum, value) => sum + value, 0) / scores.length;
-        current.sessions.push({ date: dayOf(now), minutes, drills: scores.length, meanError });
+        /* Folded into the day rather than pushed as a second row. Two blocks
+         * in one afternoon are one day of practice, and a second row for a
+         * date the list already holds is one a later merge would discard. */
+        recordSession(current, { date: dayOf(now), minutes, drills: scores.length, meanError });
 
-        current[ACTIVE_KEY] = null;
+        discardActiveSession(current);
       });
       store.flush();
 

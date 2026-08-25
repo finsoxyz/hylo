@@ -346,15 +346,94 @@ everywhere. The fix is a single value formatter shared by all three, which means
 version, which is an invitation to skip the part of the screen the whole deferral rule exists
 to produce.
 
+## Step 7: the transfer panel against the live state
+
+**The panel was already wired to `store.js`; what it was not wired to was the session.** Export,
+import, the restore code and the reset all shipped at step 3 and needed nothing. Steps 5 and 6
+then added state the panel had never seen: a top level `activeSession`, and `rollingSessions`,
+`lessonsSeen` and `lastTestedAt` inside records that already existed. That is where the work of
+this step was.
+
+**A merge was quietly desynchronising the calibration window, and it was found by reading.**
+`mergeUnit` picks `rollingAccuracy` from the side further along, deliberately, and
+`rollingSessions` was arriving through the `...theirs` spread underneath it. They are parallel
+arrays over the same twelve drills, so a merge where one device won the scores and the other won
+the dates left `isUnitDone` answering "three separate sessions" from a history that never
+happened. Both now come from one side. `lessonsSeen` joins instead, because reading is one way
+and has no order to keep, and `lastTestedAt` takes the later date, matching `dueAt`.
+
+**A merge keeps this device's unfinished session and a replace takes the incoming one.** The
+incoming cursor points into an item list the other device built, so resuming it here would put
+the learner part way through a session that was never theirs. Nothing is lost by dropping it:
+every answer already given was written to `units` and `anchors` at the time, and those merge.
+A replace is the learner saying this device is now that device, so there it comes across whole.
+The import note says which before the choice is made, since no count on the comparison can show
+it.
+
+**`activeSession` is now in the default state and type checked on the way in.** It was carried
+through `normalise` untouched as an unknown key, which is right for a state this build wrote and
+wrong for a file. `createSession` reads `stepIds` and `cursor` off it, so a hand edited or
+damaged file would have failed somewhere inside the resume rather than at the door. Anything
+that is not a usable plan is dropped with a repair note.
+
+**One row per date, decided in `session.js` rather than in each caller.** `finish()` was pushing
+a row unconditionally, so two blocks in one afternoon wrote two rows for one date, and
+`mergeSessions` keys by date and would have discarded one of them later, taking a block of real
+work with it. `recordSession` folds instead: minutes and drills add and the mean miss is
+recombined weighted by drill count. The manual self report goes through `setSession`, which
+replaces the day outright, because a correction that added itself to the figure it was
+correcting could not be used.
+
+**`Number(null)` is 0, and that turned a day with no accuracy figure into a day of perfect
+answers.** Caught by the test for correcting a day's drill count, not by reading. A mean miss is
+now read as a number rather than coerced into one, and a day with no drills carries `null`.
+
+**The record form opens on a day already filled in.** Two empty boxes saved over a day the course
+wrote would have zeroed it. The form fills from whatever that day says, refuses a save with both
+boxes empty, and keeps the day's mean miss through a change to the minutes and drops it through a
+change to the drill count, since the mean describes the drills it was measured over.
+
+**Taking a day out is an action on the form, not a button on every row.** It was a fifth column
+first, and at 402 it pushed the drills and the mean miss off the edge behind a sideways scroll,
+which is exactly the crowding BUILD.md section 10 warns about. Pinning that column to the right
+was tried and kept only two of the four counts on screen. Removing it puts all three of the
+figures the learner can correct in view and both actions in one place.
+
+**A screen reader label inside a table that scrolls sideways takes the page with it.**
+`.visually-hidden` is absolutely positioned with no offsets, so in a box scrolled to 515px it
+landed past the right edge of the viewport and the whole page scrolled sideways at 402. Worth
+knowing before the next table.
+
+**Field tasks read the course itself, and the panel survives without it.** `loadContent` is the
+one thing on this page that needs content, so a failure is loud in the console with the offending
+file and key and silent on screen: the panel stays hidden and the export, import and reset, which
+are what the learner came for, keep working.
+
+**The store no longer addresses a learner who is not there.** `defaultStorage` warned about a
+browser refusing local storage whenever the probe threw, which in Node is every time the
+verification tooling imports the module, where there is no localStorage by design and nothing has
+gone wrong. Guarded on `document` existing, like the `pagehide` flush above it.
+
+**Five files from earlier steps changed, all agreed with the repository owner first.**
+`js/store.js` and `js/transfer.js` from step 3, `js/session.js` from step 6, `transfer.html` from
+step 3 and `css/components.css` from step 1, which takes the new panel rules because BUILD.md
+section 4 names three CSS files and a fourth would deviate from the tree. `js/render/session.js`,
+`js/estimator.js`, `js/scheduler.js`, `js/ranges.js`, `js/content.js` and `index.html` were not
+touched.
+
+**The step 3 test fixture gained `activeSession: null`.** The round trip compares an export
+against the seed, and the seed was written before the field existed. The fixture was wrong, not
+the check.
+
 ## Proposed, not built
 
 **One shared value formatter.** `estimator.js`, `estimate-control.js` and `js/ranges.js` each
 format a measured value their own way. They agree today because none of them groups digits. A
 single formatter would let large figures read in groups of three everywhere at once.
 
-**Field task self reporting.** The close shows a field task when one is due and has nowhere to
-record the answer, because `fieldTasks` is written by the unit screen, which arrives at step 7.
-Until then a task can be shown repeatedly.
+**Reporting a field task from the close of a session.** The close shows a task when one is due,
+and reporting it is now on the transfer screen rather than in front of the learner at the moment
+they are being asked. It belongs on the unit screen too, which is still to be built.
 
 **A near exact answer reads "0% under".** `scoreEstimate` reports a rounded percentage and a
 direction independently, so 3.98 against 4 prints as a miss of nothing in a direction. Fixing

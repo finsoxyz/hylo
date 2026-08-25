@@ -66,6 +66,11 @@ export function createDefaultState(now = new Date()) {
      * belongs in `settings`, which holds learner chosen preferences. */
     lastExportedAt: null,
     exportPromptDismissedAt: null,
+    /* The session left part way through: its item list, its cursor and the
+     * answers already given. Written by js/session.js, which is where the
+     * shape is described. Named here so that a state arriving from a file
+     * carries a field of the right type rather than whatever was in it. */
+    activeSession: null,
   };
 }
 
@@ -160,7 +165,29 @@ export function normalise(state, now = new Date()) {
     out.exportPromptDismissedAt = null;
   }
 
+  /* A session in progress is resumed by reading `stepIds` and `cursor` off it,
+   * so a file that carries anything else under this key would be read as a
+   * plan and fail somewhere inside the resume rather than here. Anything that
+   * is not a usable plan is dropped, which costs the learner the position in
+   * one unfinished session and nothing else: every answer already given was
+   * written to `units` and `anchors` when it was given. */
+  if (out.activeSession !== null && !isUsablePlan(out.activeSession)) {
+    out.activeSession = null;
+    if (state?.activeSession !== undefined) {
+      repairs.push('carried a session in progress that could not be read, so it was dropped');
+    }
+  }
+
   return { state: out, repairs };
+}
+
+/** Whether an `activeSession` holds enough to put the learner back on an item. */
+function isUsablePlan(plan) {
+  if (!isPlainObject(plan)) return false;
+  if (!Array.isArray(plan.stepIds)) return false;
+  if (!plan.stepIds.every((id) => typeof id === 'string')) return false;
+  if (!Number.isFinite(Number(plan.cursor))) return false;
+  return plan.answers === undefined || isPlainObject(plan.answers);
 }
 
 /* ------------------------------------------------------------------------ */
@@ -375,9 +402,14 @@ export function defaultStorage() {
       removeItem: (name) => globalThis.localStorage.removeItem(name),
     };
   } catch {
-    console.warn(
-      'gradation: this browser is refusing local storage, so progress will not survive a reload. Export it from the transfer screen to keep it.',
-    );
+    /* Addressed to a learner in a browser, so it is not said when there is
+     * neither. The verification tooling imports this module in Node, where
+     * there is no localStorage by design and nothing has gone wrong. */
+    if (typeof document !== 'undefined') {
+      console.warn(
+        'gradation: this browser is refusing local storage, so progress will not survive a reload. Export it from the transfer screen to keep it.',
+      );
+    }
     return memoryStorage();
   }
 }
