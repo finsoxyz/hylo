@@ -22,9 +22,12 @@
         </div>
 
         <div class="task-surface__body">
-          <div class="control-slot">
-            <p class="section-label">Your estimate</p>
-            <p class="control-slot__note">Range and value controls are not built yet.</p>
+          <div class="estimate-mount" data-estimate-mount>
+            <noscript>
+              <p class="estimate-mount__note">
+                The estimate control needs JavaScript. The question and its references read without it.
+              </p>
+            </noscript>
           </div>
 
           <aside class="reference-pair" aria-label="Two references">
@@ -45,9 +48,11 @@
           <button type="button" class="button button--primary" data-testid="submit-estimate" disabled>
             Lock in estimate
           </button>
-          <p class="action-note">Move the dial to lock in an estimate.</p>
+          <p class="action-note" data-action-note>Move the dial to lock in an estimate.</p>
         </div>
       </section>
     </main>
+
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>

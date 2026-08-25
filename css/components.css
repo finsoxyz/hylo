@@ -1,11 +1,10 @@
 /* Components for Gradation.
  *
- * Step 1 covers the drill screen's raised task surface, the bracketing
- * reference pair, and the action row at the base of the surface. The two stage
- * estimate control is step 2; the region it will occupy is reserved here so
- * the proportions of the surface can be judged now.
+ * The drill screen: the raised task surface, the bracketing reference pair,
+ * the two stage estimate control, and the action row at the base of the
+ * surface.
  *
- * docs/DESIGN.md sections 3, 4 and 7.
+ * docs/DESIGN.md sections 3, 4, 5 and 7.
  */
 
 /* ---- The task surface ----
@@ -112,27 +111,274 @@
   max-width: 30ch;
 }
 
-/* ---- The estimate control, reserved ----
+/* ---- The estimate control ----
  *
- * Build step 2 fills this region with the range chips and the value dial.
- * It reserves the height they need so the surface is not re-proportioned when
- * they arrive. */
+ * Range chips, then a value dial with the live reading above its marker.
+ * docs/BUILD.md section 7, docs/DESIGN.md sections 3, 4 and 5.
+ *
+ * The mount holds the height the control needs, so the surface keeps its
+ * proportions while the module boots and if script never runs at all. */
 
-.control-slot {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
+.estimate-mount {
   min-height: 168px;
-  padding: var(--space-16);
-  border: var(--border-hairline) dashed var(--hairline);
-  color: var(--muted);
 }
 
-.control-slot__note {
+.estimate-mount__note {
   font-family: var(--font-mono);
   font-size: var(--t-row-size);
   line-height: var(--t-row-line);
   color: var(--muted);
+}
+
+.estimate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-26);
+}
+
+.estimate__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* Range chips. One selection only, and the whole set stretches to equal width
+ * below the breakpoint. docs/DESIGN.md section 7.
+ *
+ * Two by two at phone widths rather than four across: at 402 a quarter of the
+ * surface is about 67px, and "10 to 100 m" breaks onto a second line inside
+ * the chip. Two columns keep every label on one line and the targets wide. */
+
+.range-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.range-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hit-target);
+  padding: 0 var(--space-8);
+  background: transparent;
+  border: var(--border-hairline) solid var(--hairline);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
+  font-weight: var(--t-chip-weight);
+  line-height: var(--t-chip-line);
+  letter-spacing: var(--t-chip-track);
+  color: var(--muted);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--motion-screen) var(--ease),
+    border-color var(--motion-screen) var(--ease),
+    color var(--motion-screen) var(--ease);
+}
+
+.range-chip:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.range-chip[aria-checked='true'] {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.range-chip:disabled {
+  border-color: var(--hairline);
+  color: var(--muted);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* The dial. */
+
+.dial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+/* The live value, in the monospace face, directly above the marker and
+ * travelling with it. It is nudged back inside the track at both ends so it
+ * never hangs off the surface. */
+
+.dial__readout {
+  position: relative;
+  min-height: calc(var(--t-dial-size) * var(--t-dial-line));
+}
+
+/* The marker and the reading are placed by the module, with a transform in
+ * pixels along the track, so the offset stays at zero and the transform is the
+ * only thing that animates. */
+.dial__readout .value {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  white-space: nowrap;
+  font-size: var(--t-dial-size);
+  font-weight: var(--t-dial-weight);
+  line-height: var(--t-dial-line);
+  letter-spacing: var(--t-dial-track);
+  transition: transform var(--motion-marker) var(--ease);
+}
+
+.dial__track {
+  position: relative;
+  height: var(--hit-target);
+}
+
+/* The baseline the gradations stand on. */
+.dial__track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--border-hairline);
+  background: var(--hairline);
+}
+
+.dial__gradations {
+  position: absolute;
+  inset: 0;
+}
+
+.dial__tick {
+  position: absolute;
+  left: var(--tick-pos);
+  top: 50%;
+  width: var(--border-hairline);
+  height: var(--space-12);
+  transform: translate(-50%, -50%);
+  background: var(--hairline);
+  transition: background-color var(--motion-screen) var(--ease);
+}
+
+.dial__tick--major {
+  height: var(--space-22);
+  background: var(--ink);
+}
+
+.dial__tick.is-near {
+  background: var(--accent);
+}
+
+.dial__marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--border-marker);
+  background: var(--accent);
+  transition: transform var(--motion-marker) var(--ease);
+}
+
+/* While a pointer is down the marker sits under the finger exactly, so the
+ * easing is suspended for the drag. docs/DESIGN.md section 5. */
+.dial.is-dragging .dial__marker,
+.dial.is-dragging .dial__readout .value {
+  transition: none;
+}
+
+/* The native input carries every interaction. It is transparent rather than
+ * hidden, so the focus ring still draws around the track it covers. */
+.dial__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: col-resize;
+}
+
+.dial__input:disabled {
+  cursor: default;
+}
+
+.dial__input::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.dial__input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--space-4);
+  height: var(--hit-target);
+  background: transparent;
+  border: 0;
+}
+
+.dial__input::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.dial__input::-moz-range-thumb {
+  width: var(--space-4);
+  height: var(--hit-target);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+/* The figures under the gradations. The two at the ends are pulled inside the
+ * track rather than centred, so neither runs past its edge. */
+.dial__scale {
+  position: relative;
+  height: calc(var(--t-chip-size) * 1.6);
+}
+
+.dial__scale-label {
+  position: absolute;
+  left: var(--tick-pos);
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  font-size: var(--t-chip-size);
+  line-height: var(--t-chip-line);
+  color: var(--muted);
+}
+
+.dial__scale-label:first-child {
+  transform: translateX(0);
+}
+
+.dial__scale-label:last-child {
+  transform: translateX(-100%);
+}
+
+.dial__hint {
+  font-family: var(--font-mono);
+  font-size: var(--t-row-size);
+  line-height: var(--t-row-line);
+  color: var(--muted);
+}
+
+/* Waiting on a range. The dial is drawn, and drawn as unavailable: ticks to
+ * hairline, marker to muted, no interaction. docs/DESIGN.md section 4. */
+
+.dial[data-state='waiting'] .dial__tick,
+.dial[data-state='waiting'] .dial__tick--major {
+  background: var(--hairline);
+}
+
+.dial[data-state='waiting'] .dial__marker {
+  background: var(--muted);
+}
+
+.dial[data-state='locked'] .dial__input {
+  pointer-events: none;
 }
 
 /* ---- Buttons. docs/DESIGN.md section 4 ---- */
@@ -230,6 +476,18 @@
 
   .question {
     max-width: 18ch;
+  }
+
+  /* Above the breakpoint the chips take their own width and sit together at
+   * the start of the column, rather than stretching across it. */
+  .range-chips {
+    grid-template-columns: repeat(4, minmax(0, max-content));
+    justify-content: start;
+    gap: var(--space-10);
+  }
+
+  .range-chip {
+    padding: 0 var(--space-16);
   }
 
   .task-surface__actions {

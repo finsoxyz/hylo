@@ -60,6 +60,61 @@ wins, since a suffix nobody can read carries no information.
 and the action inside thumb reach on a phone. The empty space ends up above the surface rather
 than below it, which also gives the question room to grow when a longer one arrives.
 
+## Step 2: the two stage estimate control
+
+**The dial is a real `input[type=range]`.** It is styled past recognition, but staying native
+buys pointer drag, touch, arrow keys, screen reader support and the `min` and `fill()` handles
+the smoke tests already expect, none of which is worth re-implementing on a div. The native
+thumb is made transparent and 4px wide rather than hidden, so the focus ring still draws
+around the track and the pointer position stays within a couple of pixels of the marker. A
+44px thumb would have offset the two by half its width at the ends of the track.
+
+**The position to value mapping is logarithmic.** The ranges are ratios, so half way along
+"1 to 10 m" is 3.2 m rather than 5.5 m. 240 positions puts one arrow press at roughly 1 to 2%
+of the value, which is finer than the readout shows and never feels notched.
+
+**Four ranges, contiguous, no gap.** cm covers 1 to 100 cm, then 1 to 10 m, then 10 to 100 m,
+and km covers 100 m to 12 km. BUILD.md section 7 names the four chips but not their edges.
+Putting 100 m to 1 km inside the km chip means the low end of that chip reads 0.10 km, which
+is honest and keeps every value between a centimetre and twelve kilometres reachable. The
+alternative, starting km at 1 km, would have left the 100 m to 1 km decade with no chip.
+
+**The live value keeps fixed decimals, the gradation labels drop them.** The value reads
+1.0 m, 3.2 m, 10.0 m so the figure does not change width while the dial moves; the scale under
+the track reads 1, 2, 3, 5, 7, 10, because a landmark is not a reading.
+
+**The marker and the live value are moved by transform, not by an offset.** The module already
+knows the position in pixels along the track, and a transform is the cheaper of the two to
+animate. The value is centred on the marker and pulled back inside the track at the two ends,
+so it never hangs off the surface.
+
+**Chips are two by two below 900px, four across above it.** DESIGN.md section 7 asks for equal
+width chips at 402. Four across gives each about 67px, and "10 to 100 m" breaks onto a second
+line inside the chip. Two columns keep every label on one line and the targets wide, and still
+stretch to equal width.
+
+**Selecting a range resets the dial to the middle of it.** A position does not carry over from
+the previous range, because the question of where inside the range the answer sits is reopened
+by the change. Lock in estimate stays disabled until the dial has been moved, per DESIGN.md
+section 4, so the midpoint cannot be submitted by default.
+
+**Two step 1 files changed, both required by this step.** `index.html` swapped the placeholder
+for the mount and gained the module script tag; `css/components.css` traded `.control-slot`
+for the chip and dial rules. Agreed with the repository owner before the edit. Nothing else
+from step 1 was touched.
+
+**ES modules do not load from `file://`, and this is now a live conflict.** BUILD.md section 4
+mandates ES modules; the acceptance criteria require `index.html` to open from disk. Browsers
+refuse `type="module"` over `file://` on CORS grounds, so from this step the two cannot both
+hold. Modules were kept, on the repository owner's decision, and the conflict is left for the
+packaging and service worker step to resolve. Until then the site runs from `npm run serve` or
+from any static host.
+
+**A caution for later screenshot work.** Transitions and requestAnimationFrame do not advance
+while the preview pane is not compositing, so a marker measured immediately after a change can
+read as though it never moved. `document.getAnimations().forEach((a) => a.finish())` before
+measuring gives the settled position.
+
 ## Proposed, not built
 
 Nothing yet.
