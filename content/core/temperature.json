@@ -1,0 +1,277 @@
+{
+  "id": "temperature",
+  "tier": "core",
+  "title": "Temperature",
+  "estimatedMinutes": 58,
+  "objectives": [
+    "Read any air temperature between minus 10 and 45 °C as a decision about what to wear, without arithmetic.",
+    "Place a new temperature between two remembered days of your own and say which it is nearer.",
+    "State what 37 °C actually is, and why the modern central estimate for body temperature is lower."
+  ],
+  "summary": "Temperature is the one unit in this course where you already own the intuition and only lack the numbers. You know what a cold morning feels like. The work is attaching a value to it. The scale is anchored at both ends by states of water you have watched happen, 0 and 100, and almost every temperature you will personally meet sits between about minus 10 and 45 °C, which is under half the distance between them. The bands matter more than the points: 10 is a jacket, 22 is a room held for comfort, 33 is a Florida August afternoon, 37 is a landmark rather than a reading. That last one is a 19th century convention taken from a wide distribution, and large modern samples put the mean nearer 36.6 °C. The technique to practise is the personal referent: three days you actually remember, with numbers attached, and everything new placed against them.",
+  "furtherReading": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019, on the kelvin, the Boltzmann constant, and the definition of the degree Celsius by a fixed offset of 273.15.",
+    "Obermeyer, Samra and Mullainathan, Individual differences in normal body temperature, BMJ 2017;359:j5468. About 35 000 adults, mean near 36.6 °C.",
+    "Protsiv, Ley, Lankester, Hastie and Parsonnet, Decreasing human body temperature in the United States since the Industrial Revolution, eLife 2020;9:e49555. The declining-temperature argument, and worth reading alongside its critics.",
+    "ASHRAE Standard 55, Thermal Environmental Conditions for Human Occupancy. The source of the comfort zone rather than a rule of thumb about it.",
+    "NOAA NCEI, U.S. Climate Normals 1991 to 2020, monthly normals. Station USW00012815 is Orlando International."
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "temperature.celsius-backwards",
+      "title": "Celsius ran his scale the other way",
+      "estimatedMinutes": 7,
+      "prose": "Anders Celsius published his scale in 1742 with 0 at the boiling point of water and 100 at the freezing point. Hot was a low number. He was not confused. He was a working astronomer who spent his career measuring cold, and a scale counting upward as things got colder suited what he did.\n\nThe inversion came after his death in 1744, and the credit for it is genuinely contested. Carl Linnaeus was using an ascending scale on a thermometer built for his greenhouses that same year, Celsius's colleague Marten Stromer is often named, and the instrument maker Daniel Ekstrom built the thermometers both men used. Sources disagree about who turned it first. What is not disputed is that the scale carrying Celsius's name is not the scale he proposed.\n\nIt is also no longer defined by water. For most of its life it was: 0 at the ice point, 100 at the steam point, at standard atmospheric pressure. Since 2019 the kelvin has been fixed by the Boltzmann constant, and the degree Celsius is defined off the kelvin with a fixed offset of 273.15. Water freezing at 0 °C is now a very good measurement rather than a definition. The value moved by well under a thousandth of a degree, which matters to metrology and to nobody else.\n\nHere is why any of that belongs in a course about intuition. The two ends of the scale are the reason it works as a mental instrument, and they are not arbitrary. They are two states of the most common substance on the planet, and both are states you have watched happen. You have seen ice melt and you have seen a pan boil, so you have direct physical experience of both ends of this scale. That is not true of any other scale you will meet in this course, and it is the whole reason temperature is the easiest unit here.\n\nEverything between the two ends is interpolation you already have feelings about. The work of this unit is attaching numbers to those feelings, across a range that turns out to be surprisingly narrow. Almost every air temperature you will personally experience sits between about minus 10 and 45 °C. That is 55 degrees out of a hundred, and if you never leave Florida it is closer to 35 of them. The scale is enormous. Your life happens in a small slice of it, and you can learn a slice.",
+      "visual": "temperature.band-spectrum",
+      "visualSpec": {
+        "kind": "band-spectrum",
+        "note": "A single horizontal scale from 0 to 100 °C, with the lived range from minus 10 to 45 marked as an inset band that is visibly a minority of the whole. The point of the drawing is the smallness of the lived range against the full scale.",
+        "elements": [
+          { "label": "ice point", "value": 0, "unit": "°C" },
+          { "label": "lived range", "value": [-10, 45], "unit": "°C", "treatment": "band, accent" },
+          { "label": "body landmark", "value": 37, "unit": "°C" },
+          { "label": "steam point", "value": 100, "unit": "°C" }
+        ],
+        "monospaceValues": ["0 °C", "37 °C", "100 °C", "-10 to 45 °C"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "temperature.thirty-seven",
+      "title": "37 is a convention, not your temperature",
+      "estimatedMinutes": 8,
+      "prose": "Carl Reinhold August Wunderlich took something like a million readings from around 25 000 patients in Leipzig and published the result in 1868. His central figure was 37 °C. It has been on every chart, thermometer box and first aid leaflet since, and it gets treated as a property of human beings.\n\nIt was always the middle of a wide distribution, and Wunderlich said so. He reported a range, and he noted that it moved with the time of day and differed between people. The point value is what survived, because a range is harder to print on a box.\n\nLarge modern samples put the mean lower. A 2017 analysis of about 35 000 adults in the BMJ found a mean near 36.6 °C. A 2020 paper in eLife went further, arguing that human body temperature has actually fallen since the 19th century by roughly 0.03 °C per decade of birth, which if true would mean Wunderlich was right about his patients and we are simply different people. That claim is contested. Others put the gap down to his instruments, and to the fact that he measured under the arm rather than in the mouth. The honest summary is that 36.6 is a better central estimate than 37, that the reasons for the difference are not settled, and that the whole disagreement is smaller than the difference between your own morning and your own evening.\n\nYour temperature swings about half a degree across a day, lowest in the small hours and highest in the late afternoon. It rises after you eat and after you move. Measured in the mouth it reads lower than rectally and higher than under the arm, and those three are not interchangeable, which is most of why the historical comparison is hard.\n\nFor this course the practical consequence is small and specific. Treat 37 as a landmark on the scale rather than a reading you should expect to see, in the same way you treat 2.4 m as a ceiling without expecting every ceiling to measure 2.400. Its real value to you is that it calibrates the size of a degree. A person at 38 is unwell. At 39 they are staying home. At 40 they need help, and at 42 the body is failing. Five degrees covers the entire distance from fine to fatal. Nothing else on this scale is that steep, and knowing it tells you more about how to read temperature than any definition will.",
+      "visual": "temperature.body-narrow-band",
+      "visualSpec": {
+        "kind": "detail-scale",
+        "note": "A zoomed scale from 35 to 42 °C only, showing how compressed the survivable range is. Must sit visually inside the wider band spectrum from the first segment so the reader sees it is a magnification, not a second scale.",
+        "elements": [
+          { "label": "modern central estimate", "value": 36.6, "unit": "°C", "treatment": "solid marker" },
+          { "label": "Wunderlich convention", "value": 37, "unit": "°C", "treatment": "outline marker" },
+          { "label": "unwell", "value": 38, "unit": "°C" },
+          { "label": "needs help", "value": 40, "unit": "°C" },
+          { "label": "failing", "value": 42, "unit": "°C" }
+        ],
+        "monospaceValues": ["36.6 °C", "37.0 °C", "38 °C", "40 °C", "42 °C"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "temperature.anchors-water",
+      "title": "Anchors from water and the kitchen",
+      "estimatedMinutes": 5,
+      "intro": "Four values you can produce on demand in your own house. Two of them are the ends of the scale, which makes them the most useful references you will ever have, because you can check them with a pan and a glass.",
+      "anchors": [
+        {
+          "id": "water-freezing",
+          "label": "Water freezes",
+          "value": 0,
+          "unit": "°C",
+          "note": "The bottom of the everyday range. Below this, water on a surface is ice, and that is the only fact most weather decisions in a cold climate turn on.",
+          "source": "BIPM SI Brochure 9th edition. Since the 2019 redefinition the ice point at standard atmospheric pressure is a measured value very close to 0 °C rather than a defining one; the offset between the kelvin and the degree Celsius is fixed at exactly 273.15."
+        },
+        {
+          "id": "fridge",
+          "label": "Refrigerator, cold holding",
+          "value": 5,
+          "unit": "°C",
+          "note": "A regulatory ceiling, so a real refrigerator sits at or below it. Useful because you open one several times a day and can feel the air.",
+          "source": "FDA Food Code 2022, section 3-501.16(A)(2): time and temperature control for safety food maintained at 5 °C or less."
+        },
+        {
+          "id": "indoor-comfort",
+          "label": "A room held for comfort",
+          "value": 22,
+          "unit": "°C",
+          "note": "The middle of the comfort zone, which is a band rather than a point and shifts with clothing, humidity and air movement. Anything from 20 to 25 reads as an ordinary indoor room.",
+          "source": "ASHRAE Standard 55, Thermal Environmental Conditions for Human Occupancy: the operative temperature comfort zone for typical indoor clothing spans roughly 20 to 25 °C."
+        },
+        {
+          "id": "water-boiling",
+          "label": "Water boils",
+          "value": 100,
+          "unit": "°C",
+          "note": "The top of the scale as it was originally built, and a value you can verify on a stove. It drops with altitude, which is worth remembering before you use it as a fixed point anywhere but at sea level.",
+          "source": "BIPM SI Brochure 9th edition. The steam point at standard atmospheric pressure of 101.325 kPa is very close to 100 °C, and is now measured rather than defined."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "temperature.anchors-lived",
+      "title": "Anchors from the weather you actually get",
+      "estimatedMinutes": 6,
+      "intro": "Five values pulled from where you live and from the atmosphere you will be flying through. The two Florida figures come from the published climate normals for Orlando International rather than from anyone's impression of a Florida summer.",
+      "anchors": [
+        {
+          "id": "florida-january-morning",
+          "label": "Florida winter morning",
+          "value": 9.7,
+          "unit": "°C",
+          "note": "The coldest ordinary morning you get. This is the jacket threshold for most people, and it is the low end of your personal range unless you travel.",
+          "source": "NOAA NCEI U.S. Climate Normals 1991 to 2020, station USW00012815 Orlando International, January mean daily minimum 9.7 °C."
+        },
+        {
+          "id": "isa-sea-level",
+          "label": "Standard atmosphere at sea level",
+          "value": 15,
+          "unit": "°C",
+          "note": "Not a weather value, a reference value. Every performance chart you will ever read starts here, which is why it belongs in your head alongside the lived ones.",
+          "source": "ICAO Doc 7488, Manual of the ICAO Standard Atmosphere: sea level temperature 15 °C, pressure 1013.25 hPa."
+        },
+        {
+          "id": "florida-august-afternoon",
+          "label": "Florida August afternoon",
+          "value": 33,
+          "unit": "°C",
+          "note": "The top of your ordinary range. It reads hotter than the number suggests because of humidity, which the temperature alone does not tell you.",
+          "source": "NOAA NCEI U.S. Climate Normals 1991 to 2020, station USW00012815 Orlando International, August mean daily maximum 33.1 °C."
+        },
+        {
+          "id": "body-modern",
+          "label": "Body temperature, modern central estimate",
+          "value": 36.6,
+          "unit": "°C",
+          "note": "The better of the two body figures. Yours varies by about half a degree across a day and depends on where it is measured.",
+          "source": "Obermeyer, Samra and Mullainathan, BMJ 2017;359:j5468: mean oral temperature 36.6 °C across approximately 35 000 adults."
+        },
+        {
+          "id": "body-conventional",
+          "label": "Body temperature, the conventional figure",
+          "value": 37,
+          "unit": "°C",
+          "note": "Kept in the set because you will meet it everywhere, not because it is the best estimate. Treat it as a landmark on the scale.",
+          "source": "Wunderlich, Das Verhalten der Eigenwarme in Krankheiten (1868). The central value of a reported range, taken from about 25 000 patients."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "temperature.personal-referent",
+      "title": "Personal referents",
+      "estimatedMinutes": 8,
+      "strategy": "personal-referent",
+      "prose": "A personal referent is a value attached to something that happened to you. It beats an average because you can feel it, and feeling is what you are trying to install. Three referents spread across your range will place almost any new value, and three is roughly the number you can hold without effort.\n\nThe rule is that a referent has to be a specific remembered occasion, not a category. Not \"a cold morning\" but the specific morning you remember being cold. The specificity is the mechanism: a category has no temperature attached to it, while a remembered morning has a number you can look up and pin to it once, permanently.",
+      "workedExample": {
+        "setup": "You need three referents covering the range you actually live in, and you need them to be yours.",
+        "steps": [
+          "Pick three days you remember clearly and what you did about the weather. The January morning you wanted a jacket walking in from the parking lot. An ordinary afternoon in a classroom. The August afternoon you gave up on being outside.",
+          "Attach a number to each from the anchor set rather than from a guess. The January morning is near 10 °C. The classroom is near 22 °C. The August afternoon is near 33 °C.",
+          "Place anything new against those three. A forecast of 15 °C is warmer than the jacket morning and well below the classroom, so it is the low end of comfortable: long sleeves, no jacket by midday.",
+          "Check one of the three against a real thermometer this week and move it if it is off. These are your referents, not population averages, and yours are allowed to differ."
+        ],
+        "result": "Three remembered days, three numbers, and a scale you can place a new value on without arithmetic. Someone who has done this reads 14 °C as an experience they have had, rather than as a position between 0 and 100. That is the entire difference this course is trying to produce."
+      }
+    },
+    {
+      "type": "band",
+      "id": "temperature.dress-bands",
+      "title": "What it means to wear",
+      "estimatedMinutes": 5,
+      "question": "Native speakers of temperature do not read a forecast as a number, they read it as a decision. Sort each value into what you would put on, without converting anything.",
+      "bands": [
+        {
+          "label": "Coat, and you notice the cold",
+          "range": "below 10 °C",
+          "guidance": "Rare where you live, which is exactly why it is worth learning deliberately. This band is normal weather in most of the places you will fly to."
+        },
+        {
+          "label": "Jacket",
+          "range": "10 to 17 °C",
+          "guidance": "The band most people get wrong by a wide margin, because it covers the difference between needing a jacket all day and shedding it by ten in the morning."
+        },
+        {
+          "label": "Long sleeves or nothing",
+          "range": "17 to 24 °C",
+          "guidance": "The comfortable band, and where a building will be held if it is being run sensibly."
+        },
+        {
+          "label": "Hot, and shade matters",
+          "range": "24 to 32 °C",
+          "guidance": "Humidity does more work than the number here. The same 30 °C is pleasant in a dry climate and unpleasant in yours."
+        },
+        {
+          "label": "Stay inside",
+          "range": "above 32 °C",
+          "guidance": "Your ordinary August. Worth knowing that this is genuinely hot by world standards, not a baseline."
+        }
+      ]
+    },
+    {
+      "type": "field",
+      "id": "temperature.three-day-log",
+      "title": "Guess before you look",
+      "estimatedMinutes": 10,
+      "task": "For five days, write down what you think the outside temperature is before you check it. Do it three times a day: when you get up, in the middle of the afternoon, and after dark. Write your guess first, always, then look. Fifteen pairs is enough to see your bias, and almost everyone has one: most people who grew up in a hot climate guess low in winter, because their sense of cold is scaled to a range that never gets very cold.",
+      "report": "Enter your fifteen pairs of guessed and actual values. The course reports the direction of your bias and the time of day where it is worst."
+    },
+    {
+      "type": "field",
+      "id": "temperature.room-thermostat",
+      "title": "Find the temperature of your own house",
+      "estimatedMinutes": 10,
+      "task": "Find the thermostat and read what the house is actually being held at, then read it again in the late afternoon and again after midnight. Most people have never looked. Then find one room that is noticeably colder or warmer than the rest and measure it, because a house is not one temperature and the difference between rooms is usually two to four degrees, which is the size of a difference you should be able to feel.",
+      "report": "Enter the three thermostat readings and the value from the outlier room. This becomes one of your three personal referents."
+    },
+    {
+      "type": "drill",
+      "id": "temperature.d1",
+      "question": "A swimming pool that feels pleasant to get into in summer.",
+      "answer": { "value": 28, "unit": "°C" },
+      "references": ["temperature.indoor-comfort", "temperature.florida-august-afternoon"]
+    },
+    {
+      "type": "drill",
+      "id": "temperature.d2",
+      "question": "A cold, wet January morning in north Florida.",
+      "answer": { "value": 8, "unit": "°C" },
+      "references": ["temperature.fridge", "temperature.florida-january-morning"]
+    },
+    {
+      "type": "drill",
+      "id": "temperature.d3",
+      "question": "Hot water straight from a domestic tap.",
+      "answer": { "value": 49, "unit": "°C" },
+      "references": ["temperature.body-conventional", "temperature.water-boiling"]
+    },
+    {
+      "type": "drill",
+      "id": "temperature.d4",
+      "question": "A mild spring afternoon, the kind where nobody comments on the weather.",
+      "answer": { "value": 25, "unit": "°C" },
+      "references": ["temperature.indoor-comfort", "temperature.florida-august-afternoon"]
+    },
+    {
+      "type": "drill",
+      "id": "temperature.d5",
+      "question": "The outside air at 1 km above sea level on a standard day.",
+      "answer": { "value": 8.5, "unit": "°C" },
+      "references": ["temperature.fridge", "temperature.florida-january-morning"]
+    },
+    {
+      "type": "drill",
+      "id": "temperature.d6",
+      "question": "A fever high enough to keep you home from school.",
+      "answer": { "value": 38.5, "unit": "°C" },
+      "references": [
+        "temperature.body-conventional",
+        { "label": "the point at which a fever needs medical help", "value": 40, "unit": "°C" }
+      ]
+    },
+    {
+      "type": "drill",
+      "id": "temperature.d7",
+      "question": "The inside of a parked car after an hour in the Florida sun.",
+      "answer": { "value": 60, "unit": "°C" },
+      "references": ["temperature.florida-august-afternoon", "temperature.water-boiling"]
+    },
+    {
+      "type": "drill",
+      "id": "temperature.d8",
+      "question": "Where a household thermostat is usually set in summer.",
+      "answer": { "value": 24, "unit": "°C" },
+      "references": ["temperature.indoor-comfort", "temperature.florida-august-afternoon"]
+    }
+  ]
+}

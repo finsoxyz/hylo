@@ -1,0 +1,259 @@
+{
+  "id": "length",
+  "tier": "core",
+  "title": "Length",
+  "estimatedMinutes": 62,
+  "objectives": [
+    "Judge the dimensions of a room you are standing in to within 15% without measuring or counting steps.",
+    "Place any everyday length between two reference objects you hold in memory, and say which one it is nearer.",
+    "Give the length of your own comfortable walking step in centimetres, from your own measurement rather than an average."
+  ],
+  "summary": "Length is the unit you will use to build every other unit, because it is the one you can check by walking. The anchors that matter are the ones attached to standards you can look up and objects you can reach: a door opening at 1.98 m of clear height, a ceiling near 2.4 m, a sedan near 4.7 m, a running track lap at 400 m, a marathon at 42.195 km. Two of those come from a building code, two from a sport's rulebook, one from a manufacturer's specification sheet, and none from a general impression. The widely repeated claim that a doorway is a metre wide is wrong by about a quarter, and correcting it is worth more than adding three new anchors, because estimation runs on comparison and a bad reference biases every judgement downstream of it. The technique to practise is chunking: take a length you trust, copy it along the thing you are judging, and count the copies.",
+  "furtherReading": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019, section 2.3.1 on the definition of the metre.",
+    "Ken Alder, The Measure of All Things (2002). A book-length account of the Delambre and Mechain survey, including Mechain's concealed discrepancy.",
+    "2021 International Residential Code, sections R305.1 and R311.2, readable at codes.iccsafe.org. Both print metric values alongside the customary ones.",
+    "World Athletics, Book C2.1 Technical Rules, rule 14 and the track specification. The 400 m lap is defined as measured 0.30 m out from the kerb.",
+    "Joram, Gabriele, Bertheau, Gelman and Subrahmanyam, Children's Use of the Reference Point Strategy for Measurement Estimation, Journal for Research in Mathematics Education 36(1), 2005."
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "length.origins",
+      "title": "Where the metre came from, and why it was wrong",
+      "estimatedMinutes": 7,
+      "prose": "The metre was not discovered. It was decided, in the middle of a revolution, by people who wanted a unit that no king owned.\n\nThe decision was taken in 1791: the metre would be one ten-millionth of the distance from the North Pole to the equator, measured along the meridian running through Paris. Two astronomers, Jean-Baptiste Delambre and Pierre Mechain, spent seven years surveying the arc between Dunkirk and Barcelona to find out how long that was. The survey was a nightmare. They were arrested as spies more than once, worked through a war that kept moving across their baseline, and Mechain found an inconsistency in his own Barcelona latitude readings that he concealed for the rest of his life and that appears to have contributed to his breakdown.\n\nTheir answer was slightly wrong. The flattening of the Earth had not been handled correctly, and the platinum bar cast from their result came out short by roughly 0.2 mm against the definition it was supposed to embody. Nobody undid it. The bar was the standard, and by the time the error was understood the unit had been in use for decades, so the world kept the bar and quietly abandoned the meridian.\n\nThat is the useful part of the story. The metre is not one ten-millionth of anything now. Since 1983 it has been the distance light travels in vacuum in 1/299 792 458 of a second, which sounds arbitrary until you notice what it buys: the unit is pinned to a property of the universe rather than to an object in a vault outside Paris that can be scratched, warmed, or stolen.\n\nYou do not need any of this to estimate a room. You need it because it tells you what kind of thing a unit is. A metre is a decision that got standardised, and every anchor in this course is the same kind of thing: a value that holds because enough people agreed to build to it, not because nature prefers it. A ceiling is near 2.4 m in an American house because framing lumber is cut to a length that produces that ceiling. Change the lumber and the anchor moves.\n\nSo when you learn that a door opening gives 1.98 m of clear height, you are not learning a fact about doors. You are learning a fact about a building code, which is a far better thing to build an intuition on, because codes are written down and doors get built to them.",
+      "visual": "length.meridian-to-light",
+      "visualSpec": {
+        "kind": "timeline-with-inset",
+        "note": "Two definitions of the metre side by side, not to scale with each other. The point the drawing must make is that the definition moved from an object to a constant while the length itself did not visibly move.",
+        "elements": [
+          { "label": "1791 definition", "detail": "quarter meridian arc, Dunkirk to Barcelona segment highlighted, 1/10 000 000 marked" },
+          { "label": "1799 bar", "detail": "the cast bar, with the 0.2 mm shortfall shown at exaggerated scale in a callout so it is visible at all" },
+          { "label": "1983 definition", "detail": "light path, 1/299 792 458 s, drawn as a single ray with a time stamp rather than as a ruler" }
+        ],
+        "monospaceValues": ["0.2 mm", "1/299 792 458 s"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "length.doorway-correction",
+      "title": "The doorway that is not a metre",
+      "estimatedMinutes": 7,
+      "prose": "Here is an anchor repeated in almost every guide to metric estimation: a doorway is one metre wide. It is wrong, and it is wrong in the most damaging way available, because it is close enough to sound right and far enough off to wreck what you build on it.\n\nThe residential code that governs American houses requires the main egress door to give a clear opening of 813 mm. That is the widest door the code has an opinion about. Interior passage doors, the ones on your bedroom and your bathroom, are narrower: a common leaf gives something near 760 mm of clear width, and bathroom doors are often narrower again. So the doorway you walk through most days is not 1 m. It is nearer three quarters of a metre, and the myth overstates it by about a quarter.\n\nThink about what that does downstream. You use the doorway to judge a hallway, and the hallway comes out 30% too wide. You use the hallway to judge a room. Estimation works by comparison, so a bad reference does not produce one bad answer, it produces a bias running through every judgement that touches it. This is the single most expensive kind of mistake you can make in this course, and it is why a corrected anchor is worth more than three new ones.\n\nIt is also why every anchor here carries a source, and why several of them are code minimums rather than typical values. A code minimum has a document behind it. You can look it up, and more usefully you can measure a door in your own house and find that it clears the minimum by a little, which is the anchor doing its job.\n\nGo and check the width claim before you take it from me. Stand square in your bedroom doorway with your shoulders parallel to the frame. A relaxed adult shoulder width sits near 45 cm, so the frame should read as a shoulder and a half, not two shoulders. If it feels like two, measure it, because either your door is unusual or your shoulders are, and both are worth knowing.\n\nThe vertical dimension is the more useful one anyway. Door openings are tall and consistent: the code asks for 1981 mm of clear height and almost every door in the country is built to it. That is a better anchor than the width, and it is what to reach for when you need something above head height to compare against.",
+      "visual": "length.doorway-myth",
+      "visualSpec": {
+        "kind": "overlay-comparison",
+        "note": "One door opening drawn once, at true proportion, with the false 1 m width laid over the real 0.81 m clear width so the gap is visible rather than described. The gap band is the focal element.",
+        "elements": [
+          { "label": "claimed width", "value": 1.0, "unit": "m", "treatment": "outline only, dashed" },
+          { "label": "code clear width", "value": 0.813, "unit": "m", "treatment": "solid" },
+          { "label": "common interior leaf clear width", "value": 0.76, "unit": "m", "treatment": "solid, lighter" },
+          { "label": "code clear height", "value": 1.981, "unit": "m", "treatment": "vertical dimension line" }
+        ],
+        "monospaceValues": ["1.00 m", "0.813 m", "0.76 m", "1.981 m"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "length.anchors-indoor",
+      "title": "Indoor anchors",
+      "estimatedMinutes": 6,
+      "intro": "Four references you can walk up to and check today. Three of them come from a code document, which means the value is a floor rather than an average: real doors and ceilings clear these numbers by a little.",
+      "anchors": [
+        {
+          "id": "doorway-width",
+          "label": "Egress door, clear width",
+          "value": 0.813,
+          "unit": "m",
+          "note": "The widest door dimension the residential code specifies. Interior passage doors are narrower. Use this as the upper end of the doorway range, never as a metre.",
+          "source": "2021 International Residential Code R311.2: egress door clear width not less than 813 mm, measured with the door open 90 degrees."
+        },
+        {
+          "id": "doorway-height",
+          "label": "Door opening, clear height",
+          "value": 1.981,
+          "unit": "m",
+          "note": "The most consistent indoor anchor in the set. Door openings vary far less than door widths, and this one is the reason you can judge anything at head height.",
+          "source": "2021 International Residential Code R311.2: clear height of the door opening not less than 1981 mm, measured from the top of the threshold to the bottom of the stop."
+        },
+        {
+          "id": "ceiling",
+          "label": "Ceiling in an American house",
+          "value": 2.4,
+          "unit": "m",
+          "note": "Set by framing lumber, not by preference. A precut stud of 2.353 m plus three 38 mm plates gives a rough height near 2.47 m, which finishes at about 2.44 m. Older houses and cheap apartments run lower. The code floor is 2.13 m.",
+          "source": "2021 International Residential Code R305.1: minimum habitable ceiling height 2134 mm. The 2.4 m working figure is the finished result of standard platform framing, from precut stud length 2.353 m plus three 38 mm plates."
+        },
+        {
+          "id": "counter",
+          "label": "Kitchen worktop height",
+          "value": 0.9,
+          "unit": "m",
+          "note": "The reliable anchor below a metre, and the one your hands already know. It is bracketed rather than fixed: no standard states a residential worktop height, but two accessibility standards close in on it from either side and leave very little room. Measure your own kitchen, because the range worktops are actually built in is a few centimetres wide.",
+          "source": "Bracketed by two published standards. ADA 2010 Standards for Accessible Design and ICC A117.1, section 902, set the maximum accessible work surface height at 865 mm. ISO 21542:2021 puts a standing writing surface at 950 to 1100 mm. A residential worktop is built between the two, at 900 mm nominal."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "length.anchors-outdoor",
+      "title": "Outdoor anchors",
+      "estimatedMinutes": 6,
+      "intro": "Four references that carry you from a few metres to tens of kilometres. Two are defined by a sport's rulebook, which makes them exact rather than typical, and that is precisely why they are worth memorising.",
+      "anchors": [
+        {
+          "id": "sedan",
+          "label": "Mid-size sedan, bumper to bumper",
+          "value": 4.69,
+          "unit": "m",
+          "note": "Sedans cluster tightly. The common models sit between 4.6 and 4.9 m, so anything in that band reads as one car length. Pickups and full-size SUVs do not; they run past 5.5 m.",
+          "source": "Honda Civic sedan, eleventh generation (2022 onward), manufacturer specification, overall length 4.69 m. Toyota Corolla sedan 4.63 m and Toyota Camry 4.89 m bound the same band."
+        },
+        {
+          "id": "football-field",
+          "label": "Football field, goal line to goal line",
+          "value": 91.44,
+          "unit": "m",
+          "note": "Goal line to goal line only. Including both end zones the field runs 109.73 m, and the two figures get confused constantly. Decide which one you mean before you use it.",
+          "source": "NFL Rule 1 Section 1: field of play 100 yards between goal lines, which is exactly 91.44 m, plus two end zones of 9.144 m."
+        },
+        {
+          "id": "track-lap",
+          "label": "Running track, one lap in lane 1",
+          "value": 400,
+          "unit": "m",
+          "note": "Exact by definition, and it is on a campus near you. This is the best anchor in the set for anything in the hundreds of metres, because you can walk it.",
+          "source": "World Athletics Book C2.1 Technical Rules, track specification: the standard track measures 400 m in lane 1, taken 0.30 m outward from the inner kerb."
+        },
+        {
+          "id": "marathon",
+          "label": "Marathon",
+          "value": 42.195,
+          "unit": "km",
+          "note": "The odd precision is historical. The distance was fixed at the 1908 London games to suit the placing of the start and finish, then standardised in 1921, and the number stuck.",
+          "source": "World Athletics, marathon discipline definition: 42.195 km, standardised by the IAAF in 1921."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "length.chunking",
+      "title": "Chunking",
+      "estimatedMinutes": 8,
+      "strategy": "chunking",
+      "prose": "Chunking is copying a length you trust along a length you are judging, and counting the copies. It sounds obvious written down. Almost nobody does it without being taught, which is the finding that shaped this course: learners hold perfectly good reference values and still guess, because nothing prompted them to compare.\n\nThe copy has to be mental. Do not pace it, do not hold your hands up, do not use your arm. Body-part methods work on things you can touch and fail on everything else, and most of what you will judge is out of reach. Pick the anchor nearest in size to the thing you are judging, so the count stays small. Counting to four is reliable. Counting to fourteen is not.",
+      "workedExample": {
+        "setup": "You are standing in your bedroom and you want the length of the longest wall.",
+        "steps": [
+          "Find the ceiling line and take the vertical as your anchor. In a standard American house that is near 2.4 m, and you have it already.",
+          "Turn that height on its side in your head and lay it flat along the base of the wall. This is a mental copy of a length you trust, not a measurement.",
+          "Walk the copy along. The first copy takes you past the edge of the closet. The second reaches the near side of the window. The third stops short of the far corner by roughly a third of a copy.",
+          "Count what you laid down: three copies and a third, each 2.4 m."
+        ],
+        "result": "About 8 m. Measured, that wall is 7.9 m, so the estimate is 1% out. The precision came from the anchor, not from the arithmetic. Had you started from a doorway you believed was a metre wide, the same careful counting would have handed you an answer 25% wrong."
+      }
+    },
+    {
+      "type": "band",
+      "id": "length.fit-bands",
+      "title": "Will it fit",
+      "estimatedMinutes": 5,
+      "question": "Most real decisions about length are categorical rather than numeric. You are not asked how wide the sofa is, you are asked whether it goes through the door. Sort each object into a band without putting a number on it.",
+      "bands": [
+        {
+          "label": "Goes through an interior door",
+          "range": "under 0.76 m in its smallest cross-section",
+          "guidance": "The constraint is the narrowest dimension, not the longest. A 2 m bookcase goes through a door; a 0.9 m wide chest does not."
+        },
+        {
+          "label": "Goes through the front door but not an interior one",
+          "range": "0.76 m to 0.81 m",
+          "guidance": "A narrow band and a real one. This is where washing machines and large armchairs live."
+        },
+        {
+          "label": "Needs the door off its hinges",
+          "range": "0.81 m to about 0.9 m",
+          "guidance": "Removing a door leaf buys you the thickness of the leaf and the stop, which is a few centimetres, not a new category."
+        },
+        {
+          "label": "Goes through a window or not at all",
+          "range": "over 0.9 m in every cross-section",
+          "guidance": "Sofas that have to be turned diagonally sit here. The diagonal of the door opening is close to 2.1 m, which is the real limit people forget."
+        }
+      ]
+    },
+    {
+      "type": "field",
+      "id": "length.pace-measure",
+      "title": "Measure your own step",
+      "estimatedMinutes": 15,
+      "task": "Do not accept an average for this one. Mark a start line, walk 20 comfortable steps in a straight line at your normal pace, and mark where the toe of your leading shoe lands. Measure the distance and divide by 20. Then do it again walking deliberately long. Record both numbers. A relaxed adult step is usually near 75 cm and a deliberate long stride is near a metre, and the gap between them is large enough that inheriting someone else's figure would install a 25% error in every distance you ever pace out.",
+      "report": "Enter your comfortable step in centimetres and your long stride in centimetres. The course will use your comfortable step, not the average, in every drill that involves pacing."
+    },
+    {
+      "type": "field",
+      "id": "length.room-check",
+      "title": "Estimate your bedroom, then measure it",
+      "estimatedMinutes": 20,
+      "task": "Before you pick up a tape, write down three estimates: the length of the longest wall, the height of the ceiling, and the width of the doorway. Use chunking against the ceiling for the wall. Then measure all three and write the real numbers next to your estimates. Keep the sheet. The value of this task is not the measurements, it is finding out which direction you miss in, because almost everyone is consistently high or consistently low and almost nobody knows which they are.",
+      "report": "Enter your three estimates and the three measured values. The course records the direction of the miss, not just the size."
+    },
+    {
+      "type": "drill",
+      "id": "length.d1",
+      "question": "The longest wall of an ordinary American bedroom, corner to corner.",
+      "answer": { "value": 4.0, "unit": "m" },
+      "references": ["length.ceiling", "length.sedan"]
+    },
+    {
+      "type": "drill",
+      "id": "length.d2",
+      "question": "A single-car garage door opening, side to side.",
+      "answer": { "value": 2.44, "unit": "m" },
+      "references": ["length.doorway-height", "length.sedan"]
+    },
+    {
+      "type": "drill",
+      "id": "length.d3",
+      "question": "A full-size school bus, front bumper to rear bumper.",
+      "answer": { "value": 10.9, "unit": "m" },
+      "references": ["length.sedan", "length.football-field"]
+    },
+    {
+      "type": "drill",
+      "id": "length.d4",
+      "question": "The wingspan of a Cessna 172, the aircraft you are most likely to train on.",
+      "answer": { "value": 11.0, "unit": "m" },
+      "references": ["length.sedan", "length.football-field"]
+    },
+    {
+      "type": "drill",
+      "id": "length.d5",
+      "question": "A basketball court, baseline to baseline.",
+      "answer": { "value": 28.65, "unit": "m" },
+      "references": ["length.sedan", "length.football-field"]
+    },
+    {
+      "type": "drill",
+      "id": "length.d6",
+      "question": "One straight side of a running track, between the two curves.",
+      "answer": { "value": 84.39, "unit": "m" },
+      "references": ["length.sedan", "length.football-field"]
+    },
+    {
+      "type": "drill",
+      "id": "length.d7",
+      "question": "The paved runway at a small general aviation airport.",
+      "answer": { "value": 1200, "unit": "m" },
+      "references": ["length.track-lap", "length.marathon"]
+    },
+    {
+      "type": "drill",
+      "id": "length.d8",
+      "question": "A 5 km community run, start to finish.",
+      "answer": { "value": 5, "unit": "km" },
+      "references": ["length.track-lap", "length.marathon"]
+    }
+  ]
+}

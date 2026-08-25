@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "tiers": {
+    "core": {
+      "title": "Core",
+      "units": ["length", "temperature"]
+    },
+    "aviation": {
+      "title": "Aviation and weather",
+      "units": ["altitude"]
+    }
+  }
+}

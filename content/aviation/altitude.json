@@ -1,0 +1,281 @@
+{
+  "id": "altitude",
+  "tier": "aviation",
+  "title": "Altitude",
+  "estimatedMinutes": 66,
+  "prerequisites": ["length"],
+  "objectives": [
+    "Say what an altimeter is actually measuring, and name the two conditions under which its reading is higher than your true height.",
+    "Move between flight levels, feet and metres for the levels you will actually work in, without treating either unit as a translation of the other.",
+    "Bracket an unfamiliar altitude between two reference levels and place it to within 15%."
+  ],
+  "summary": "An altimeter measures static pressure and displays what that pressure would mean in a standard atmosphere: 1013.25 hPa and 15 °C at sea level, falling 6.5 °C per km to the tropopause at 11 km. No real day matches that model, which is the point. Below the transition altitude, 18 000 ft in the United States, you set the local QNH and read height above sea level. At and above it everyone sets 1013.25 and reads flight levels, so FL350 becomes a label rather than a height, and on a cold day an aircraft there sits measurably lower than 35 000 ft. That agreement holds against other traffic and fails against terrain, in both the low-pressure and the low-temperature case, which is the one operational fact in this unit worth knowing cold. This is also the tier where imperial units are taught as first-class content rather than tolerated, because feet, knots and inches of mercury are the real working environment and fluency in both systems is the goal.",
+  "furtherReading": [
+    "ICAO Doc 7488, Manual of the ICAO Standard Atmosphere, extended to 80 kilometres. The primary source for 1013.25 hPa, 15 °C, the 6.5 °C per km lapse rate and the 11 km tropopause.",
+    "FAA Aeronautical Information Manual, sections 4-3-3 on traffic patterns and 7-2 on altimeter setting procedures, including the cold temperature altitude corrections.",
+    "14 CFR 91.121, altimeter settings, and 14 CFR 91.211, supplemental oxygen. Both are short and both are worth reading in the original.",
+    "ICAO Annex 5, Units of Measurement to be Used in Air and Ground Operations, which is where the mixed-unit system is actually written down.",
+    "SKYbrary, Metric Altitude Reference. A current summary of which states assign levels in metres, and better maintained than most textbook accounts."
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "altitude.pressure-fiction",
+      "title": "The altimeter is an agreement, not a measurement",
+      "estimatedMinutes": 9,
+      "prose": "An altimeter does not measure height. It measures static pressure and shows the altitude that pressure would correspond to in a standard atmosphere. Everything else in this unit follows from that sentence.\n\nThe standard atmosphere is a fiction agreed by ICAO: 1013.25 hPa and 15 °C at sea level, temperature falling 6.5 °C per kilometre to a tropopause at 11 km, then constant above that. No real day matches it. It was never supposed to. It is a shared reference so that two aircraft in the same piece of sky, with different instruments and different errors, at least agree on what their instruments mean.\n\nBelow the transition altitude, which in the United States is 18 000 ft, you set the local QNH and the altimeter reads height above mean sea level. Cross into a new area, get a new setting, reset. At and above the transition altitude everyone winds 1013.25 into the subscale and reads flight levels instead. FL350 then stops being a height and becomes a label. On a cold day an aircraft at FL350 is genuinely lower than 35 000 ft above the sea, sometimes by more than a thousand feet. Nobody minds, because separation is what matters and every aircraft up there is wrong by very nearly the same amount.\n\nThe failure mode is what makes this worth understanding properly rather than memorising. The reasoning holds only against other traffic. It does not hold against terrain, and terrain does not reset its altimeter. Fly from high pressure into low pressure without a fresh setting and the altimeter reads higher than you actually are, which is the wrong direction to be wrong when a mountain is involved. The old memory aid is high to low, look out below, and it has kept its place in training because the error it describes has killed people.\n\nCold does the same thing by a different route. On a day well below standard, true altitude sits below indicated altitude, and the gap grows with height above the setting source. This is not a rounding error. At an aerodrome reporting minus 30 °C, an indicated 2000 ft above the field is nearer 1700 ft of real clearance, which is why approach charts in cold climates carry temperature correction tables and why using them is mandatory in some airspace rather than advisory.\n\nSo the honest description of an altimeter is that it is an agreement about a model, one that quietly stops being true the moment the day stops resembling the model. You will spend a career trusting it against traffic and distrusting it against the ground.",
+      "visual": "altitude.vertical-section",
+      "visualSpec": {
+        "kind": "vertical-section",
+        "note": "A single column from ground to 20 km, drawn to true vertical scale so the compression of everyday flying against the full column is visible. The transition altitude is drawn as the boundary where the labelling convention changes from feet AMSL to flight levels, not as a physical feature.",
+        "elements": [
+          { "label": "traffic pattern", "value": 1000, "unit": "ft", "qualifier": "AGL" },
+          { "label": "typical cumulus base, Florida summer", "value": 4000, "unit": "ft" },
+          { "label": "maximum cabin altitude", "value": 8000, "unit": "ft" },
+          { "label": "transition altitude, United States", "value": 18000, "unit": "ft", "treatment": "boundary line, labelling convention changes here" },
+          { "label": "RVSM band", "value": [29000, 41000], "unit": "ft", "treatment": "band" },
+          { "label": "FL350", "value": 10668, "unit": "m" },
+          { "label": "ISA tropopause", "value": 11000, "unit": "m" }
+        ],
+        "monospaceValues": ["1 000 ft", "18 000 ft", "FL350", "10 668 m", "11 km"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "altitude.mixed-units",
+      "title": "Why aviation is mixed, and where the world actually disagrees",
+      "estimatedMinutes": 8,
+      "prose": "Aviation measures height in feet, distance in nautical miles, speed in knots, runway visual range in metres, altimeter settings in hectopascals nearly everywhere and in inches of mercury in the United States, and fuel in kilograms or pounds depending on the operator. It looks like an oversight that nobody got round to fixing. It is not.\n\nStandardisation is itself a safety property. The cost of a unit being unfamiliar to one pilot is far smaller than the cost of two people in the same conversation using different ones, so once a unit is embedded in charts, instruments, training syllabi, radio phraseology and forty years of accident investigation, changing it has to be worth more than the transition risk. It rarely is. The system is mixed because it froze at different times in different places, and the freezing was deliberate.\n\nWhere the world genuinely disagrees is narrower than the story usually told. Almost every state assigns flight levels in feet. China is the significant exception: it assigns metric levels, and foreign aircraft operate there against a published table of metric levels matched to their feet-based instruments. Russia and most of the former Soviet states moved to feet-based flight levels above the transition level in November 2011, alongside their move to RVSM, so the frequently repeated claim that Russia flies in metres is out of date above the transition level and was never the whole picture below it. North Korea uses metres. A handful of states publish both. If you ever operate into any of them, read the current AIP rather than a textbook, because this is a part of aviation that has actually changed inside the last fifteen years and most written accounts of it have not caught up.\n\nThe unit that will cost you most is the one you already think you understand. An altimeter setting of 1013 hPa and one of 29.92 inches of mercury describe the same pressure, and you will meet both regularly, and the way to hold them is not as a pair you translate between. Translation is slow and it fails under load. What you want is two instruments you read fluently, so that 1008 hPa registers as a low without any arithmetic in the same way 29.92 already registers as standard.\n\nThis tier is the one place in this course where that double fluency is the goal rather than the failure being trained against. Everywhere else, reaching for a familiar unit is the habit to break. Here it is part of the job.",
+      "visual": "altitude.unit-map",
+      "visualSpec": {
+        "kind": "quantity-to-unit-map",
+        "note": "Each measured quantity in aviation against the unit it is expressed in, with the two split cases marked. Deliberately not a conversion figure: no quantity appears twice in two units side by side.",
+        "elements": [
+          { "quantity": "altitude and flight levels", "unit": "ft", "exception": "China assigns metric levels" },
+          { "quantity": "horizontal distance", "unit": "NM" },
+          { "quantity": "airspeed and wind", "unit": "kt" },
+          { "quantity": "runway visual range and cloud base reporting", "unit": "m" },
+          { "quantity": "altimeter setting", "unit": "hPa", "exception": "inHg in the United States and a few others" },
+          { "quantity": "fuel and payload", "unit": "kg", "exception": "operator dependent" }
+        ]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "altitude.anchors-low",
+      "title": "Levels from the ground to the tropopause",
+      "estimatedMinutes": 6,
+      "intro": "Five reference levels, three of them fixed by regulation and two by the atmosphere. The regulatory ones are exact, which makes them better anchors than any typical value: they do not drift and you can look them up.",
+      "anchors": [
+        {
+          "id": "pattern-altitude",
+          "label": "Traffic pattern, light aircraft",
+          "value": 1000,
+          "unit": "ft",
+          "note": "Above ground, not above sea level, and the distinction matters more here than anywhere else in the unit. This is the height you will spend most of your first hundred hours at.",
+          "source": "FAA Aeronautical Information Manual 4-3-3: recommended traffic pattern altitude for propeller-driven aircraft, 1 000 ft AGL."
+        },
+        {
+          "id": "oxygen-crew",
+          "label": "Crew oxygen becomes required",
+          "value": 12500,
+          "unit": "ft",
+          "note": "The rule is cabin pressure altitude, not aircraft altitude, and it has a thirty minute allowance between 12 500 and 14 000 that people misremember constantly.",
+          "source": "14 CFR 91.211(a)(1): required minimum flight crew must use supplemental oxygen for that part of a flight of more than 30 minutes duration at cabin pressure altitudes above 12 500 ft MSL up to and including 14 000 ft."
+        },
+        {
+          "id": "transition-altitude-us",
+          "label": "Transition altitude, United States",
+          "value": 18000,
+          "unit": "ft",
+          "note": "The boundary where altimeter settings stop being local and become 29.92 or 1013.25 for everyone. It is also the base of Class A airspace, which is not a coincidence.",
+          "source": "14 CFR 91.121(a)(2): at or above 18 000 ft MSL, the altimeter shall be set to 29.92 inches of mercury."
+        },
+        {
+          "id": "fl350",
+          "label": "FL350, a common airline cruise level",
+          "value": 10668,
+          "unit": "m",
+          "note": "Exactly 10 668 m by arithmetic on the defined foot, but only on a standard day is that a true height above the sea. Given here in metres to keep the level and the height separable in your head.",
+          "source": "Definition: FL350 is 35 000 ft on the standard datum, and the international foot has been exactly 0.3048 m since the 1959 agreement, giving 10 668 m exactly."
+        },
+        {
+          "id": "tropopause-isa",
+          "label": "Tropopause, standard atmosphere",
+          "value": 11000,
+          "unit": "m",
+          "note": "Where the modelled lapse rate stops and the temperature holds at about minus 56.5 °C. The real tropopause is much higher over the tropics and lower over the poles, and it moves with the season.",
+          "source": "ICAO Doc 7488, Manual of the ICAO Standard Atmosphere: tropopause at 11 000 m geopotential altitude, above which temperature is constant at 216.65 K."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "altitude.anchors-high",
+      "title": "Levels that define the airline environment",
+      "estimatedMinutes": 5,
+      "intro": "Four more, bracketing the airspace you will eventually work in. Everest is here for scale rather than for operations, and it is worth carrying because it is the only one of these you can point at.",
+      "anchors": [
+        {
+          "id": "cabin-max",
+          "label": "Maximum cabin pressure altitude",
+          "value": 8000,
+          "unit": "ft",
+          "note": "The reason a pressurised cabin still feels like a mountain. At cruise the cabin is held at or below this, whatever the aircraft is doing outside.",
+          "source": "14 CFR 25.841(a): pressurised cabins must be equipped to provide a cabin pressure altitude of not more than 8 000 ft at the maximum operating altitude."
+        },
+        {
+          "id": "everest",
+          "label": "Everest",
+          "value": 8848.86,
+          "unit": "m",
+          "note": "Below the cruise level of every airliner you will ever fly, which is the thing this anchor is for. The figure was revised upward in 2020 after a joint survey settled a long-running disagreement between the Chinese and Nepali values.",
+          "source": "Joint announcement by the Survey Department of Nepal and the Ministry of Natural Resources of China, December 2020: 8 848.86 m snow height."
+        },
+        {
+          "id": "rvsm-floor",
+          "label": "Base of RVSM airspace",
+          "value": 29000,
+          "unit": "ft",
+          "note": "Above here vertical separation between suitably equipped aircraft halves, which is why the levels get twice as dense exactly where the traffic is.",
+          "source": "ICAO Annex 2 and regional supplements: reduced vertical separation minimum airspace spans FL290 to FL410 inclusive, with 1 000 ft separation between approved aircraft."
+        },
+        {
+          "id": "rvsm-ceiling",
+          "label": "Top of RVSM airspace",
+          "value": 41000,
+          "unit": "ft",
+          "note": "Above FL410 separation reverts to 2 000 ft. Very little subsonic traffic operates there, which is the practical reason the band ends.",
+          "source": "ICAO Annex 2 and regional supplements: RVSM airspace upper limit FL410; conventional 2 000 ft vertical separation applies above it."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "altitude.bracketing",
+      "title": "Bracketing",
+      "estimatedMinutes": 8,
+      "strategy": "bracketing",
+      "prose": "Bracketing is naming a level you are confident is below the answer and one you are confident is above it, then closing the gap. It suits altitude better than chunking does, because the vertical column has no visible subdivisions to copy along and because you already hold a set of regulatory levels that are exact.\n\nThe discipline is to commit to both bounds out loud before you look for the answer. Most people skip straight to a value, and a value produced without bounds has nothing holding it in place. Two bounds also give you something the single guess does not: if the gap between them is wide, you have learned that you do not know this one well, which is more useful than a confident wrong number.",
+      "workedExample": {
+        "setup": "You are asked for the height of the tropopause over the equator, and you have no memorised figure for it.",
+        "steps": [
+          "Set the lower bound from something you are sure of. The standard atmosphere puts the tropopause at 11 km, and you know the tropical tropopause is higher than standard because the air below it is warmer and the troposphere is deeper. So the answer is above 11 km.",
+          "Set the upper bound the same way. Airliners cruise below the tropopause almost everywhere, and the highest subsonic level in normal use is around FL410, which is roughly 12.5 km. But that bound is useless here, because you already know the answer is above 11 and the aircraft ceiling is not a physical limit on the atmosphere. Reach further: the stratosphere runs well past 20 km, so take 25 km as an upper bound you are confident about.",
+          "Close the gap. The bounds are 11 km and 25 km, which is too wide to be a useful answer, so find a reason to move one. The reason available: the tropopause is driven by how deep the convection goes, and over the tropics the deepest thunderstorm tops you will hear reported reach around 18 km. Convection does not push far past the tropopause, so the tropopause is a little above the tops.",
+          "Take a value just above the tops rather than the middle of the original bracket."
+        ],
+        "result": "About 17 km. The accepted figure for the tropical tropopause is 16 to 18 km, so the estimate lands inside it. Note what did the work: not arithmetic, and not the wide initial bracket, but the one piece of physical reasoning that let the upper bound move from 25 km to something near the storm tops."
+      }
+    },
+    {
+      "type": "band",
+      "id": "altitude.airspace-bands",
+      "title": "What is happening at this level",
+      "estimatedMinutes": 5,
+      "question": "Levels are easier to hold as environments than as numbers. Sort each of these into what kind of flying is going on there.",
+      "bands": [
+        {
+          "label": "Circuit and local work",
+          "range": "surface to 3 000 ft AGL",
+          "guidance": "Training, pattern work, helicopters, and the layer where most cumulus bases sit on a summer afternoon."
+        },
+        {
+          "label": "Light aircraft cross country",
+          "range": "3 000 to 12 500 ft",
+          "guidance": "Unpressurised, no oxygen needed, and the whole of your early flying. The top of this band is a regulatory boundary, not an aerodynamic one."
+        },
+        {
+          "label": "Turboprop and low jet",
+          "range": "12 500 ft to FL290",
+          "guidance": "Oxygen or pressurisation required, altimeter setting changes to standard partway through at the transition altitude."
+        },
+        {
+          "label": "The airline band",
+          "range": "FL290 to FL410",
+          "guidance": "RVSM, 1 000 ft separation, and the busiest vertical band in the sky. Almost every flight you take as a passenger happens here."
+        },
+        {
+          "label": "Above the traffic",
+          "range": "above FL410",
+          "guidance": "Business jets at the low end, then very little until you reach specialised high-altitude aircraft. Separation reverts to 2 000 ft because there is room for it."
+        }
+      ]
+    },
+    {
+      "type": "field",
+      "id": "altitude.cloud-base-check",
+      "title": "Estimate a cloud base, then read the METAR",
+      "estimatedMinutes": 20,
+      "task": "On a day with scattered or broken cumulus, go outside and estimate the base of the cloud before you look anything up. Bracket it: it is well above the traffic pattern and well below the level airliners leave contrails at. Then pull the current METAR for your nearest airport and read the reported base. Do this on four separate days, because a single check tells you nothing about whether you were lucky. Cloud base is the one altitude you can practise on directly from the ground, and it is also the one you will be asked to judge most often as a low-time pilot.",
+      "report": "Enter four pairs of estimated and reported cloud bases in feet, with the date and the airport identifier for each."
+    },
+    {
+      "type": "field",
+      "id": "altitude.overhead-traffic",
+      "title": "Watch a real aircraft and guess its level",
+      "estimatedMinutes": 20,
+      "task": "Find an aircraft overhead that is clearly at cruise, guess its flight level from its apparent size and the look of the contrail if there is one, then look it up on any public flight tracking site and record the actual level. Do it for six aircraft across at least two days. Pay attention to which direction you miss in: almost everyone underestimates cruise levels badly at first, because an aircraft at FL370 looks much closer than it is and the sky offers no reference to scale it against.",
+      "report": "Enter six pairs of guessed and actual flight levels, with the aircraft type if the tracker gives it."
+    },
+    {
+      "type": "drill",
+      "id": "altitude.d1",
+      "question": "The base of the cumulus on an ordinary Florida summer afternoon.",
+      "answer": { "value": 4000, "unit": "ft" },
+      "references": ["altitude.pattern-altitude", "altitude.cabin-max"]
+    },
+    {
+      "type": "drill",
+      "id": "altitude.d2",
+      "question": "A sensible cruise altitude for a Cessna 172 on a 150 NM cross country.",
+      "answer": { "value": 6500, "unit": "ft" },
+      "references": ["altitude.pattern-altitude", "altitude.cabin-max"]
+    },
+    {
+      "type": "drill",
+      "id": "altitude.d3",
+      "question": "The field elevation at Denver International.",
+      "answer": { "value": 5434, "unit": "ft" },
+      "references": ["altitude.pattern-altitude", "altitude.cabin-max"]
+    },
+    {
+      "type": "drill",
+      "id": "altitude.d4",
+      "question": "The cruising level of a Boeing 737 on a two hour domestic sector.",
+      "answer": { "value": 37000, "unit": "ft" },
+      "references": ["altitude.rvsm-floor", "altitude.rvsm-ceiling"]
+    },
+    {
+      "type": "drill",
+      "id": "altitude.d5",
+      "question": "The altitude at which the standard atmosphere reaches 0 °C.",
+      "answer": { "value": 2308, "unit": "m" },
+      "references": ["altitude.pattern-altitude", "altitude.cabin-max"]
+    },
+    {
+      "type": "drill",
+      "id": "altitude.d6",
+      "question": "The height of the tropopause over the equator.",
+      "answer": { "value": 17000, "unit": "m" },
+      "references": [
+        "altitude.tropopause-isa",
+        { "label": "the top of the ISA isothermal layer", "value": 20000, "unit": "m" }
+      ]
+    },
+    {
+      "type": "drill",
+      "id": "altitude.d7",
+      "question": "The reported base of an overcast on a rainy Florida morning.",
+      "answer": { "value": 1500, "unit": "ft" },
+      "references": ["altitude.pattern-altitude", "altitude.cabin-max"]
+    },
+    {
+      "type": "drill",
+      "id": "altitude.d8",
+      "question": "FL240, given in metres.",
+      "answer": { "value": 7315, "unit": "m" },
+      "references": ["altitude.cabin-max", "altitude.everest"]
+    }
+  ]
+}
