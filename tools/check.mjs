@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const INDEX = fileURLToPath(new URL('../index.html', import.meta.url));
+const SW = fileURLToPath(new URL('../sw.js', import.meta.url));
 const PLAYWRIGHT = fileURLToPath(new URL('../node_modules/@playwright/test/package.json', import.meta.url));
 
 const passthrough = process.argv.slice(2);
@@ -28,9 +29,19 @@ function testsBlocker() {
   return null;
 }
 
+/** Why the offline check cannot run yet, or null when it can. */
+function offlineBlocker() {
+  if (!existsSync(SW)) return 'sw.js does not exist yet';
+  return null;
+}
+
 const steps = [
   { name: 'content', command: process.execPath, args: ['tools/validate-content.mjs', ...passthrough] },
   { name: 'rules', command: process.execPath, args: ['tools/lint-rules.mjs'] },
+  // The precache list in sw.js is hand maintained. This compares it against
+  // the files on disk so a unit added later cannot fall out of the cache
+  // unnoticed. It skips with a reason until the service worker exists.
+  { name: 'offline', command: process.execPath, args: ['tools/validate-offline.mjs'], blocker: offlineBlocker },
   // Every spec file under tests/ gates itself on the part of the site it
   // walks, and prints the reason when it skips. So this step runs as soon as
   // there is a page to load, and a spec covering a built part of the site is

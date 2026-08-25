@@ -487,6 +487,58 @@ for later: BUILD.md section 12 asks for teaching content to be at least half the
 against drills, and `explore` counts as teaching there. Whatever does that counting at step 10
 has to add it separately rather than reading `teaching`.
 
+## Step 9 in this build, step 11 in BUILD.md: service worker, offline, manifest
+
+**Built out of BUILD.md's order.** Its build order puts the service worker at step 11, after
+the teaching visuals and the full content set. Building it now costs nothing, because the
+precache list is checked against the files on disk by `tools/validate-offline.mjs`: content
+added at the later steps cannot fall out of the cache without `npm run check` saying so.
+
+**Silent takeover on update.** `install` precaches and calls `skipWaiting`, `activate` deletes
+every cache carrying the `gradation-assets-` prefix that is not the current one and claims the
+open pages. The alternative, a notice in settings offering to load a newer version, was
+rejected: it is user-facing copy and a control for a decision the learner has no way to make an
+informed choice about. The course is one set of files that move together, so there is nothing
+worth keeping from a previous version and nothing to ask about.
+
+**The cache name carries its own version, separate from the storage key.** `gradation-assets-v1`
+against `gradation.state.v1`. They version different things at different rates: the assets
+change on every deploy, the state shape changes almost never and needs a migration when it does.
+Tying them together would mean either pointless migrations or stale assets.
+
+**`cache.addAll` rather than a loop of puts.** It is atomic. A precache that fails half way
+rejects, the new worker never activates, and the previous one keeps serving. A course cached in
+part is worse than one not cached at all, because the gap only shows up offline.
+
+**Registration lives in `js/register-sw.js`, not in `js/main.js`.** Nothing about offline
+support should sit in front of `loadContent()`. It also keeps the file:// guard, which is the
+one line standing between a supported way to run this course and a console full of errors, in a
+file whose whole subject is that question.
+
+**A failed registration warns rather than errors.** Three specs read a console error as a
+failure, and rightly. Offline support being unavailable is not a broken course.
+
+**Navigation requests are answered from the cached entry point.** There is one document and the
+screens are hash routes, which never reach the worker at all. `tests/offline.spec.js` walks the
+map and a unit page with the network off, and reloads while deep in the course, because a
+navigation fallback that swallowed the hash would look fine until exactly that moment.
+
+**Runtime caching is on for same origin GETs that miss.** A unit JSON added by hand after a
+deploy is then offline on the next load without a version bump, which is the point of content
+being data rather than code. Only basic 200s are kept; opaque and cross-origin responses are
+never stored.
+
+**The stale cache test registers a second script URL.** `update()` finds `sw.js` byte identical
+and correctly installs nothing, and unregistering then registering the same URL while the page
+is still controlled revives the registration already active. Neither runs `activate`, so neither
+tests it. `./sw.js?lifecycle-test` is a registration the browser has not seen and runs the whole
+lifecycle against the same code.
+
+**Icons are hand-written SVG.** Two files, one plain and one padded to the maskable safe zone,
+drawn from the token colours. A PNG set would have meant a binary asset nobody in this
+repository can edit and a tool to generate it, which BUILD.md section 4 is explicit about not
+wanting.
+
 ## Proposed, not built
 
 **One shared value formatter.** `estimator.js`, `estimate-control.js` and `js/ranges.js` each

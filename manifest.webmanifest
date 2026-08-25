@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "Gradation",
+  "short_name": "Gradation",
+  "description": "A course that builds native metric intuition.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#eaece9",
+  "theme_color": "#eaece9",
+  "icons": [
+    {
+      "src": "./icons/gradation.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/gradation-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

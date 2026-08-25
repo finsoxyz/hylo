@@ -8,6 +8,7 @@
     "check": "node tools/check.mjs",
     "check:content": "node tools/validate-content.mjs",
     "check:rules": "node tools/lint-rules.mjs",
+    "check:offline": "node tools/validate-offline.mjs",
     "check:smoke": "playwright test",
     "serve": "node tools/serve.mjs"
   },
