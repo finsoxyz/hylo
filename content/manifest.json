@@ -30,6 +30,17 @@
         "mass-balance",
         "metar"
       ]
+    },
+    "extended": {
+      "title": "Extended",
+      "units": [
+        "energy",
+        "power",
+        "pressure-general",
+        "force",
+        "density",
+        "scale-extremes"
+      ]
     }
   }
 }

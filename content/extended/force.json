@@ -1,0 +1,297 @@
+{
+  "id": "force",
+  "tier": "extended",
+  "title": "Force",
+  "estimatedMinutes": 42,
+  "objectives": [
+    "Say why a kilogram is not a force, and give your own weight in newtons.",
+    "Work out the force from a mass and an acceleration without a factor appearing anywhere.",
+    "Give the thrust of a light aircraft and an airliner engine on the same scale as your own body weight."
+  ],
+  "summary": "A newton is the force that accelerates one kilogram by one metre per second every second. That definition has no number in it, and that is the whole reason the unit exists. The consequence people find hardest is that a kilogram is a mass and not a force: a 70 kg person does not weigh 70 kg in any sense a physicist would accept, they have a mass of 70 kg and a weight of about 687 newtons. The multiplier is gravity at 9.81 m/s², and the useful shortcut is that a newton is roughly the weight of an apple, or that ten newtons is roughly the weight of a kilogram. Once your own body weight is fixed at about 700 N, every other force in this unit can be counted against it: a hard bite is about half of you, a car braking hard is about ten of you, and a 737 engine at takeoff produces about a hundred and fifty of you.",
+  "furtherReading": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019, table 4, on the newton as a coherent derived unit.",
+    "NIST Special Publication 811, appendix B, on the kilogram-force and why it is deprecated, including the exact value of standard gravity as 9.806 65 m/s².",
+    "CFM International CFM56-7B engine specification, which gives takeoff thrust in kilonewtons.",
+    "FAA Pilot's Handbook of Aeronautical Knowledge, chapter 5, on the four forces in flight, which is where this unit meets the aviation tier."
+  ],
+  "glossary": [
+    { "term": "Newton", "symbol": "N", "definition": "The coherent unit of force. The force that accelerates one kilogram by one metre per second every second. Roughly the weight of an apple." },
+    { "term": "Kilonewton", "symbol": "kN", "definition": "A thousand newtons. The unit of vehicle and aircraft forces, and of structural loads." },
+    { "term": "Weight", "symbol": "N", "definition": "The force gravity exerts on a mass. Mass multiplied by 9.81 near the Earth's surface." },
+    { "term": "Standard gravity", "symbol": "g", "definition": "9.806 65 m/s² exactly, by definition. Real gravity varies by about 0.5% between the equator and the poles." },
+    { "term": "Thrust", "symbol": "kN", "definition": "The forward force an engine or propeller produces. Quoted in kilonewtons for jets, and it is a force rather than a power." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "force.mass-is-not-weight",
+      "title": "A kilogram is not a force",
+      "estimatedMinutes": 7,
+      "prose": "You have a mass of about 70 kilograms. You do not weigh 70 kilograms.\n\nYour weight is a force, it is measured in newtons, and it is your mass multiplied by gravity: 70 times 9.81, which is about 687 newtons.\n\nIn ordinary speech nobody makes this distinction and nothing bad happens, because everyone stays on the same planet and the conversion is a constant. In engineering, aviation and physics the distinction is load bearing, and this course is going to make it once properly so that the rest of the unit works.\n\nMass is how much matter something contains. It does not change with location. Take a 70 kg person to the Moon and they still have a mass of 70 kg.\n\nWeight is the force gravity exerts on that mass. Lunar gravity is about 1.62 m/s², so on the Moon that person weighs about 113 newtons instead of 687. Same mass, one sixth the weight.\n\nA bathroom scale, incidentally, measures force and displays mass. It reads the force you are pushing down with, divides by 9.81, and shows you the answer in kilograms, which is a sensible thing to display and is not what the instrument measured. On the Moon it would read about 11 kg, and it would not be malfunctioning.\n\nThe useful shortcuts. Ten newtons is roughly the weight of a kilogram. One newton is roughly the weight of an apple, which is where the story about Newton and the apple gets its only genuine connection to the unit. Your own weight in newtons is your mass in kilograms with a zero on the end, less about 2%.\n\nThere was a unit that papered over all of this, the kilogram-force, defined as the weight of a kilogram under standard gravity. It is deprecated and you will still meet it in older engineering documents and in some parts of the world. It is 9.806 65 newtons exactly. Its existence is understandable and its deprecation is right: a unit that lets you avoid noticing the difference between mass and force is a unit that lets the difference bite you somewhere you were not looking."
+      ,
+      "visual": "force.mass-vs-weight",
+      "visualSpec": {
+        "kind": "comparison-pair",
+        "note": "The same person drawn twice, on Earth and on the Moon, with the mass label identical in both and the weight arrow drawn at true relative length, one sixth on the right. A bathroom scale under each, showing what it would display, so the instrument's behaviour is part of the drawing.",
+        "elements": [
+          { "label": "on Earth", "detail": "mass 70 kg, weight 687 N, gravity 9.81 m/s², scale reads 70" },
+          { "label": "on the Moon", "detail": "mass 70 kg, weight 113 N, gravity 1.62 m/s², scale reads 11.5" },
+          { "label": "the arrows", "detail": "weight drawn as a downward arrow at true relative length in each case" }
+        ],
+        "monospaceValues": ["70 kg", "687 N", "113 N", "9.81", "1.62"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "force.no-factor",
+      "title": "The definition with no number in it",
+      "estimatedMinutes": 6,
+      "prose": "A newton is the force that accelerates one kilogram by one metre per second every second.\n\nRead that again and notice what is missing. There is no constant. No 32, no 386, no conversion tucked away at the end. Mass in kilograms times acceleration in metres per second squared gives force in newtons, and that is the entire relationship.\n\nThis is what coherence means in practice, and force is where it is most obvious, because the non-coherent version of this calculation is genuinely difficult. Any system where mass and force share a unit name has to introduce a constant to keep the arithmetic honest, and that constant then has to be remembered, applied in the right direction, and not applied twice.\n\nRun a case. A car of 1350 kg braking hard decelerates at about 8 m/s². The force on it is 1350 times 8, which is 10 800 newtons, about 10.8 kN. And that force comes from four contact patches each about the size of your hand, which is why tyres matter as much as brakes.\n\nAnother. A 70 kg pilot pulling 3 g in a turn experiences a force of 70 times 3 times 9.81, about 2060 newtons, pushing them into the seat. That is three times their own weight, which is what 3 g means and is why the unit is written that way.\n\nAnd the aviation case, which is where this unit earns its place in the tier. A 737-800 engine produces about 107 kilonewtons of takeoff thrust. Two of those is 214 kN. The aircraft's weight at maximum mass is 79 000 times 9.81, about 775 kN. So the thrust is a bit over a quarter of the weight, which is the thrust to weight ratio and is the number that decides how quickly it gets off the ground.\n\nEvery one of those was a multiplication with no lookup in it. That is the property, and it is why the newton exists rather than a unit that would have felt more natural to name."
+      ,
+      "visual": "force.f-equals-ma",
+      "visualSpec": {
+        "kind": "chain-diagram",
+        "note": "The three quantities as boxes with the relationship drawn as plain lines carrying only the operation. Beside it, three worked cases at true relative arrow length: the braking car, the pilot in a turn, the engine at takeoff. The absence of any constant on any line is the content.",
+        "elements": [
+          { "label": "kg times m/s²", "detail": "gives N, with nothing else on the line" },
+          { "label": "braking car", "detail": "1350 kg at 8 m/s², 10.8 kN" },
+          { "label": "pilot at 3 g", "detail": "70 kg at 29.4 m/s², 2060 N" },
+          { "label": "engine at takeoff", "detail": "107 kN per engine against 775 kN of aircraft weight" }
+        ],
+        "monospaceValues": ["10.8 kN", "2060 N", "107 kN", "775 kN"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "force.your-own-body",
+      "title": "Counting forces against yourself",
+      "estimatedMinutes": 6,
+      "prose": "Force has no natural human reference the way length and mass do, because you cannot look at a force. What you can do is use your own weight, which is about 700 newtons and which you experience continuously.\n\nOnce that is fixed, every force in this unit becomes a count.\n\nA firm handshake is about 400 N of grip, which is over half your weight concentrated in a hand. A hard human bite is around 700 N at the molars, which is your entire body weight. A car braking hard is about 11 kN, which is fifteen of you. A light aircraft propeller at full power produces about 2.5 kN of static thrust, which is three and a half of you. A 737 engine at takeoff is 107 kN, which is a hundred and fifty of you.\n\nThose counts are worth having because forces are otherwise abstract. Nobody has an intuition for a kilonewton. Everybody has an intuition for their own weight, because they carry it up stairs.\n\nThe one that surprises people is the bite. Human jaw muscles produce a force comparable to a whole body weight, concentrated on a few square millimetres of tooth, which is why teeth crack nuts and why a jaw injury is serious. The pressure there, force over area, is enormous even though the force is ordinary.\n\nThat connection is worth carrying out of this unit. A modest force on a small area is a large pressure, and a large force on a large area is a modest one. A person standing on a floor and a person standing on a drawing pin apply the same force and produce completely different outcomes, and the only thing that changed was the area.\n\nWhich is to say: force alone rarely tells you what will happen. Force and the area it acts through, together, do."
+      ,
+      "visual": "force.body-counts",
+      "visualSpec": {
+        "kind": "log-strip",
+        "note": "A logarithmic force scale from 1 N to 1 MN with the human body weight marked as the reference, and every other force labelled with its count in body weights rather than only with its value. The apple at 1 N sits at the far left as the unit itself.",
+        "elements": [
+          { "label": "an apple", "detail": "about 1 N, the unit made physical" },
+          { "label": "a bag of sugar", "detail": "about 10 N" },
+          { "label": "a firm grip", "detail": "400 N, about 0.6 of a body weight" },
+          { "label": "your own weight", "detail": "700 N, drawn as the reference line" },
+          { "label": "a hard bite", "detail": "700 N, one body weight" },
+          { "label": "a car braking hard", "detail": "11 kN, about 15 body weights" },
+          { "label": "a 737 engine at takeoff", "detail": "107 kN, about 150 body weights" }
+        ],
+        "monospaceValues": ["1 N", "700 N", "11 kN", "107 kN"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "force.anchors-human",
+      "title": "Forces at human scale",
+      "estimatedMinutes": 5,
+      "intro": "Four references you can produce or experience. The body weight figure is the one to build everything else against, because it is the only force you feel continuously.",
+      "anchors": [
+        {
+          "id": "apple",
+          "label": "The weight of an apple",
+          "value": 1,
+          "unit": "N",
+          "note": "About 102 g under gravity gives almost exactly one newton. The most useful physical picture of the unit there is, and the only true part of the story about Newton and the apple.",
+          "source": "A mass of 101.97 g under standard gravity of 9.806 65 m/s² weighs exactly 1 N. A medium apple is 100 to 150 g."
+        },
+        {
+          "id": "kilogram-weight",
+          "label": "The weight of one kilogram",
+          "value": 9.81,
+          "unit": "N",
+          "note": "The number that connects this unit to the mass unit. Ten newtons to the kilogram is close enough for every estimate you will make and is 2% high.",
+          "source": "Standard gravity is defined as exactly 9.806 65 m/s². Real gravity varies from about 9.78 at the equator to 9.83 at the poles."
+        },
+        {
+          "id": "grip",
+          "label": "A firm adult grip",
+          "value": 400,
+          "unit": "N",
+          "note": "Over half a body weight through one hand. Grip strength is measured routinely in medicine because it turns out to predict a good deal about general health.",
+          "source": "Adult male mean grip strength is about 45 kgf, which is 440 N; adult female mean is about 27 kgf, which is 265 N, from published dynamometry norms."
+        },
+        {
+          "id": "body-weight",
+          "label": "An adult's own weight",
+          "value": 700,
+          "unit": "N",
+          "note": "Roughly 71 kg under gravity. The reference to count every other force against, because you carry it up stairs and have direct experience of it.",
+          "source": "A 71 kg mass under standard gravity weighs 697 N. Adult masses in the United States average higher, giving weights nearer 890 N for men and 760 N for women."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "force.anchors-machines",
+      "title": "Forces from machines",
+      "estimatedMinutes": 5,
+      "intro": "Four references above anything a body produces. The two aircraft figures are the ones this unit exists to make legible.",
+      "anchors": [
+        {
+          "id": "braking-car",
+          "label": "A car braking hard",
+          "value": 11000,
+          "unit": "N",
+          "note": "About 11 kN, or fifteen body weights, transmitted through four contact patches each about the size of a hand. This is the force that decides stopping distance and it is limited by the tyres rather than by the brakes.",
+          "source": "A 1350 kg car decelerating at about 8 m/s², which is a firm emergency stop on dry asphalt, gives 10 800 N."
+        },
+        {
+          "id": "cessna-thrust",
+          "label": "Cessna 172 propeller, static thrust",
+          "value": 2500,
+          "unit": "N",
+          "note": "About 2.5 kN, which is three and a half body weights, moving an aircraft of 1157 kg. Propeller thrust falls as speed rises, so this is the figure at the start of the takeoff roll rather than in the cruise.",
+          "source": "Measured and published static thrust for a 180 hp Cessna 172 with a fixed pitch propeller is commonly 2200 to 2700 N."
+        },
+        {
+          "id": "jet-thrust",
+          "label": "A 737 engine at takeoff thrust",
+          "value": 107000,
+          "unit": "N",
+          "note": "107 kN per engine, about a hundred and fifty body weights, and there are two. The pair produce a bit over a quarter of the aircraft's weight, which is the thrust to weight ratio that gets it airborne.",
+          "source": "CFM International CFM56-7B27 specification: takeoff thrust 121.4 kN. Lower rated variants fitted to the 737-800 produce 107 to 117 kN."
+        },
+        {
+          "id": "airliner-weight",
+          "label": "A 737 at maximum takeoff mass, its weight",
+          "value": 775000,
+          "unit": "N",
+          "note": "775 kN, from 79 000 kg under gravity. Worth having alongside the thrust figure, because the ratio between the two is what an aircraft's takeoff performance is made of.",
+          "source": "79 016 kg maximum takeoff mass under standard gravity gives 775 000 N."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "force.unit-iteration",
+      "title": "Unit iteration",
+      "estimatedMinutes": 7,
+      "strategy": "unit-iteration",
+      "prose": "Unit iteration for force means counting body weights, and it works for the same reason counting people worked for power: it is the only reference you have direct experience of.\n\nThe count stays useful across four decades. A grip is under one. A car braking is fifteen. A jet engine is a hundred and fifty. Beyond about a thousand the count stops being picturable and the figure should be handled as a number instead.\n\nThe discipline is fixing your own weight in newtons once, properly, rather than using the round 700 if yours is 850. The reference has to be yours for the same reason the step length does.",
+      "workedExample": {
+        "setup": "You want to know the force on a seatbelt in a crash, and whether the numbers people quote are plausible.",
+        "steps": [
+          "Start from your own weight, measured: say 68 kg, so about 667 N.",
+          "Get the deceleration. A crash from 50 km/h stopping in about half a metre of crumple is a deceleration of roughly 190 m/s², which is about 20 g.",
+          "So the force is your mass times that: 68 times 190, about 12 900 N.",
+          "Count it in body weights: about 19 of you.",
+          "Check it against the belt. Seatbelt webbing is tested to around 25 to 30 kN, so a 13 kN load is inside its rating with margin, which is why belts hold."
+        ],
+        "result": "About 13 kN, or nineteen body weights. The count is what makes it real: nineteen people standing on you, for a tenth of a second. That is a more useful thing to carry than the number, and it is the sort of figure that changes behaviour, which the number alone does not."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "force.subdivision",
+      "title": "Subdivision",
+      "estimatedMinutes": 6,
+      "strategy": "subdivision",
+      "prose": "Subdivision for force means splitting a total load between the things carrying it, which is the step people skip and the one that changes the answer most.\n\nA force applied to an object is rarely carried by one thing. A car's weight is on four wheels, a table's load is on four legs, an aircraft's weight is on three wheels but not evenly. Dividing by the number of supports, and then thinking about whether the division is even, is where the useful answer comes from.\n\nThe error to avoid is assuming an even split when the geometry says otherwise. A nosewheel carries far less than a main wheel, and a table with one short leg carries nothing on it at all.",
+      "workedExample": {
+        "setup": "You want to know whether a shelf bracket rated at 25 kg will hold a row of books.",
+        "steps": [
+          "Get the load. A metre of shelf packed with books is about 20 kg, so its weight is about 196 N.",
+          "Split it between the brackets. Two brackets on a metre of shelf, so about 98 N each, if the load is even.",
+          "Check whether it is even. Books are packed along the whole length, so yes, near enough.",
+          "Now put the rating into the same units. A bracket rated at 25 kg means it holds a mass of 25 kg, so a force of about 245 N.",
+          "Compare: 98 N against 245 N. Comfortable, by a factor of two and a half."
+        ],
+        "result": "It holds, with margin. Notice the step that mattered: the rating was quoted as a mass and the load was worked as a force, and comparing them required putting both on the same footing. A rating in kilograms is a rating on a force, expressed in the unit people find easier, and that is the deprecated kilogram-force appearing in ordinary life under another name."
+      }
+    },
+    {
+      "type": "band",
+      "id": "force.scale-bands",
+      "title": "What can produce that",
+      "estimatedMinutes": 4,
+      "question": "Force is recognised by what could generate it. Sort each case into the band that says what kind of thing is involved.",
+      "bands": [
+        {
+          "label": "A hand",
+          "range": "under about 500 N",
+          "guidance": "Lifting, gripping, pushing a door. Anything one person can apply with one limb. The apple at 1 N sits at the bottom of this band and a firm grip near the top."
+        },
+        {
+          "label": "A body",
+          "range": "about 500 N to 5 kN",
+          "guidance": "Standing on something, a hard bite, a light aircraft propeller, a person jumping. Between one and about seven body weights."
+        },
+        {
+          "label": "A vehicle",
+          "range": "about 5 kN to 200 kN",
+          "guidance": "A car braking, a tow rope, a jet engine, a structural member in a building. Tens to hundreds of body weights, and everything in this band is engineered rather than chosen."
+        },
+        {
+          "label": "A structure",
+          "range": "over about 200 kN",
+          "guidance": "An aircraft's total weight, a bridge span, a building foundation. Nothing that moves under its own power reaches this except by being very large."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "force.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 6,
+      "intro": "The force questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. Hold your own weight in newtons while doing them and count against it, which is the technique that makes an abstract unit arrive quickly."
+    },
+    {
+      "type": "field",
+      "id": "force.weigh-yourself-in-newtons",
+      "title": "Work out your own weight, and five others",
+      "estimatedMinutes": 15,
+      "task": "Weigh yourself and multiply by 9.81 to get your weight in newtons. Write it down and keep it, because it is the reference every other force in this unit is counted against. Then find five objects with a mass printed on them, a bag of flour, a bottle of drink, a dumbbell, a bag of pet food, and work out each one's weight in newtons. Estimate each before you calculate. What you are building is the sense that a newton is a small thing and that ordinary objects are tens or hundreds of them.",
+      "report": "Enter your own weight in newtons, and the heaviest object you converted."
+    },
+    {
+      "type": "field",
+      "id": "force.spring-scale",
+      "title": "Pull against a spring scale",
+      "estimatedMinutes": 20,
+      "task": "Get a spring scale or a luggage scale, which reads in kilograms and is therefore reading a force and dividing by 9.81. Pull on it as hard as you can with one hand and note the reading, then convert to newtons. Do the same with two hands, and with one leg braced against something solid. Compare your one-handed figure against the 400 N grip anchor. Then hang the scale from something and lift objects with it to feel the difference between a force you generate and a weight you support, which the same instrument reads identically.",
+      "report": "Enter your maximum one-handed pull in newtons and your maximum two-handed pull in newtons."
+    },
+    {
+      "type": "drill",
+      "id": "force.d1",
+      "question": "The weight of a full 2 litre bottle of drink.",
+      "answer": { "value": 21, "unit": "N" },
+      "references": ["force.kilogram-weight", "force.grip"]
+    },
+    {
+      "type": "drill",
+      "id": "force.d2",
+      "question": "The weight of a loaded school bag.",
+      "answer": { "value": 60, "unit": "N" },
+      "references": ["force.kilogram-weight", "force.grip"]
+    },
+    {
+      "type": "drill",
+      "id": "force.d3",
+      "question": "The force a hard human bite produces at the molars.",
+      "answer": { "value": 700, "unit": "N" },
+      "references": ["force.grip", "force.cessna-thrust"]
+    },
+    {
+      "type": "drill",
+      "id": "force.d4",
+      "question": "The weight of a mid-size sedan.",
+      "answer": { "value": 13200, "unit": "N" },
+      "references": ["force.braking-car", "force.jet-thrust"]
+    },
+    {
+      "type": "drill",
+      "id": "force.d5",
+      "question": "The weight of a Cessna 172 at maximum takeoff mass.",
+      "answer": { "value": 11350, "unit": "N" },
+      "references": ["force.cessna-thrust", "force.jet-thrust"]
+    }
+  ]
+}

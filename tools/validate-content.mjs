@@ -95,12 +95,18 @@ const SCHEMA = {
 // script, not a conversion table in the product (BUILD.md section 3, rule 1).
 // It is never imported by anything that ships.
 const DIMENSIONS = {
-  length: { um: 1e-6, µm: 1e-6, mm: 1e-3, cm: 1e-2, m: 1, km: 1e3, Mm: 1e6, ft: 0.3048, in: 0.0254, NM: 1852 },
+  length: { nm: 1e-9, um: 1e-6, µm: 1e-6, mm: 1e-3, cm: 1e-2, m: 1, km: 1e3, Mm: 1e6, ft: 0.3048, in: 0.0254, NM: 1852, AU: 1.495978707e11 },
   mass: { mg: 1e-6, g: 1e-3, kg: 1, t: 1e3, tonne: 1e3, tonnes: 1e3, lb: 0.45359237 },
   volume: { mL: 1e-3, ml: 1e-3, L: 1, l: 1, m3: 1e3, 'm³': 1e3 },
   area: { cm2: 1e-4, 'cm²': 1e-4, m2: 1, 'm²': 1, ha: 1e4, hectare: 1e4, km2: 1e6, 'km²': 1e6 },
   speed: { 'm/s': 1, 'km/h': 1 / 3.6, kt: 1852 / 3600, kts: 1852 / 3600, knot: 1852 / 3600, knots: 1852 / 3600 },
-  pressure: { Pa: 1, hPa: 100, kPa: 1000, mb: 100, bar: 1e5, inHg: 3386.389 },
+  pressure: { Pa: 1, hPa: 100, kPa: 1000, MPa: 1e6, mb: 100, bar: 1e5, inHg: 3386.389 },
+  // The extended tier. Energy on the joule, power on the watt, force on the
+  // newton. The calorie is the thermochemical one, 4.184 J exactly, and the
+  // food Calorie is a kilocalorie, which that unit spends a lesson on.
+  energy: { J: 1, kJ: 1e3, MJ: 1e6, GJ: 1e9, Wh: 3600, kWh: 3.6e6, cal: 4.184, kcal: 4184 },
+  power: { W: 1, kW: 1e3, MW: 1e6, GW: 1e9, hp: 745.6999 },
+  force: { N: 1, kN: 1e3, MN: 1e6 },
   // Mass per unit volume, on the base kg per cubic metre. Aviation fuel is
   // quoted in kg/L and materials in g/cm3, and both are the same dimension.
   density: { 'kg/m3': 1, 'kg/m³': 1, 'kg/L': 1000, 'g/cm3': 1000, 'g/cm³': 1000, 'g/mL': 1000 },

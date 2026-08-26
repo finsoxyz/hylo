@@ -1,0 +1,300 @@
+{
+  "id": "density",
+  "tier": "extended",
+  "title": "Density",
+  "estimatedMinutes": 42,
+  "objectives": [
+    "Give the density of water, air, aluminium and steel from memory, and use water as the reference the others are counted against.",
+    "Work out an object's mass from its volume and what it is made of, to within 20%.",
+    "Say why air density matters to an aircraft and what makes it fall on a hot afternoon."
+  ],
+  "summary": "Density is mass divided by volume, and it is the number that connects the two units you already have. The metric system makes it unusually easy to hold because water is 1000 kg per cubic metre, exactly by design rather than by coincidence, so every other density can be carried as a multiple of water: ice just under, concrete two and a half times, aluminium two and three quarters, steel eight, lead eleven, gold nineteen. Air is the one worth knowing precisely because it is the one that moves: 1.225 kg per cubic metre in the standard atmosphere, and it falls with heat, with altitude and with humidity. That last point is where this unit meets aviation. An aircraft's wings, propeller and engine all work on the air they are moving through, and on a hot humid Florida afternoon there is measurably less of it, which is why takeoff performance charts have a temperature column.",
+  "furtherReading": [
+    "ICAO Doc 7488, Manual of the ICAO Standard Atmosphere, which gives sea level density as 1.225 kg per cubic metre alongside the pressure and temperature figures.",
+    "CRC Handbook of Chemistry and Physics, density tables, which is the standard reference for material densities and gives the temperature each figure was measured at.",
+    "FAA Pilot's Handbook of Aeronautical Knowledge, chapter 11, on density altitude and its effect on takeoff and climb performance.",
+    "US Forest Products Laboratory, Wood Handbook, on wood density by species and moisture content, which is the clearest illustration that some materials do not have a density at all."
+  ],
+  "glossary": [
+    { "term": "Density", "symbol": "kg/m³", "definition": "Mass divided by volume. The number that turns a size you can see into a mass you cannot." },
+    { "term": "Relative density", "symbol": "", "definition": "Density compared with water. A material of relative density 2.7 is 2.7 times as dense as water. Also called specific gravity." },
+    { "term": "Air density", "symbol": "kg/m³", "definition": "1.225 kg per cubic metre in the standard atmosphere at sea level. Falls with heat, with altitude and with humidity." },
+    { "term": "Density altitude", "symbol": "", "definition": "The altitude at which the standard atmosphere has the density the air actually has here today. The height the aircraft behaves as if it were at." },
+    { "term": "Buoyancy", "symbol": "", "definition": "The upward force on something immersed in a fluid, equal to the weight of fluid it displaces. Whether a thing floats is a comparison of densities." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "density.water-is-the-reference",
+      "title": "Everything is counted against water",
+      "estimatedMinutes": 6,
+      "prose": "Water is 1000 kilograms per cubic metre. That is not an accident and it is not a rounding: the metric system was built around it, and the whole system of densities inherits the convenience.\n\nWhich means you do not have to remember densities. You have to remember multiples of water, and there are about seven worth carrying.\n\nBalsa, 0.15. Dry softwood, 0.5. Ice, 0.92. Water, 1. Concrete, 2.4. Aluminium, 2.7. Steel, 7.85. Lead, 11.3. Gold, 19.3.\n\nRead as multiples those are easy. Read as absolute figures they are nine numbers to memorise. Same information, and the version anchored to a reference costs a fraction of the effort, which is the principle this whole course is built on applied to a table.\n\nThe multiples also do work the absolute figures do not. Anything below 1 floats in water and anything above sinks, so the list is also a flotation table read straight down. Ice at 0.92 floats with 8% of it above the surface, which is where the expression about the tip of an iceberg comes from and is a much smaller fraction than most people picture.\n\nGold at 19.3 is worth stopping on. A cubic metre of it would be 19.3 tonnes, and a bar the size of a small paperback is about 12 kg, which is why the physical props in films are always visibly wrong: a person carrying a bag of gold bars like a bag of shopping is carrying something that would not lift.\n\nThe one to hold precisely is aluminium against steel, at 2.7 against 7.85. That ratio, close to three, is why aircraft are built the way they are. The same component in aluminium is roughly a third of the mass, and in aviation mass is the constraint everything else is traded against.\n\nAnd the caution, which the mass unit made and is worth repeating: wood is not a material with a density. Balsa is 0.15 and lignum vitae is over 1.2, so it sinks. Wood is a category, and a density for it is a statement about a species and a moisture content."
+      ,
+      "visual": "density.multiples-of-water",
+      "visualSpec": {
+        "kind": "equal-volume-comparison",
+        "note": "One fixed volume repeated across a row, each filled with a different material, with the mass beside each drawn as a bar at true relative length. The water column drawn as the reference line down the middle so floating and sinking are read as above and below it rather than stated.",
+        "elements": [
+          { "label": "balsa", "detail": "0.15 times water" },
+          { "label": "dry softwood", "detail": "0.5" },
+          { "label": "ice", "detail": "0.92, with the 8% above the waterline drawn" },
+          { "label": "water", "detail": "1.00, the reference" },
+          { "label": "concrete", "detail": "2.4" },
+          { "label": "aluminium", "detail": "2.7" },
+          { "label": "steel", "detail": "7.85" },
+          { "label": "lead", "detail": "11.3" },
+          { "label": "gold", "detail": "19.3" }
+        ],
+        "monospaceValues": ["0.15", "0.92", "1.00", "2.7", "7.85", "19.3"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "density.air",
+      "title": "Air has a density and it moves",
+      "estimatedMinutes": 7,
+      "prose": "Air is 1.225 kilograms per cubic metre at sea level in the standard atmosphere. About eight hundred times less dense than water, and not zero, which is the part people forget.\n\nThe air in an ordinary bedroom, say 4 by 3 by 2.4 metres, is about 29 cubic metres, which is about 35 kilograms of air. That is a person's worth of mass, floating around you, and you have never noticed it.\n\nWhat matters about air density is that it is the one density in this unit that changes substantially under ordinary conditions, and three things move it.\n\nAltitude. At 3 km the density is about 0.91 kg per cubic metre, roughly three quarters of sea level. At 11 km, where airliners cruise, it is about 0.36, under a third.\n\nTemperature. Warm air is less dense: at 35 degrees at sea level, density is about 1.15 rather than 1.225, so about 6% down.\n\nHumidity. This one is counterintuitive and worth getting right. Humid air is less dense than dry air, not more. A water molecule has a lower mass than the nitrogen or oxygen molecule it displaces, so adding water vapour to air makes it lighter. Everybody's intuition says humid air feels heavy, and everybody's intuition is wrong about the physics.\n\nStack all three and you have the reason Florida takeoff performance is what it is. A hot humid afternoon at a low airfield can behave like a cool day a kilometre higher, and that combined figure is called density altitude.\n\nIt matters because everything about how an aircraft flies depends on the air it is working with. The wing generates lift from the air flowing over it, the propeller pushes against the air, and the engine burns the oxygen in it. Reduce the density by 10% and all three suffer at once. Takeoff runs get longer, climb rates fall, and the aircraft that leapt off the runway in January is sluggish in July.\n\nWhich is one of the clearest cases in this whole course of a measurement intuition being a safety matter rather than an academic one. The runway did not change length. The air did."
+      ,
+      "visual": "density.air-density",
+      "visualSpec": {
+        "kind": "multi-axis-plot",
+        "note": "Air density as the vertical axis, with three separate horizontal panels sharing it: against altitude, against temperature, against humidity. The humidity panel is the important one because its slope goes the way most people do not expect, so it should be drawn at a scale that makes the direction unmistakable.",
+        "elements": [
+          { "label": "against altitude", "detail": "1.225 at sea level, 0.91 at 3 km, 0.36 at 11 km" },
+          { "label": "against temperature", "detail": "1.225 at 15 degrees, about 1.15 at 35 degrees" },
+          { "label": "against humidity", "detail": "falling as humidity rises, drawn with the direction marked explicitly" },
+          { "label": "density altitude", "detail": "the combined effect, shown as an arrow from a hot humid sea level point across to its equivalent standard altitude" }
+        ],
+        "monospaceValues": ["1.225", "1.15", "0.9", "0.38"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "density.what-floats",
+      "title": "Floating is a comparison, not a property",
+      "estimatedMinutes": 6,
+      "prose": "Whether something floats has nothing to do with how heavy it is and everything to do with how its density compares with the fluid around it.\n\nA steel ship floats. Steel is 7.85 times water. The ship floats because it is not made of solid steel: it is a shell around a large volume of air, and the average density of the whole thing, hull plus air, is below 1.\n\nThat is the correction worth making, because the usual explanation, that a ship floats because of its shape, is a description rather than a mechanism. The shape matters only because of what it does to the average density.\n\nThe general statement is that an object immersed in a fluid experiences an upward force equal to the weight of the fluid it displaces. If that force exceeds its own weight it rises, and if not it sinks. Written in densities, an object less dense than the fluid floats. That is all of it.\n\nThe same rule runs in air, and this is where it stops feeling obvious. A helium balloon rises because helium at 0.18 kg per cubic metre is less dense than air at 1.225. A hot air balloon rises because heating air to about 100 degrees drops its density to around 0.95, which is a 20% reduction, and a 20% reduction across the volume of a balloon is enough to lift a basket and several people. Twenty per cent of not very much, multiplied by a very large volume.\n\nThat is why hot air balloons are the size they are. Nothing about the design is arbitrary: the envelope has to be large enough that a fifth of the mass of the air it contains exceeds the mass of everything else.\n\nAn aircraft does none of this. It is far denser than air and it stays up by pushing air downward continuously, which costs energy for as long as it is flying. A balloon is displacing and a wing is deflecting, and the difference is the reason one can stay up for free and the other cannot."
+      ,
+      "visual": "density.flotation",
+      "visualSpec": {
+        "kind": "comparison-set",
+        "note": "Four cases drawn against their fluid: a solid steel block sinking, a hollow hull floating with its waterline marked, a helium balloon rising in air, a hot air balloon rising. Each labelled with its average density against the fluid's, so the comparison is the visible content in all four.",
+        "elements": [
+          { "label": "solid steel", "detail": "7.85 against water at 1.00, sinks" },
+          { "label": "a hull", "detail": "average density under 1.00 including its air, floats, waterline drawn" },
+          { "label": "helium balloon", "detail": "0.18 against air at 1.225, rises" },
+          { "label": "hot air balloon", "detail": "about 0.95 against 1.225, a 20% reduction over a very large volume" }
+        ],
+        "monospaceValues": ["7.85", "1.00", "0.18", "1.225", "0.95"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "density.anchors-solids",
+      "title": "Materials you can pick up",
+      "estimatedMinutes": 5,
+      "intro": "Four references, all quoted as multiples of water as well as in the coherent unit, because the multiple is the form worth memorising.",
+      "anchors": [
+        {
+          "id": "water",
+          "label": "Water",
+          "value": 1000,
+          "unit": "kg/m³",
+          "note": "The reference every other density here is counted against, and 1000 by design rather than by coincidence. Its maximum density is at about 4 degrees rather than at freezing, which is why lakes freeze from the top.",
+          "source": "Water density is 999.97 kg per cubic metre at its maximum, about 3.98 degrees Celsius, and 998.2 at 20 degrees."
+        },
+        {
+          "id": "pine",
+          "label": "Dry softwood",
+          "value": 500,
+          "unit": "kg/m³",
+          "note": "Half of water, so it floats with half of it submerged. Treat this as a category rather than a figure: balsa is 150 and lignum vitae is over 1200 and sinks.",
+          "source": "US Forest Products Laboratory Wood Handbook: southern yellow pine at 12% moisture content is about 510 to 590 kg per cubic metre; spruce is nearer 400."
+        },
+        {
+          "id": "aluminium",
+          "label": "Aluminium",
+          "value": 2700,
+          "unit": "kg/m³",
+          "note": "2.7 times water and about a third of steel. That ratio is the reason aircraft are built out of it, and the reason a light aircraft can be pushed by hand across a level apron.",
+          "source": "CRC Handbook of Chemistry and Physics: aluminium 2.70 g per cubic centimetre at 20 degrees. Aerospace alloys sit between 2.66 and 2.80."
+        },
+        {
+          "id": "steel",
+          "label": "Steel",
+          "value": 7850,
+          "unit": "kg/m³",
+          "note": "Nearly eight times water, and the density most people use as their mental default for metal, which makes them overestimate the mass of anything aluminium by a factor of three.",
+          "source": "CRC Handbook of Chemistry and Physics: iron 7.87 g per cubic centimetre. Common carbon steels are 7.75 to 8.05 depending on alloy."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "density.anchors-fluids",
+      "title": "Densities that move",
+      "estimatedMinutes": 5,
+      "intro": "Four references at the light end. The air figure is the one to know precisely, because unlike every solid in this unit it changes under ordinary conditions and the change has consequences.",
+      "anchors": [
+        {
+          "id": "air",
+          "label": "Air at sea level, standard atmosphere",
+          "value": 1.225,
+          "unit": "kg/m³",
+          "note": "About 800 times less dense than water and not zero. The air in an ordinary bedroom masses about 35 kg. Falls with heat, with altitude and, counterintuitively, with humidity.",
+          "source": "ICAO Doc 7488, Manual of the ICAO Standard Atmosphere: sea level density 1.225 kg per cubic metre at 15 degrees Celsius and 1013.25 hPa."
+        },
+        {
+          "id": "air-hot",
+          "label": "Air on a hot Florida afternoon",
+          "value": 1.15,
+          "unit": "kg/m³",
+          "note": "About 6% below standard from temperature alone, before humidity is counted. Every aircraft performance figure degrades together, because wing, propeller and engine all work on the same air.",
+          "source": "Dry air at 35 degrees Celsius and 1013.25 hPa has a density of about 1.146 kg per cubic metre, from the ideal gas relationship."
+        },
+        {
+          "id": "jet-fuel",
+          "label": "Jet A",
+          "value": 804,
+          "unit": "kg/m³",
+          "note": "About 0.8 times water, which is why fuel floats on water and why water contamination settles to the bottom of a tank where it can be drained. The figure is a working nominal inside a specification range of 775 to 840.",
+          "source": "ASTM D1655: Jet A density at 15 degrees Celsius between 775 and 840 kg per cubic metre, nominal 804."
+        },
+        {
+          "id": "helium",
+          "label": "Helium",
+          "value": 0.18,
+          "unit": "kg/m³",
+          "note": "About a seventh the density of air, which is what makes a balloon rise. Hydrogen is half of that again and was used until the fire risk stopped it.",
+          "source": "Helium density at 0 degrees Celsius and 101.325 kPa is 0.1786 kg per cubic metre."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "density.unit-iteration",
+      "title": "Unit iteration",
+      "estimatedMinutes": 7,
+      "strategy": "unit-iteration",
+      "prose": "Unit iteration for density means counting cubic metres of water. Because water is exactly 1000 kg per cubic metre, a volume in cubic metres is directly a mass in tonnes, and every other material is that mass multiplied by its own figure.\n\nThat makes the whole calculation two steps: get the volume, multiply by the water-relative density, and read the answer in tonnes.\n\nThe discipline is getting the volume in cubic metres rather than in litres, because a factor of a thousand between them is where the errors live.",
+      "workedExample": {
+        "setup": "You want the mass of a granite kitchen worktop, 2.4 m long, 0.6 m deep, 30 mm thick.",
+        "steps": [
+          "Volume first, in cubic metres. 2.4 times 0.6 times 0.03 is 0.0432 cubic metres.",
+          "Count that as water. 0.0432 cubic metres of water is 43.2 kg.",
+          "Now multiply by the material. Granite is about 2.7 times water, the same as aluminium as it happens.",
+          "43.2 times 2.7 is about 117 kg.",
+          "Sanity check against the handling bands from the mass unit. A hundred and seventeen kilograms is well past what one person carries, which is why worktops arrive with three people and why they are fitted before the cabinets are loaded."
+        ],
+        "result": "About 117 kg. The step worth noticing is the second: turning the volume into a mass of water first, and only then applying the material. Doing it that way keeps the awkward number, the volume, separate from the easy one, the multiple, and an error in either is visible rather than buried in a single product."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "density.bracketing",
+      "title": "Bracketing",
+      "estimatedMinutes": 6,
+      "strategy": "bracketing",
+      "prose": "Bracketing for density is almost trivial once water is the reference, because the whole range of ordinary materials sits between about 0.1 and 20 times it, and almost everything you handle is between 0.5 and 8.\n\nThe move is to ask whether the thing floats. That single question splits the range at 1 and it can usually be answered from experience rather than from knowledge.\n\nThen close in on what it is made of. Metal is above 2.5 and usually above 7 unless it is aluminium. Stone and concrete are near 2.5. Plastics are near 1. Anything with air in it is well below.",
+      "workedExample": {
+        "setup": "Somebody hands you an unfamiliar metal component and you want to know roughly what it weighs before lifting it.",
+        "steps": [
+          "Bracket by material class. It is metal, so between 2.5 and 12 times water.",
+          "Close it with one observation. Pick it up slightly. It feels light for its size, which rules out the top of the bracket immediately.",
+          "That points at aluminium at 2.7 rather than steel at 7.85, and the two are far enough apart that the judgement is easy to make by hand.",
+          "Now get the volume. It is roughly a box 200 by 150 by 40 millimetres, which is 0.0012 cubic metres.",
+          "Count as water and multiply: 1.2 kg of water times 2.7 is about 3.2 kg."
+        ],
+        "result": "About 3.2 kg. If the same component had been steel it would be 9.4 kg, and the difference between those two is obvious the moment you touch it, which is why the hand test does so much work here. Density is one of the few quantities where a single second of physical contact narrows the answer more than any amount of reasoning."
+      }
+    },
+    {
+      "type": "band",
+      "id": "density.float-bands",
+      "title": "What does it do in water",
+      "estimatedMinutes": 4,
+      "question": "The first thing worth knowing about a density is which side of water it is on. Sort each material into the band that says what it does.",
+      "bands": [
+        {
+          "label": "Floats high",
+          "range": "under about 0.6 times water",
+          "guidance": "Balsa, cork, dry softwood, most foams, fuel. More than a third of it stays above the surface. Anything with air trapped in it lives here."
+        },
+        {
+          "label": "Floats low",
+          "range": "about 0.6 to 1.0",
+          "guidance": "Ice, dense hardwoods, some plastics, a human body. Mostly submerged with a little showing. Ice at 0.92 has 8% above the surface, which is far less than most people picture."
+        },
+        {
+          "label": "Sinks, liftable",
+          "range": "about 1.0 to 3",
+          "guidance": "Water-logged wood, glass, concrete, stone, aluminium. Sinks, and a piece the size of a shoebox is still something one person can carry."
+        },
+        {
+          "label": "Sinks, heavy",
+          "range": "over about 3",
+          "guidance": "Steel, copper, lead, gold. Sinks fast, and a piece the size of a shoebox is a two person lift or more. This is the band where your eye misleads you most, because the volume looks manageable."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "density.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 6,
+      "intro": "The density questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. Hold water at 1000 while you work them and treat every answer as a multiple of it, which is the form worth carrying them in your head."
+    },
+    {
+      "type": "field",
+      "id": "density.measure-a-density",
+      "title": "Measure the density of three things",
+      "estimatedMinutes": 25,
+      "task": "Pick three objects small enough to fit in a measuring jug and dense enough to sink: a stone, a metal tool, a coin stack. For each one, measure the mass on a kitchen scale in grams, then measure the volume by displacement in millilitres. Divide mass by volume and you have grams per cubic centimetre, which is the same number as tonnes per cubic metre and is the multiple of water directly. Estimate each before you measure. Then try to identify the material from the figure you got.",
+      "report": "Enter the three densities you measured in kilograms per cubic metre, and what you think each material was."
+    },
+    {
+      "type": "field",
+      "id": "density.weigh-a-room-of-air",
+      "title": "Work out the mass of the air in your bedroom",
+      "estimatedMinutes": 15,
+      "task": "Measure your bedroom, all three dimensions, and multiply for the volume in cubic metres. Multiply by 1.2 kg per cubic metre and you have the mass of the air in it. Write your guess down first. Almost everybody guesses far too low, often by a factor of ten, because air feels like nothing. Then work out what the air in your whole house masses, and compare it against your own mass.",
+      "report": "Enter the volume of your bedroom in cubic metres and the mass of the air in it in kilograms."
+    },
+    {
+      "type": "drill",
+      "id": "density.d1",
+      "question": "The density of concrete.",
+      "answer": { "value": 2400, "unit": "kg/m³" },
+      "references": ["density.water", "density.steel"]
+    },
+    {
+      "type": "drill",
+      "id": "density.d2",
+      "question": "The density of ice.",
+      "answer": { "value": 917, "unit": "kg/m³" },
+      "references": ["density.pine", "density.water"]
+    },
+    {
+      "type": "drill",
+      "id": "density.d3",
+      "question": "The density of lead.",
+      "answer": { "value": 11340, "unit": "kg/m³" },
+      "references": ["density.steel", { "label": "gold", "value": 19300, "unit": "kg/m³" }]
+    },
+    {
+      "type": "drill",
+      "id": "density.d4",
+      "question": "The density of petrol.",
+      "answer": { "value": 750, "unit": "kg/m³" },
+      "references": ["density.pine", "density.jet-fuel"]
+    },
+    {
+      "type": "drill",
+      "id": "density.d5",
+      "question": "The density of window glass.",
+      "answer": { "value": 2500, "unit": "kg/m³" },
+      "references": ["density.water", "density.aluminium"]
+    }
+  ]
+}

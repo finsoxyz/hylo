@@ -745,6 +745,57 @@ described the steps to take in order. "Sequence" carries all of them. The lesson
 a lesson id appears in stored progress: nobody has progress against it yet, and if this had been
 a shipped unit the rename would have needed a migration.
 
+## Step 10, stage 4: the extended tier, and the audit turning green
+
+Six units written: `energy`, `power`, `pressure-general`, `force`, `density`, `scale-extremes`.
+That completes the twenty units BUILD.md section 6 specifies, plus the four foundation units, and
+`tools/audit-content.mjs` passes for the first time: 340 lessons, 131 teaching against 109
+practice, 55% course wide.
+
+**The tier needed four new dimensions in the validator and two new prefixes in the module.**
+`tools/validate-content.mjs` gained energy, power and force tables, plus nm and AU on length and
+MPa on pressure. `js/ranges.js` gained nano and giga to `PREFIXES`, `Wh` and `cal` to
+`BARE_UNITS` so that kWh and kcal parse as prefixed forms, and nano and giga to `CHIP_PREFIXES`
+so a chip can be labelled in nm.
+
+**Adding nano was safe and adding the tonne still is not.** `nm` was the only symbol affected,
+and `NM` for the nautical mile is a different case. The tonne remains absent for the reason
+recorded in stage 2: `kt` is knots.
+
+**The extended tier is not imperial exempt and that shaped three units.** `power` could not
+describe Watt's original definition in its own units, `pressure-general` could not give a cabin
+altitude in feet, and `density` could not give air density against an altitude in feet. All three
+were rewritten in metric, which is the correct outcome: the aviation tier's exemption exists
+because feet and knots are that tier's operating environment, and nothing about a domestic tyre
+pressure or a hot air balloon needs them.
+
+**Two drill spans had to be narrowed to stay dialable.** The chip budget is four decades, so a
+unit whose answers span more than that loses its bottom chip and an answer becomes unreachable.
+`density` originally drilled the air inside a hot air balloon at 0.95 kg/m³ against lead at
+11 340, which is five decades; `energy` spanned a boiled kettle against an hour of aircraft fuel
+burn. Both were pulled back into four decades and the extreme values kept as anchors and prose,
+which is where they belong anyway: a value nobody would ever be asked to estimate does not need
+to be a drill.
+
+**`scale-extremes` is the unit the chip budget constrains most, and it is honest about it.** Its
+drills sit between 100 nm and 760 µm, four decades, and the astronomical end is taught through
+anchors, prose and the scale traveller. The unit says outright that intuition ends around a
+millimetre going down and a few hundred kilometres going up, and that past those points only the
+arithmetic works. That is a better lesson than pretending a dial could cover twenty decades.
+
+**Three units correct a widely repeated wrong figure, which is now a pattern rather than a
+coincidence.** The doorway that is not a metre. The hectare that is not a football field. The
+food Calorie that is not a calorie. The 3 nm process node that is nearer 20. `scale-extremes`
+names the pattern explicitly and gives the defence: ask where the number came from, and prefer a
+figure with a document behind it to one that everybody repeats.
+
+## Step 10 complete
+
+`npm run check` is green on all five steps. `npm run check:content -- --strict` passes, so no
+anchor reads UNVERIFIED. The course map renders 20 course units and 4 foundation units with 162
+anchors, the syllabus lists all 24, the glossary carries 136 terms, and nothing overflows at
+402px.
+
 ## Known gaps
 
 **A quantity with a narrow working range has no chip mode.** `js/ranges.js` offers log decades

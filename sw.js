@@ -87,7 +87,13 @@ const PRECACHE = [
   './content/aviation/visibility.json',
   './content/aviation/wind.json',
   './content/aviation/mass-balance.json',
-  './content/aviation/metar.json'
+  './content/aviation/metar.json',
+  './content/extended/energy.json',
+  './content/extended/power.json',
+  './content/extended/pressure-general.json',
+  './content/extended/force.json',
+  './content/extended/density.json',
+  './content/extended/scale-extremes.json'
 ];
 /* precache:end */
 

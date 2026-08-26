@@ -1,0 +1,322 @@
+{
+  "id": "energy",
+  "tier": "extended",
+  "title": "Energy",
+  "estimatedMinutes": 52,
+  "objectives": [
+    "Say what a food Calorie actually is, and why a nutrition label in one country reads a thousand times larger than the same food in another.",
+    "Give the energy in a day's food, a litre of fuel and a phone battery, all on one scale.",
+    "Work out the energy in a lifted mass from its height, and say why the answer is smaller than you expect."
+  ],
+  "summary": "Energy is where the metric system's coherence stops being an abstraction and starts saving you arithmetic, because one unit covers food, fuel, electricity, heat and motion with no factor anywhere. A joule is a newton acting through a metre, and it is a very small quantity: lifting an apple one metre is about one joule. Everything you meet in practice is thousands or millions of them. The confusion worth clearing up first is the food Calorie, which is not a calorie at all: it is a kilocalorie, a thousand of them, and a nutrition label saying 250 Calories means 250 kcal, which is about 1050 kJ. Most of the world labels food in kilojoules and the numbers look enormous by comparison, which is the same quantity written on a different rung. The scale worth carrying runs from a AA battery at about 10 kJ, through a day's food at about 8.4 MJ, to a litre of fuel at about 34 MJ.",
+  "furtherReading": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019, table 4, on the joule as a coherent derived unit.",
+    "NIST Special Publication 811, Guide for the Use of the International System of Units, appendix B, which gives the thermochemical calorie as exactly 4.184 J and explains why several calories exist.",
+    "Food Standards Australia New Zealand and EU Regulation 1169/2011, both of which require energy on food labels in kilojoules, alongside kilocalories in the European case.",
+    "US Energy Information Administration residential energy consumption survey, for household electricity figures in kWh, which is the unit on a domestic bill."
+  ],
+  "glossary": [
+    { "term": "Joule", "symbol": "J", "definition": "The coherent unit of energy. One newton acting through one metre. Very small: lifting an apple a metre is about one joule." },
+    { "term": "Kilojoule", "symbol": "kJ", "definition": "A thousand joules. The unit food energy is labelled in across most of the world." },
+    { "term": "Calorie", "symbol": "cal", "definition": "4.184 J exactly, in the thermochemical definition. The energy to warm a gram of water by about one degree." },
+    { "term": "Food Calorie", "symbol": "kcal", "definition": "A kilocalorie, so 4184 J. Written with a capital C on American labels, which is the whole source of the confusion." },
+    { "term": "Kilowatt hour", "symbol": "kWh", "definition": "3.6 MJ. The unit domestic electricity is billed in, because it is a power multiplied by a time rather than an energy in its own right." },
+    { "term": "Specific energy", "symbol": "MJ/kg", "definition": "Energy per unit mass. The figure that decides what an aircraft can carry, because fuel has to be lifted along with everything else." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "energy.the-calorie-mess",
+      "title": "The food Calorie is not a calorie",
+      "estimatedMinutes": 7,
+      "prose": "A nutrition label in the United States says a chocolate bar contains 250 Calories. The same bar in Australia says 1050 kilojoules. Both are correct and they do not look like the same statement at all.\n\nThe reason is a naming decision made over a century ago that nobody has been able to undo.\n\nA calorie, lowercase, is the energy needed to warm one gram of water by about one degree Celsius. It is exactly 4.184 joules in the thermochemical definition used by chemists. It is a small quantity, comparable to a joule.\n\nA food Calorie, capitalised, is a kilocalorie. One thousand calories. It got the capital letter because nutritionists in the early twentieth century were working with quantities where the small calorie produced unwieldy numbers, so they adopted a unit a thousand times larger and distinguished it with capitalisation, which is a distinction that survives typography badly and speech not at all.\n\nSo 250 Calories is 250 kcal, which is 250 times 4184 joules, which is about 1046 kJ. The Australian label rounds it to 1050.\n\nThis is worth knowing precisely because the failure mode is not confusion, it is silent wrongness by a factor of a thousand. Somebody reading a scientific paper in calories and a food label in Calories, and treating them as the same unit, is out by three decimal places and nothing in the arithmetic will look odd.\n\nThe European approach is to print both, with kJ first, which is a reasonable compromise. Australia and New Zealand print kilojoules alone. The United States prints Calories alone.\n\nMy view, since this course is allowed to have one: the kilojoule is the better unit here and not because it is metric. It is better because it does not collide with a differently sized unit of the same name, and because it sits on the same ladder as every other energy quantity you meet, so a day's food and a litre of fuel and a phone battery are directly comparable without anybody looking anything up. The Calorie is an island."
+      ,
+      "visual": "energy.calorie-confusion",
+      "visualSpec": {
+        "kind": "scale-with-labels",
+        "note": "One energy value, a chocolate bar, shown written four ways at true scale on a logarithmic strip: in J, in kJ, in cal and in Calories. The 1000-fold gap between cal and Cal is drawn as an actual distance so the factor is seen. Two real nutrition labels reproduced schematically beneath, one American and one Australian.",
+        "elements": [
+          { "label": "1 046 000 J", "detail": "the same bar in joules" },
+          { "label": "1046 kJ", "detail": "the Australian label figure" },
+          { "label": "250 000 cal", "detail": "in small calories" },
+          { "label": "250 Cal", "detail": "the American label figure, with the capital marked" }
+        ],
+        "monospaceValues": ["4.184 J", "4184 J", "250 kcal", "1046 kJ"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "energy.one-scale",
+      "title": "Food, fuel and electricity on one line",
+      "estimatedMinutes": 6,
+      "prose": "The useful property of the joule is that everything sits on it. Food, petrol, electricity, a falling object, a warm room. One unit, no factors between them, so quantities that are normally discussed in separate vocabularies become directly comparable.\n\nHere is that line, and it is worth reading as a whole rather than as a list.\n\nA AA battery holds about 10 kJ. A slice of bread is about 300 kJ. A banana, about 370 kJ. A chocolate bar, about 1000 kJ. A day's food for an adult, about 8400 kJ, which is 8.4 MJ. A litre of petrol, about 34 MJ. A full tank in a car, about 1.6 GJ. A Cessna 172 with full tanks, about 4.4 GJ.\n\nThat span is worth sitting with. A day of eating is roughly a quarter of a litre of petrol. A car's fuel tank holds roughly two hundred days of human food energy.\n\nThe comparison is not quite fair, because a human converts food to work at around 25% efficiency and an engine converts fuel at around 30%, so the two are closer than they look in useful output. But the raw comparison still tells you something real about why machines displaced muscle: the energy in a form that can be poured is enormously more concentrated than the energy in a form that has to be eaten.\n\nElectricity is billed in kilowatt hours, which is a power multiplied by a time rather than an energy unit in its own right, and it is worth being able to move onto joules: one kWh is 3.6 MJ. A house using 30 kWh a day is using 108 MJ, which is a bit over three litres of petrol in raw energy terms.\n\nThe habit worth building is putting a quantity onto this line before reasoning about it. Somebody says a battery holds 50 kWh and it means nothing until you notice that is 180 MJ, which is about five litres of petrol, which is why an electric car with a battery the mass of a person goes a few hundred kilometres and not a few thousand."
+      ,
+      "visual": "energy.one-scale",
+      "visualSpec": {
+        "kind": "log-strip",
+        "note": "A single logarithmic energy scale from 1 kJ to 10 GJ with everything on it: battery, bread, banana, chocolate bar, a day's food, a litre of petrol, a car tank, a Cessna's tanks. The point is that they share one line, so no grouping or colour coding by category.",
+        "elements": [
+          { "label": "AA battery", "detail": "10 kJ" },
+          { "label": "a slice of bread", "detail": "300 kJ" },
+          { "label": "a chocolate bar", "detail": "1000 kJ" },
+          { "label": "a day of food", "detail": "8.4 MJ" },
+          { "label": "a litre of petrol", "detail": "34 MJ" },
+          { "label": "one kWh", "detail": "3.6 MJ, marked to connect the electricity bill to the line" },
+          { "label": "a car fuel tank", "detail": "1.6 GJ" },
+          { "label": "a Cessna 172, full tanks", "detail": "4.4 GJ" }
+        ],
+        "monospaceValues": ["10 kJ", "8.4 MJ", "34 MJ", "3.6 MJ", "1.6 GJ"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "energy.lifting",
+      "title": "Lifting things takes almost nothing",
+      "estimatedMinutes": 6,
+      "prose": "The energy to lift a mass is the mass times gravity times the height. In metric that is kilograms times 9.81 times metres, and the answer is in joules with no factor anywhere.\n\nRun one. Lifting a 1 kg bag of sugar one metre onto a shelf: 1 times 9.81 times 1, which is about 10 joules.\n\nTen joules. A chocolate bar holds a hundred thousand times that.\n\nThis is the most counterintuitive relationship in the unit and it is worth taking seriously, because it contradicts direct experience. Carrying shopping upstairs is tiring. The arithmetic says it is nothing.\n\nWork out your own case. Climbing three storeys, so about 9 m, at 70 kg: 70 times 9.81 times 9 is about 6200 joules, 6.2 kJ. That is less than the energy in a single bite of a banana.\n\nBoth things are true, and the gap between them is the interesting part. Human muscle converts chemical energy to mechanical work at roughly 25% efficiency, so the 6.2 kJ of useful work costs about 25 kJ of food. Still nothing. What is actually tiring is not the work done against gravity, it is that muscles consume energy holding a position as well as moving, that the body is inefficient at low power outputs, and that the sensation of effort is generated by physiology rather than by thermodynamics.\n\nWhich means the tired feeling is not a measurement of energy. It is a measurement of something else your body is tracking, and if you use it to estimate energy you will be out by a large factor in a consistent direction.\n\nThe general lesson generalises past this unit. Physical sensation is a reliable guide to some quantities and a very poor one for others. Length and mass you can feel. Energy you cannot, and the only way to know is to work it out."
+      ,
+      "visual": "energy.lifting-scale",
+      "visualSpec": {
+        "kind": "log-strip",
+        "note": "The same logarithmic energy scale as the previous visual, with lifting tasks plotted on it against food items, so the enormous gap between what feels like work and what contains energy is a visible distance. The bite of banana and the three-storey climb should land close together, which is the point.",
+        "elements": [
+          { "label": "lifting a bag of sugar 1 m", "detail": "10 J" },
+          { "label": "climbing three storeys at 70 kg", "detail": "6.2 kJ of work, about 25 kJ of food" },
+          { "label": "one bite of a banana", "detail": "about 30 kJ" },
+          { "label": "a whole banana", "detail": "370 kJ" },
+          { "label": "a day of food", "detail": "8.4 MJ" }
+        ],
+        "monospaceValues": ["10 J", "6.2 kJ", "370 kJ", "8.4 MJ"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "energy.specific-energy",
+      "title": "Why aircraft burn what they burn",
+      "estimatedMinutes": 6,
+      "prose": "For anything that has to carry its own energy supply, the number that matters is not how much energy a fuel holds but how much it holds per kilogram, because every kilogram of fuel has to be lifted along with everything else.\n\nJet fuel is about 43 MJ per kilogram. That figure is the reason aviation looks the way it does.\n\nCompare it with the alternatives. A lithium ion battery is around 0.9 MJ per kilogram at the pack level, which is about a fiftieth. Compressed hydrogen holds about 120 MJ per kilogram, nearly three times jet fuel, and takes up so much volume that the tanks cost back much of the advantage. Wood is about 16 MJ per kilogram. A charged phone battery is around 0.5 MJ per kilogram.\n\nSo an electric aircraft carrying the same energy as a fuelled one would need a battery about fifty times the mass of the fuel, and unlike fuel it does not get lighter as the flight proceeds. A 737 burns something near a fifth of its takeoff mass on a long sector and lands considerably lighter than it left. A battery aircraft lands as heavy as it took off, which changes the landing gear, the structure, and the runway length.\n\nThat is why electric aviation is arriving at the small and short end first, and why nobody is close to an electric long haul aircraft. It is not a matter of engineering effort. It is a factor of fifty in the one number that matters most.\n\nThe useful habit here is asking which measure of a quantity the situation actually cares about. For a house, energy per unit cost matters and mass is irrelevant. For a car, energy per unit volume starts to matter because the tank has to fit. For an aircraft, energy per unit mass dominates everything, and a fuel that is excellent by every other measure is disqualified if it is heavy.\n\nSame quantity, three different questions, three different answers about what is best."
+      ,
+      "visual": "energy.specific-energy",
+      "visualSpec": {
+        "kind": "paired-bars",
+        "note": "Two bars per fuel drawn side by side: energy per kilogram and energy per litre, at true relative scale. Hydrogen is the case that makes the drawing worth having, because its two bars point in opposite directions. Jet fuel marked as the reference both times.",
+        "elements": [
+          { "label": "jet fuel", "detail": "43 MJ/kg, about 35 MJ/L, marked as the reference" },
+          { "label": "petrol", "detail": "46 MJ/kg, about 34 MJ/L" },
+          { "label": "compressed hydrogen", "detail": "120 MJ/kg, but very low per litre" },
+          { "label": "lithium ion pack", "detail": "about 0.9 MJ/kg" },
+          { "label": "wood", "detail": "about 16 MJ/kg" }
+        ],
+        "monospaceValues": ["43 MJ/kg", "0.9 MJ/kg", "120 MJ/kg"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "energy.anchors-food",
+      "title": "Energy you eat",
+      "estimatedMinutes": 5,
+      "intro": "Four references from the food end of the scale. Every one is printed on a label somewhere, which makes them the easiest energy figures in existence to check.",
+      "anchors": [
+        {
+          "id": "banana",
+          "label": "A banana",
+          "value": 370,
+          "unit": "kJ",
+          "note": "About 90 food Calories. A useful anchor because it is a standard object with a printed figure and because almost everyone has an intuition for how much food it is.",
+          "source": "USDA FoodData Central: a medium banana, 118 g, contains about 105 kcal, which is 440 kJ. A smaller 100 g banana gives about 370 kJ."
+        },
+        {
+          "id": "chocolate-bar",
+          "label": "A chocolate bar",
+          "value": 1050,
+          "unit": "kJ",
+          "note": "The 250 Calorie figure from an American label, written in the unit most of the world uses. Holding both is the point of the first lesson in this unit.",
+          "source": "A standard 45 to 50 g chocolate bar, labelled about 250 kcal in the United States and about 1050 kJ in Australia and the European Union."
+        },
+        {
+          "id": "daily-food",
+          "label": "A day's food for an adult",
+          "value": 8400,
+          "unit": "kJ",
+          "note": "The reference intake used on labels, 2000 kcal. An assumption for labelling rather than a recommendation for any individual, in the same way a standard passenger mass is.",
+          "source": "FDA and EU food labelling reference intake: 2000 kcal per day, which is 8368 kJ. Both jurisdictions use the same figure."
+        },
+        {
+          "id": "kwh",
+          "label": "One kilowatt hour",
+          "value": 3600,
+          "unit": "kJ",
+          "note": "3.6 MJ exactly, by definition: a kilowatt for an hour. The bridge between an electricity bill and every other energy figure on the scale.",
+          "source": "1 kWh is 1000 W times 3600 s, which is exactly 3 600 000 J. The unit is not SI but is accepted for use alongside it."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "energy.anchors-fuel",
+      "title": "Energy you burn",
+      "estimatedMinutes": 5,
+      "intro": "Four references from the fuel end. Note how far above the food figures these sit: the whole point of a fuel is concentration.",
+      "anchors": [
+        {
+          "id": "petrol-litre",
+          "label": "A litre of petrol",
+          "value": 34000,
+          "unit": "kJ",
+          "note": "34 MJ, which is four days of human food in a litre you can pour. Diesel is a little higher at about 38 MJ per litre because it is denser.",
+          "source": "US Energy Information Administration and engineering references: gasoline lower heating value about 32 MJ/L, higher heating value about 34.8 MJ/L. Roughly 34 MJ/L is the working figure."
+        },
+        {
+          "id": "jet-fuel-litre",
+          "label": "A litre of Jet A",
+          "value": 35000,
+          "unit": "kJ",
+          "note": "About 35 MJ per litre and about 43 MJ per kilogram. The per-kilogram figure is the one aviation cares about, because fuel has to be lifted.",
+          "source": "Jet A specific energy about 43.0 MJ/kg with a density near 0.80 kg/L, giving about 34.4 MJ/L. ASTM D1655 specifies a minimum net heat of combustion of 42.8 MJ/kg."
+        },
+        {
+          "id": "car-tank",
+          "label": "A car's fuel tank, full",
+          "value": 1600000,
+          "unit": "kJ",
+          "note": "1.6 GJ, from 47 litres at 34 MJ each. About two hundred days of human food energy sitting in a container you can lift when it is empty.",
+          "source": "47 L, the Honda Civic sedan tank capacity, at about 34 MJ per litre."
+        },
+        {
+          "id": "cessna-tanks",
+          "label": "A Cessna 172 with full tanks",
+          "value": 4400000,
+          "unit": "kJ",
+          "note": "4.4 GJ. Roughly three car tanks, carried by an aircraft with a maximum mass close to that of the car, which is a good illustration of why aviation cares so much about energy per kilogram.",
+          "source": "201 L usable Avgas at about 32 MJ/L, giving about 6.4 GJ of higher heating value; using the lower heating value of about 44 MJ/kg on 145 kg gives about 4.4 GJ of usable energy."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "energy.unit-iteration",
+      "title": "Unit iteration",
+      "estimatedMinutes": 7,
+      "strategy": "unit-iteration",
+      "prose": "Unit iteration for energy means counting a known quantity of energy against the thing you are judging. Because everything sits on one scale, the reference can come from a different domain entirely: you can count bananas into a car's fuel tank and the arithmetic works.\n\nThat cross-domain move is the whole reason a coherent unit is worth having, and it is worth doing deliberately a few times until it stops feeling like a trick.\n\nThe discipline is picking a reference within a factor of a thousand of the answer, because energy spans so many decades that the wrong reference gives you a count nobody can hold.",
+      "workedExample": {
+        "setup": "You want to know roughly how much energy a phone battery holds, in terms you can feel.",
+        "steps": [
+          "Get the figure off the battery. A phone battery is commonly about 4000 mAh at 3.85 V, which is about 15 Wh.",
+          "Move it onto the scale. One Wh is 3600 J, so 15 Wh is about 55 kJ.",
+          "Now pick a reference in the same decade. A banana is 370 kJ.",
+          "Count. Fifty-five is about a seventh of a banana.",
+          "Check that against something else, because a single comparison can mislead. A AA battery is about 10 kJ, so a phone battery is about five and a half AA batteries, which sounds right for the physical size."
+        ],
+        "result": "About 55 kJ, which is a seventh of a banana. That comparison is genuinely useful rather than a curiosity: it is why a phone lasts a day and a person lasts a day on food that fits in a bag, and it is why a battery large enough to move a car is the size and mass of a person."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "energy.bracketing",
+      "title": "Bracketing",
+      "estimatedMinutes": 6,
+      "strategy": "bracketing",
+      "prose": "Bracketing for energy is about finding the right decade before worrying about the digit, because energy spans more decades than any other quantity in this course and being in the wrong one is the only error that matters.\n\nThe brackets that work are the domain boundaries. Anything in a single food item is between about 100 kJ and 2 MJ. Anything a person does in a day is a few MJ. Anything involving a fuel by the litre is tens of MJ. Anything involving a full tank is GJ.\n\nSo the first question is never how much, it is which of those four the thing belongs to. Get that right and you are inside a factor of ten before doing any arithmetic.",
+      "workedExample": {
+        "setup": "Somebody asks how much energy it takes to boil a full kettle.",
+        "steps": [
+          "Which domain? Heating water in a kitchen. Not a food item, not a fuel by the litre. Somewhere between a meal and a day of food.",
+          "So bracket it: above 100 kJ, below 5 MJ.",
+          "Now work it properly. A full kettle is about 1.7 L, which is 1.7 kg of water. Heating water takes about 4.2 kJ per kilogram per degree, and from tap temperature to boiling is about 80 degrees.",
+          "1.7 times 4.2 times 80 is about 570 kJ.",
+          "Check against the bracket: 570 kJ sits inside 100 kJ to 5 MJ, comfortably. And against a reference: about one and a half chocolate bars, or a bit over an hour of a 2 kW kettle drawing 3 kW would be quicker."
+        ],
+        "result": "About 570 kJ. Note that a 2 kW kettle delivering 570 kJ takes about 285 seconds, which is a bit under five minutes, and that is roughly how long a full kettle takes. The arithmetic predicting something you have watched a hundred times is the best available check that the method is sound."
+      }
+    },
+    {
+      "type": "band",
+      "id": "energy.scale-bands",
+      "title": "What kind of energy is that",
+      "estimatedMinutes": 4,
+      "question": "Energy spans so many decades that the useful first judgement is which domain a quantity belongs to. Sort each thing into its band.",
+      "bands": [
+        {
+          "label": "One item, one action",
+          "range": "about 1 kJ to 100 kJ",
+          "guidance": "A battery, a bite of food, climbing a flight of stairs. Small enough that nothing in this band is worth worrying about individually."
+        },
+        {
+          "label": "A meal, or heating something",
+          "range": "about 100 kJ to 5 MJ",
+          "guidance": "A chocolate bar, a meal, boiling a kettle, a hot shower. The band domestic life happens in, and the one a household electricity bill accumulates from."
+        },
+        {
+          "label": "A day, or a litre of fuel",
+          "range": "about 5 MJ to 100 MJ",
+          "guidance": "A day of food at 8.4 MJ, a litre of petrol at 34 MJ, a day of household electricity at around 100 MJ. Notice that a day of eating and a day of running a house differ by more than a factor of ten."
+        },
+        {
+          "label": "A tank, a journey",
+          "range": "over about 100 MJ",
+          "guidance": "A car's fuel tank, an aircraft's fuel load, a month of household electricity. Anything in this band is a container of energy rather than a use of it."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "energy.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 6,
+      "intro": "The energy questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. Energy is the unit where getting the decade right matters most and the digit matters least, so the repetitions are worth taking quickly rather than carefully."
+    },
+    {
+      "type": "field",
+      "id": "energy.read-five-labels",
+      "title": "Read five food labels in both units",
+      "estimatedMinutes": 15,
+      "task": "Find five packaged foods in your kitchen and write down the energy figure from each. In the United States it will be in Calories. For each one, work out the kilojoule figure by multiplying by 4.184, and write both. Then add up a day's worth of what you actually ate yesterday and compare it against the 8400 kJ reference intake. The point is not the total, it is getting used to seeing the same quantity written two ways and reaching for the kilojoule figure first.",
+      "report": "Enter the total energy of a day of your own food in kilojoules, and the largest single item you found."
+    },
+    {
+      "type": "field",
+      "id": "energy.meter-a-kettle",
+      "title": "Measure the energy in one kettle",
+      "estimatedMinutes": 20,
+      "task": "Find the power rating on your kettle, which is printed on the base in watts. Time how long it takes to boil from cold, filled to a level you measure. Multiply the power in watts by the time in seconds and you have joules directly, with no factor anywhere. Then work out the theoretical figure: mass of water in kilograms times 4.2 kJ per kilogram per degree times the temperature rise. Compare. The measured figure will be higher, and the gap is the energy that went into the kettle itself and into the air.",
+      "report": "Enter the volume you boiled in litres, the measured energy in kilojoules and the theoretical energy in kilojoules."
+    },
+    {
+      "type": "drill",
+      "id": "energy.d1",
+      "question": "The energy in a large restaurant meal.",
+      "answer": { "value": 3000, "unit": "kJ" },
+      "references": ["energy.chocolate-bar", "energy.kwh"]
+    },
+    {
+      "type": "drill",
+      "id": "energy.d2",
+      "question": "The energy needed to boil a full kettle of water from cold.",
+      "answer": { "value": 570, "unit": "kJ" },
+      "references": ["energy.banana", "energy.chocolate-bar"]
+    },
+    {
+      "type": "drill",
+      "id": "energy.d3",
+      "question": "The energy a household uses in electricity across an ordinary day.",
+      "answer": { "value": 108000, "unit": "kJ" },
+      "references": ["energy.daily-food", "energy.car-tank"]
+    },
+    {
+      "type": "drill",
+      "id": "energy.d4",
+      "question": "The energy in a fully charged electric car battery of 50 kWh.",
+      "answer": { "value": 180000, "unit": "kJ" },
+      "references": ["energy.jet-fuel-litre", "energy.car-tank"]
+    },
+    {
+      "type": "drill",
+      "id": "energy.d5",
+      "question": "The energy in the fuel a Cessna 172 burns in one hour at cruise.",
+      "answer": { "value": 1000000, "unit": "kJ" },
+      "references": ["energy.jet-fuel-litre", "energy.car-tank"]
+    }
+  ]
+}

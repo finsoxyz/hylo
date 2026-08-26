@@ -1,0 +1,323 @@
+{
+  "id": "scale-extremes",
+  "tier": "extended",
+  "title": "Scale extremes",
+  "estimatedMinutes": 44,
+  "objectives": [
+    "Give the size of a human hair, a red blood cell, a bacterium and a virus, and say which of them you could see with a school microscope.",
+    "Name the prefixes from nano to giga in sequence, and say which ones you meet in ordinary life.",
+    "Explain why a scale model of the solar system cannot be drawn on a page at any useful size."
+  ],
+  "summary": "This unit runs the prefix ladder past both ends of ordinary life. Downward: the micrometre is the scale of cells, the nanometre is the scale of molecules and light, and between them sit almost every object biology and electronics care about. Upward: the megametre is the scale of planets, and the astronomical unit, exactly 149 597 870 700 metres, is the scale of the solar system. The ladder does not change, which is the point of the whole system, but your intuition stops working somewhere around a millimetre going down and a few hundred kilometres going up, and past those points you are relying entirely on the arithmetic. The most useful thing to take from this unit is a small set of anchors at each end: a human hair at 70 µm, a red blood cell at 7 µm, a bacterium at 2 µm, visible light at 400 to 700 nm, and the width of a DNA helix at 2 nm.",
+  "furtherReading": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019, table 7, which lists every prefix from quecto to quetta.",
+    "The 2012 redefinition of the astronomical unit by the International Astronomical Union, resolution B2, which fixed it at exactly 149 597 870 700 m.",
+    "Charles and Ray Eames, Powers of Ten (1977). Nine minutes of film that does what this unit does, and does it better.",
+    "International Technology Roadmap for Semiconductors, and its successors, on why process node names stopped corresponding to any physical dimension."
+  ],
+  "glossary": [
+    { "term": "Micrometre", "symbol": "µm", "definition": "A millionth of a metre. The scale of cells, fibres, dust and the finest machining tolerances. Also called a micron." },
+    { "term": "Nanometre", "symbol": "nm", "definition": "A thousand millionth of a metre. The scale of molecules, viruses and the wavelength of visible light." },
+    { "term": "Megametre", "symbol": "Mm", "definition": "A million metres, so a thousand kilometres. Rarely used, but the natural unit for planets: the Earth's radius is 6.4 Mm." },
+    { "term": "Astronomical unit", "symbol": "AU", "definition": "Exactly 149 597 870 700 m since 2012. Roughly the mean distance from the Earth to the Sun." },
+    { "term": "Light year", "symbol": "", "definition": "The distance light travels in a year, about 9.46 million million kilometres. A unit of distance despite the name." },
+    { "term": "Resolution limit", "symbol": "", "definition": "The smallest separation an instrument can distinguish. For a light microscope it is set by the wavelength of light, at around 200 nm." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "scale-extremes.small-end",
+      "title": "Below a millimetre, and what lives there",
+      "estimatedMinutes": 7,
+      "prose": "Your eye stops resolving detail at around a tenth of a millimetre, which is 100 micrometres. Below that, everything is a matter of instruments and arithmetic.\n\nThe anchors worth carrying, working down:\n\nA human hair is about 70 µm across, and that is the single most useful small-scale reference there is, because it is the smallest thing most people can see and handle. It varies a good deal between people and between hairs, from about 20 to about 180 µm, so treat it as a decade rather than a figure.\n\nA grain of fine sand is about 100 µm. Fog droplets are 10 to 50. A red blood cell is 7 µm, and it is a good anchor because it is very consistent: your body makes them to a specification.\n\nA typical bacterium is 1 to 2 µm, so about a fifth of a red blood cell. This is roughly where a good school microscope gives up.\n\nThen there is a gap, and the reason for the gap is worth knowing. A light microscope cannot resolve anything much below about 200 nm, and this is not an engineering limit that better lenses will fix. It is set by the wavelength of the light itself: you cannot use a wave to see something much smaller than the wave. Visible light runs 400 to 700 nm, so 200 nm is roughly the floor.\n\nBelow that you need something with a shorter wavelength, which is what an electron microscope is.\n\nAnd below the floor: a typical virus is about 100 nm, twenty times smaller than a bacterium, which is why viruses were inferred long before anybody saw one. The width of the DNA double helix is 2 nm. A water molecule is about 0.3 nm.\n\nWhat is worth taking from that list is not the numbers. It is that the interesting biology spans about three decades, from a bacterium at 1 µm to a molecule at 1 nm, and that the boundary between what light can show you and what it cannot falls right in the middle of it. Everything humanity learned about cells before 1930 was learned above that line, and everything about molecular biology was learned below it, and the instrument was the difference."
+      ,
+      "visual": "scale-extremes.small-ladder",
+      "visualSpec": {
+        "kind": "log-strip",
+        "note": "A logarithmic length scale from 0.1 nm to 1 mm, with the objects on it and two horizontal bands drawn across: what the unaided eye resolves, and what a light microscope resolves. The light microscope floor at 200 nm should be drawn against the visible light wavelength band so the causal link is visible rather than stated.",
+        "elements": [
+          { "label": "water molecule", "detail": "0.3 nm" },
+          { "label": "DNA helix width", "detail": "2 nm" },
+          { "label": "a virus", "detail": "100 nm" },
+          { "label": "visible light", "detail": "400 to 700 nm, drawn as a band" },
+          { "label": "light microscope floor", "detail": "about 200 nm, drawn against the light band" },
+          { "label": "a bacterium", "detail": "1 to 2 µm" },
+          { "label": "red blood cell", "detail": "7 µm" },
+          { "label": "human hair", "detail": "70 µm, drawn as a band from 20 to 180" },
+          { "label": "unaided eye limit", "detail": "about 100 µm" }
+        ],
+        "monospaceValues": ["0.3 nm", "2 nm", "100 nm", "200 nm", "7 µm", "70 µm"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "scale-extremes.nanometre-marketing",
+      "title": "The nanometre that stopped being a length",
+      "estimatedMinutes": 6,
+      "prose": "A phone processor is advertised as being built on a 3 nanometre process. A DNA helix is 2 nm wide. So the transistors are the size of a couple of molecules, which would be extraordinary if it were true.\n\nIt is not true, and the story of how it stopped being true is a good one.\n\nFor decades the process node number meant something physical: the length of the transistor gate. A 180 nm process had gates 180 nm long, and each generation shrank the number and the gate together.\n\nAround the mid 2000s the two came apart. Manufacturers began changing the three-dimensional structure of transistors rather than only shrinking them, so performance kept improving while the gate length stopped falling at the same rate. The node number became a marketing name for a generation rather than a measurement of anything.\n\nIn a modern process advertised as 3 nm, the actual smallest features are more like 20 nm, and the gate length is larger still. Different manufacturers use different naming conventions for comparable processes, so the numbers are not even comparable between companies.\n\nThat is worth carrying beyond semiconductors, because it is a general failure mode and this course has met it twice already. The doorway that is not a metre wide. The hectare that is not a football field. Now a nanometre that is not a nanometre.\n\nIn each case a figure survived after the thing it described stopped matching it, because the figure had become useful for something other than measurement: repetition, convenience, marketing.\n\nThe defence is the one this course has been building throughout. Ask where the number came from. A figure with a document behind it, a building code, a rulebook, a specification, can be checked. A figure that everybody repeats cannot, and a figure whose only source is a company describing its own product is a claim rather than a measurement.\n\nNone of which means the technology is not remarkable. Twenty nanometres is a hundred atoms across. It is just not three."
+      ,
+      "visual": "scale-extremes.node-drift",
+      "visualSpec": {
+        "kind": "diverging-lines",
+        "note": "Two lines against time from 1990 to now: the advertised process node number, falling steadily, and the actual smallest physical feature, which tracks it until the mid 2000s and then flattens. The gap between them is shaded and labelled with the year they parted. The DNA helix width drawn as a horizontal line for scale.",
+        "elements": [
+          { "label": "advertised node", "detail": "180 nm to 3 nm, falling steadily" },
+          { "label": "actual feature size", "detail": "tracking until about 2005, then flattening near 20 nm" },
+          { "label": "the divergence", "detail": "shaded, with the parting marked" },
+          { "label": "DNA helix", "detail": "2 nm, drawn as a horizontal reference line the advertised number crosses and the real one does not" }
+        ],
+        "monospaceValues": ["180 nm", "3 nm", "20 nm", "2 nm"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "scale-extremes.large-end",
+      "title": "Above a kilometre, and why nothing can be drawn to scale",
+      "estimatedMinutes": 7,
+      "prose": "Going up, the ladder continues and the useful part is that the prefixes carry on working exactly as before.\n\nThe megametre is a million metres, which is a thousand kilometres. Almost nobody uses it, and it is the natural unit for planets. The Earth's radius is 6.4 Mm. Its circumference is 40 Mm, which is a satisfying number and not an accident: the metre was originally defined as a ten-millionth of the distance from the pole to the equator, so a quarter of the circumference was meant to be exactly 10 Mm. It came out at 10.002, because of the survey error the length unit describes.\n\nThe Moon is 384 Mm away. The Sun is 149 600 Mm, which is where a different unit takes over.\n\nAn astronomical unit is roughly the mean distance from the Earth to the Sun, and since 2012 it has been defined as exactly 149 597 870 700 metres. Note what that definition is: a fixed number of metres, decided by a committee, no longer tied to the Earth's actual orbit. The same move as the metre in 1983 and the kilogram in 2019, for the same reason.\n\nNow the part worth the lesson. A scale model of the solar system cannot be drawn on a page.\n\nDraw the Sun at one centimetre across, which is about as small as a recognisable circle can be. At that scale the Earth is a full stop 1.1 metres away. Jupiter is a small seed at 5.6 metres. Neptune is 34 metres away, which is a long corridor. And the nearest star is 290 kilometres away, which is most of the way across Florida.\n\nAt that same scale, where the Sun is a centimetre wide, the Earth is 0.09 mm across, which is the resolution limit of your eye.\n\nSo every diagram of the solar system you have ever seen is wrong, necessarily and in the same direction: the planets are drawn enormously too large and enormously too close together, because a correct diagram would be an empty page with a dot on it.\n\nThat is not a criticism of the diagrams, which have a job to do. It is a warning about what your intuition for space has been trained on, which is a set of pictures that could not have been accurate. Almost nobody's sense of astronomical distance survives working the arithmetic once."
+      ,
+      "visual": "scale-extremes.solar-system-truth",
+      "visualSpec": {
+        "kind": "true-scale-strip",
+        "note": "The solar system at one true scale along a strip, with the Sun at 1 cm and everything else at its correct size and distance, running off the edge of the drawing as it must. A conventional textbook diagram drawn above it at the same width, for comparison. The emptiness of the true version is the entire content and must not be compressed to fit.",
+        "elements": [
+          { "label": "Sun", "detail": "1 cm across at this scale" },
+          { "label": "Earth", "detail": "0.09 mm, at 1.1 m" },
+          { "label": "Jupiter", "detail": "1 mm, at 5.6 m" },
+          { "label": "Neptune", "detail": "0.36 mm, at 34 m" },
+          { "label": "nearest star", "detail": "290 km, marked as running off the drawing with the distance written" },
+          { "label": "the textbook version", "detail": "drawn above at the same width, with the planets at recognisable sizes and evenly spaced" }
+        ],
+        "monospaceValues": ["1 cm", "0.09 mm", "1.1 m", "34 m", "290 km"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "scale-extremes.anchors-small",
+      "title": "Things too small to see",
+      "estimatedMinutes": 5,
+      "intro": "Four references below the resolution of your eye. The hair is the bridge, because it is the smallest thing you can both see and hold, and everything else is counted against it.",
+      "anchors": [
+        {
+          "id": "hair",
+          "label": "A human hair, across",
+          "value": 70,
+          "unit": "µm",
+          "note": "The bridge between what you can see and what you cannot. Varies enormously between people and even between hairs on one head, from about 20 to 180 µm, so hold it as a decade rather than as a figure.",
+          "source": "Published measurements of human hair diameter range from about 17 to 180 µm depending on individual, body site and hair type, with a commonly cited mean near 70 µm."
+        },
+        {
+          "id": "red-cell",
+          "label": "A red blood cell",
+          "value": 7,
+          "unit": "µm",
+          "note": "Remarkably consistent, because the body manufactures them to a specification. A tenth of a hair, and visible in a school microscope, which makes it the best verifiable anchor at this scale.",
+          "source": "Human erythrocyte diameter is 6.2 to 8.2 µm, conventionally 7.5 µm, from standard haematology references."
+        },
+        {
+          "id": "bacterium",
+          "label": "A typical bacterium",
+          "value": 2,
+          "unit": "µm",
+          "note": "About a fifth of a red blood cell, and roughly where a good light microscope reaches its practical limit. E. coli is about 2 µm long and 0.5 µm across.",
+          "source": "Escherichia coli is about 2.0 µm long by 0.5 µm in diameter. Bacterial sizes generally range from 0.5 to 5 µm."
+        },
+        {
+          "id": "visible-light",
+          "label": "The wavelength of green light",
+          "value": 550,
+          "unit": "nm",
+          "note": "The middle of the visible band, which runs 400 nm at the violet end to 700 nm at the red. This is the figure that sets the floor on what a light microscope can resolve, at around 200 nm.",
+          "source": "The visible spectrum runs approximately 380 to 750 nm. Peak human photopic sensitivity is at 555 nm."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "scale-extremes.anchors-large",
+      "title": "Things too large to picture",
+      "estimatedMinutes": 5,
+      "intro": "Four references above anything you can see the whole of. Two are exact by definition, which at this scale is worth noticing: even out here the numbers are decisions rather than discoveries.",
+      "anchors": [
+        {
+          "id": "earth-radius",
+          "label": "The Earth's radius",
+          "value": 6371,
+          "unit": "km",
+          "note": "6.4 Mm. Its circumference is 40 Mm, which is very nearly the round number the original definition of the metre intended, and the 0.02% discrepancy is the survey error the length unit describes.",
+          "source": "IUGG mean Earth radius 6371.0 km. The equatorial radius is 6378.1 km and the polar radius 6356.8 km, the difference being the flattening."
+        },
+        {
+          "id": "moon-distance",
+          "label": "The Earth to the Moon",
+          "value": 384400,
+          "unit": "km",
+          "note": "384 Mm, or about thirty Earth diameters. Worth carrying because almost everybody pictures the Moon far closer than that: at the scale where the Earth is a basketball, the Moon is a tennis ball seven metres away.",
+          "source": "Mean Earth to Moon distance 384 400 km, varying from 363 300 km at perigee to 405 500 km at apogee."
+        },
+        {
+          "id": "au",
+          "label": "One astronomical unit",
+          "value": 149597871,
+          "unit": "km",
+          "note": "Exactly 149 597 870 700 m since 2012, when the IAU fixed it as a defined number of metres rather than as a property of the Earth's orbit. The same move as the metre in 1983 and the kilogram in 2019.",
+          "source": "International Astronomical Union, resolution B2 of 2012: the astronomical unit is exactly 149 597 870 700 m."
+        },
+        {
+          "id": "light-year",
+          "label": "One light year",
+          "value": 9460730473,
+          "unit": "km",
+          "note": "About 63 000 AU. A unit of distance despite the name, and the nearest star is 4.2 of them away. At the scale where the Sun is a centimetre wide, that is 290 km.",
+          "source": "The Julian light year is exactly 9 460 730 472 580 800 m, from the speed of light times 365.25 days."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "scale-extremes.chunking",
+      "title": "Chunking",
+      "estimatedMinutes": 7,
+      "strategy": "chunking",
+      "prose": "Chunking works at these scales the same way it works at human scale, with one difference: the copies are counted in factors of ten rather than laid end to end, because ten thousand copies of anything is not a count you can hold.\n\nSo the operation becomes: pick the nearest anchor, and ask how many factors of ten separate it from the target. Two decades is a hundred copies, which you can just about picture. Three is a thousand, which you cannot, and at that point you stop picturing and start calculating.\n\nKnowing where that boundary falls is most of the skill. Inside two decades of an anchor, your intuition still works. Outside it, only the arithmetic does, and pretending otherwise is how people end up believing a solar system diagram.",
+      "workedExample": {
+        "setup": "You want to know how many bacteria would fit across the width of a human hair.",
+        "steps": [
+          "Pick the anchor and the target. The hair is 70 µm, the bacterium is 2 µm.",
+          "Both are in the same unit already, which is the first advantage: no ladder move is needed.",
+          "Divide: 70 over 2 is 35.",
+          "Check whether that is picturable. Thirty-five is a count you can hold, so the intuition survives this one: a hair is about three dozen bacteria wide.",
+          "Now push it one step further, to a virus at 100 nm. That is 0.1 µm, so 70 over 0.1 is 700 viruses across a hair. Seven hundred is past what you can picture, so accept the number without trying."
+        ],
+        "result": "About 35 bacteria, or about 700 viruses. The useful part is the last step: recognising that the second answer is a figure rather than a picture, and not pretending to have an intuition you do not. A count over a few hundred is arithmetic, and treating it as arithmetic is more honest than manufacturing a false sense of it."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "scale-extremes.subdivision",
+      "title": "Subdivision",
+      "estimatedMinutes": 6,
+      "strategy": "subdivision",
+      "prose": "Subdivision at these scales means building a chain of familiar steps rather than jumping the whole distance in one move. Each step is a factor you can hold, and the chain gets you somewhere your intuition cannot reach directly.\n\nIt is the technique behind Powers of Ten and behind the scale traveller exploration in the length unit, and it works because a factor of ten between two things you know is comprehensible even when the product of nine of them is not.\n\nThe discipline is making every link a comparison between two things you have actually seen. A chain with an unfamiliar object in the middle breaks there and the whole thing becomes a calculation again.",
+      "workedExample": {
+        "setup": "You want a real sense of how far away the Sun is.",
+        "steps": [
+          "Start somewhere you know. A running track lap is 400 m, and you have walked one.",
+          "First step up. Ten laps is 4 km, which is an hour's walk. You have done that.",
+          "Second step. A thousand laps is 400 km, which is Orlando to Miami and back, and you have been driven that far.",
+          "Third step. The Earth's circumference is 40 000 km, which is a hundred of those drives. That is already past picturing, and you are only at the size of one planet.",
+          "Now the Sun. 150 million kilometres is 3750 Earth circumferences. At the speed of an airliner it would take about twenty years."
+        ],
+        "result": "About 150 million kilometres, or twenty years in an airliner. The chain did not make the distance picturable, and nothing will. What it did was locate exactly where the picturing failed, which was at the third step, at the size of the Earth. Knowing that your intuition ends at planetary scale is worth more than a number you cannot feel."
+      }
+    },
+    {
+      "type": "band",
+      "id": "scale-extremes.instrument-bands",
+      "title": "What could you see it with",
+      "estimatedMinutes": 4,
+      "question": "Below the resolution of your eye, the question is not how big something is but what it takes to see it. Sort each object into the band that says what instrument it needs.",
+      "bands": [
+        {
+          "label": "Your eye",
+          "range": "over about 100 µm",
+          "guidance": "A hair, a grain of sand, a printed full stop. You can see it and, with effort, handle it. This is where measurement stops being direct."
+        },
+        {
+          "label": "A light microscope",
+          "range": "about 200 nm to 100 µm",
+          "guidance": "Cells, larger bacteria, fibres, pollen. Everything biology knew before 1930 was learned in this band, and a school microscope reaches most of it."
+        },
+        {
+          "label": "An electron microscope",
+          "range": "about 0.1 nm to 200 nm",
+          "guidance": "Viruses, cell structures, individual large molecules. Below the wavelength of light, so light cannot reach it however good the lens."
+        },
+        {
+          "label": "Inference only",
+          "range": "under about 0.1 nm, and beyond the solar system",
+          "guidance": "Atoms, subatomic structure, interstellar distance. Nothing is imaged directly; the size is deduced from how the thing behaves. Both ends of the ladder end the same way."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "scale-extremes.explore-scale",
+      "explorer": "scale-traveller",
+      "title": "Travel the whole ladder",
+      "estimatedMinutes": 8,
+      "intro": "The same continuous zoom the length unit uses, extended to both extremes. Drag slowly through the micrometre range and watch biology arrive and leave, then keep going and watch the point where objects stop being things you have seen and start being things you have only read about. That transition is the real subject of this unit, and it happens in the same place for almost everybody.",
+      "objects": [
+        { "label": "A water molecule", "value": 0.3, "unit": "nm", "note": "About three tenths of a nanometre." },
+        { "label": "The DNA double helix, across", "value": 2, "unit": "nm", "note": "Two nanometres, which is where the semiconductor marketing numbers now claim to be." },
+        { "label": "The smallest real feature in a modern chip", "value": 20, "unit": "nm", "note": "Rather larger than the process node name suggests." },
+        { "label": "A virus", "value": 100, "unit": "nm", "note": "Twenty times smaller than a bacterium." },
+        { "label": "The limit of a light microscope", "value": 200, "unit": "nm", "note": "Set by the wavelength of light, not by the lens." },
+        { "label": "Green light, one wavelength", "value": 550, "unit": "nm", "note": "The middle of the visible band." },
+        { "label": "A typical bacterium", "value": 2, "unit": "µm", "note": "About a fifth of a red blood cell." },
+        { "label": "A red blood cell", "value": 7, "unit": "µm", "note": "Consistent enough to be a real anchor." },
+        { "label": "A human hair, across", "value": 70, "unit": "µm", "note": "The bridge between seen and unseen." },
+        { "label": "A grain of fine sand", "value": 100, "unit": "µm", "note": "About the limit of the unaided eye." },
+        { "label": "A credit card, thickness", "value": 0.76, "unit": "mm", "note": "ISO/IEC 7810 specifies 0.76 mm." },
+        { "label": "A fingernail, across", "value": 1, "unit": "cm", "note": "The personal referent from the human scale unit." },
+        { "label": "A person", "value": 1.75, "unit": "m", "note": "The reference everything built is designed around." },
+        { "label": "A running track lap", "value": 400, "unit": "m", "note": "Exact by rule, and you can walk it." },
+        { "label": "A long airline runway", "value": 3, "unit": "km", "note": "Roughly seven and a half laps." },
+        { "label": "Orlando to Miami", "value": 380, "unit": "km", "note": "About four hours by road." },
+        { "label": "The Earth's radius", "value": 6371, "unit": "km", "note": "6.4 Mm. Its circumference is 40 Mm." },
+        { "label": "The Earth to the Moon", "value": 384400, "unit": "km", "note": "Thirty Earth diameters, which is far more than any diagram suggests." }
+      ]
+    },
+    {
+      "type": "field",
+      "id": "scale-extremes.measure-a-hair",
+      "title": "Measure a hair, then use it",
+      "estimatedMinutes": 20,
+      "task": "Take a single hair and measure its diameter as well as you can. The practical method is to wind a length of it tightly around a pencil, count the turns, measure the width of the wound section with a ruler, and divide. Twenty turns across 1.5 mm gives 75 µm. Do it for hairs from two different people and compare. Then use your figure: work out how many red blood cells would fit across it, and how many bacteria.",
+      "report": "Enter the hair diameter you measured in micrometres, and how many turns you used."
+    },
+    {
+      "type": "field",
+      "id": "scale-extremes.walk-the-solar-system",
+      "title": "Lay out the solar system at true scale",
+      "estimatedMinutes": 30,
+      "task": "Pick a scale where the Sun is 1 cm across, and work out where each planet would sit. Then go outside and actually walk it: Earth at 1.1 m, Mars at 1.7 m, Jupiter at 5.6 m, Saturn at 10 m, Uranus at 20 m, Neptune at 34 m. Mark each with something. Then work out where the nearest star would be at the same scale, and look at a map to find that place. Doing this physically rather than on paper is the whole point, because the emptiness is the finding and it does not survive being drawn.",
+      "report": "Enter the distance to Neptune at your scale in metres, and name the place the nearest star would be."
+    },
+    {
+      "type": "drill",
+      "id": "scale-extremes.d1",
+      "question": "The width of the DNA double helix.",
+      "answer": { "value": 2, "unit": "nm" },
+      "references": [{ "label": "a water molecule", "value": 0.3, "unit": "nm" }, "scale-extremes.visible-light"]
+    },
+    {
+      "type": "drill",
+      "id": "scale-extremes.d2",
+      "question": "The size of a typical virus.",
+      "answer": { "value": 100, "unit": "nm" },
+      "references": [{ "label": "a water molecule", "value": 0.3, "unit": "nm" }, "scale-extremes.visible-light"]
+    },
+    {
+      "type": "drill",
+      "id": "scale-extremes.d3",
+      "question": "The diameter of a grain of pollen.",
+      "answer": { "value": 30, "unit": "µm" },
+      "references": ["scale-extremes.bacterium", "scale-extremes.hair"]
+    },
+    {
+      "type": "drill",
+      "id": "scale-extremes.d4",
+      "question": "The width of a fog droplet.",
+      "answer": { "value": 15, "unit": "µm" },
+      "references": ["scale-extremes.bacterium", "scale-extremes.hair"]
+    },
+    {
+      "type": "drill",
+      "id": "scale-extremes.d5",
+      "question": "The diameter of a grain of fine sand.",
+      "answer": { "value": 100, "unit": "µm" },
+      "references": ["scale-extremes.red-cell", { "label": "the thickness of a credit card", "value": 760, "unit": "µm" }]
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "id": "power",
+  "tier": "extended",
+  "title": "Power",
+  "estimatedMinutes": 48,
+  "objectives": [
+    "Say what separates power from energy, and give an example where the two point in opposite directions.",
+    "Give the sustained power output of a human, a kettle, a car and a light aircraft on one scale.",
+    "Read a power rating off an appliance and work out what it costs to run for an hour."
+  ],
+  "summary": "Power is energy per unit time, and confusing it with energy is the most common mistake in this part of the system. A watt is a joule per second, which makes the relationship exact and factor free: a 2000 W kettle running for 300 seconds delivers 600 000 J, and nothing needs correcting anywhere in that sentence. The number worth carrying first is your own. A person sustains somewhere near 100 W of useful mechanical output for an hour, which is about the same as an old incandescent light bulb, and that comparison is the most useful single fact in this unit because it explains at a stroke why muscle stopped being how work gets done. Everything else scales from there: a kettle is twenty people, a car is a thousand, and a light aircraft engine is about 134 kW, which is thirteen hundred. The horsepower survives in engine ratings and is exactly 745.7 W, another unit that is metric underneath.",
+  "furtherReading": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019, table 4, on the watt as a coherent derived unit.",
+    "Vaclav Smil, Energy and Civilization: A History (2017), particularly the chapters on human and animal muscle as prime movers, which put the 100 W figure in its historical context.",
+    "Textron Aviation, Cessna 172S specification, which rates the Lycoming IO-360-L2A at 180 horsepower, and the engine manufacturer's own data sheet for the metric figure.",
+    "US Energy Information Administration residential energy data, for typical household appliance power ratings and duty cycles."
+  ],
+  "glossary": [
+    { "term": "Watt", "symbol": "W", "definition": "The coherent unit of power. One joule per second. Named after James Watt, who did not invent it." },
+    { "term": "Kilowatt", "symbol": "kW", "definition": "A thousand watts. The unit of appliances, motors and vehicles." },
+    { "term": "Horsepower", "symbol": "hp", "definition": "Exactly 745.7 W by the mechanical definition. Survives in engine ratings and is defined against the metric unit." },
+    { "term": "Power", "symbol": "W", "definition": "The rate at which energy is delivered or used. Energy divided by time." },
+    { "term": "Duty cycle", "symbol": "", "definition": "The fraction of the time something actually draws its rated power. A fridge is rated at 150 W and runs perhaps a third of the time." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "power.rate-not-amount",
+      "title": "A rate, not an amount",
+      "estimatedMinutes": 6,
+      "prose": "Energy is how much. Power is how fast.\n\nThey get confused constantly and the confusion produces conclusions that are exactly backwards, so it is worth fixing with an example where the two point in opposite directions.\n\nA 3 kW kettle boiling for three minutes uses 540 kJ. A 15 W router running all day uses about 1300 kJ. The kettle draws two hundred times the power and uses less than half the energy.\n\nSo asking which one is the problem depends entirely on which question you are asking. If the question is whether the wiring can take it, the kettle. If the question is what is on the electricity bill, the router.\n\nThe relationship is exact and it has no factor in it. Power in watts multiplied by time in seconds gives energy in joules. A 2000 W kettle running for 300 seconds is 600 000 joules, which is 600 kJ.\n\nThat is the coherence property doing real work again, and it is worth noticing how much it hides. The same statement in a non-coherent set of units needs a lookup between the power unit, the time unit and the energy unit, and every one of those is somewhere a mistake can happen.\n\nThe kilowatt hour is the one exception you will meet daily, and it is a hybrid: a power multiplied by a time, kept as a unit because an electricity meter measures power continuously and bills for the accumulation. One kWh is 1000 W for 3600 s, which is 3.6 MJ exactly. It is not SI and it is not going anywhere.\n\nThe habit worth building is asking, every time you meet a figure, whether it is a rate or an amount. Watts, kilowatts and horsepower are rates. Joules, kilojoules and kilowatt hours are amounts. A battery holds an amount. A charger delivers a rate. Confusing them is how people conclude that a fast charger holds more electricity than a slow one."
+      ,
+      "visual": "power.rate-vs-amount",
+      "visualSpec": {
+        "kind": "area-comparison",
+        "note": "Two rectangles on the same axes: power up the side, time across. The kettle is tall and narrow, the router is short and very wide. The area of each is the energy, and the router's area is visibly larger despite its height. This is the whole lesson in one drawing and nothing else should be on it.",
+        "elements": [
+          { "label": "kettle", "detail": "3 kW for 3 minutes, drawn tall and narrow, area 540 kJ" },
+          { "label": "router", "detail": "15 W for 24 hours, drawn short and wide, area 1300 kJ" },
+          { "label": "the axes", "detail": "power up, time across, with the area labelled as energy once" }
+        ],
+        "monospaceValues": ["3 kW", "15 W", "540 kJ", "1300 kJ"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "power.hundred-watts",
+      "title": "You are a hundred watt machine",
+      "estimatedMinutes": 6,
+      "prose": "A healthy adult sustains something near 100 W of useful mechanical output over an hour. A fit cyclist manages 200 to 300. A professional at the top of the sport holds around 400 W for an hour, and a track sprinter produces over 1500 W for a few seconds.\n\nSo the whole range of sustained human power output is roughly 75 to 400 W, and most people live near the bottom of it.\n\nThat number is the most useful thing in this unit, because everything else can be counted against it.\n\nA kettle is 2 to 3 kW, so twenty to thirty people. A domestic electric shower is 8 to 10 kW, so a hundred. A car engine is around 100 kW, so a thousand people. A Cessna 172 engine is 134 kW, so thirteen hundred. A 737 at takeoff is producing something on the scale of 30 MW, which is three hundred thousand.\n\nThat scale is the entire history of industrialisation in one line. Every task now done by a machine was once done by muscle, and the ratio between what a machine delivers and what a person delivers is not a modest improvement, it is three to five factors of ten.\n\nThe comparison worth keeping is the one with the light bulb, because it is the one that sticks. An old incandescent bulb was 60 W. Pedalling a generator hard, you could just about run one, and you could not do it for long. That is a strange and useful thing to know about yourself.\n\nOne caution about efficiency, because it changes the numbers. The 100 W figure is useful mechanical output, not the energy your body consumes to produce it. Muscle runs at roughly 25% efficiency, so producing 100 W of output requires burning about 400 W of food energy. Over an hour that is 1.44 MJ, which is about 340 food Calories, which is a large chocolate bar. That is why an hour of hard exercise is undone by one snack, and it is arithmetic rather than pessimism."
+      ,
+      "visual": "power.human-scale",
+      "visualSpec": {
+        "kind": "log-strip",
+        "note": "A logarithmic power scale from 10 W to 100 MW with everything on it, and the human band shaded across the bottom so the distance to every machine is visible as a length. The incandescent bulb sits inside the human band, which is the comparison the lesson turns on.",
+        "elements": [
+          { "label": "LED bulb", "detail": "8 W" },
+          { "label": "a person, sustained", "detail": "100 W, with the 75 to 400 W human band shaded" },
+          { "label": "incandescent bulb", "detail": "60 W, inside the human band" },
+          { "label": "kettle", "detail": "2.5 kW" },
+          { "label": "car engine", "detail": "100 kW" },
+          { "label": "Cessna 172 engine", "detail": "134 kW" },
+          { "label": "airliner at takeoff", "detail": "on the scale of 30 MW" }
+        ],
+        "monospaceValues": ["100 W", "2.5 kW", "134 kW", "30 MW"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "power.horsepower",
+      "title": "The horsepower is metric underneath",
+      "estimatedMinutes": 5,
+      "prose": "Engines are still rated in horsepower in a great deal of the world, and the unit has a specific origin worth knowing because it is a marketing decision that became a standard.\n\nJames Watt was selling steam engines to mine owners who were currently using horses, and he needed a way to say how many horses an engine replaced. He measured how much work a horse could do turning a mill wheel, rounded the figure up, and defined the horsepower against it.\n\nRounding it up was the commercial choice. A real horse sustains rather less than one horsepower over a working day, so an engine rated at ten horsepower comfortably outperformed ten horses, and nobody ever complained that their engine was underpowered.\n\nThat definition is now fixed against the metric system: one mechanical horsepower is exactly 745.699872 W, conventionally 745.7. Like the knot at exactly 1.852 km/h, it is a unit whose definition lives inside the system it appears to sit outside of.\n\nThere is also a metric horsepower, used in continental Europe and equal to 735.5 W, which is about 1.4% smaller. Two units with the same name differing by a small amount is the worst possible arrangement, because the difference is too small to notice and too large to ignore, and engine figures quoted in one and compared in the other have caused real confusion in the motor industry.\n\nThe working relationships are worth having: one horsepower is about three quarters of a kilowatt, and one kilowatt is about one and a third horsepower.\n\nThe Cessna 172S is rated at 180 horsepower, which is 134 kW. Both figures appear in the documentation and both are correct.\n\nThe general point, which this course keeps returning to because it keeps being true: a unit surviving is not evidence that it is good. It is evidence that changing it would cost more than keeping it, which is a different claim and a much weaker one."
+      ,
+      "visual": "power.horsepower-origin",
+      "visualSpec": {
+        "kind": "comparison-pair",
+        "note": "On one side, the definition as Watt constructed it: a horse turning a mill wheel with the radius, the force and the rate marked. On the other, the same power as a modern figure in kW. Between them, a note that the real horse sustains less than the unit named after it, drawn as a shorter bar beside the defined one.",
+        "elements": [
+          { "label": "the definition", "detail": "the rate Watt measured and rounded up, drawn as a horse on a mill wheel" },
+          { "label": "in watts", "detail": "745.7 W exactly" },
+          { "label": "a real horse", "detail": "sustains rather less over a working day, drawn as a shorter bar" },
+          { "label": "metric horsepower", "detail": "735.5 W, drawn just short of the mechanical one" },
+          { "label": "the Cessna", "detail": "180 hp and 134 kW, the same bar labelled twice" }
+        ],
+        "monospaceValues": ["745.7 W", "735.5 W", "180 hp", "134 kW"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "power.duty-cycle",
+      "title": "The rating is not what it uses",
+      "estimatedMinutes": 5,
+      "prose": "Every appliance carries a power rating and almost none of them draw it continuously. The rating is what the thing uses while it is working, and the fraction of the time it is working is the duty cycle.\n\nA fridge is rated around 150 W and its compressor runs perhaps a third of the time, so it averages nearer 50 W. Over a day that is 4.3 MJ, which is why a fridge is one of the largest items on a household bill despite having a small rating.\n\nAn air conditioner in Florida in August is the opposite story: rated at 3 kW and running most of the afternoon, so its average is close to its rating, and it dominates everything else on the bill.\n\nA kettle is rated at 3 kW and runs for three minutes a few times a day, so its duty cycle is under 1%, and it barely registers.\n\nSo the rating tells you what the wiring has to carry and the duty cycle tells you what the bill will be, and they rank appliances in completely different sequences.\n\nThe arithmetic for what something costs is easy and worth being able to do. Power in kilowatts multiplied by hours gives kilowatt hours, which is the unit on the bill. A 3 kW air conditioner running eight hours is 24 kWh, and at a typical residential rate somewhere around 15 cents a kilowatt hour that is about 3.60 dollars a day.\n\nGo and check the ratings on things in your house. They are printed on a plate on the back or the base of every appliance, in watts, and almost nobody has ever looked at them. Once you have, the electricity bill stops being a number that arrives and starts being something you can predict, which is the whole point of building intuition for any quantity."
+      ,
+      "visual": "power.duty-cycle",
+      "visualSpec": {
+        "kind": "timeline-bars",
+        "note": "Twenty-four hours across the bottom. Each appliance gets a row, with solid blocks where it is drawing power and gaps where it is not, at true proportion. The area of each row is the energy. The kettle's row is nearly empty and tall; the fridge's is a regular stipple; the air conditioner's is a long solid block.",
+        "elements": [
+          { "label": "kettle", "detail": "3 kW, a few three minute blocks" },
+          { "label": "fridge", "detail": "150 W, cycling roughly a third of the time all day" },
+          { "label": "air conditioner", "detail": "3 kW, running most of the afternoon" },
+          { "label": "router", "detail": "15 W, a continuous thin line across the whole day" }
+        ],
+        "monospaceValues": ["3 kW", "150 W", "15 W", "24 kWh"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "power.anchors-small",
+      "title": "Power you could produce",
+      "estimatedMinutes": 5,
+      "intro": "Four references at or near human scale. The first is the one to build everything else against, because it is the only power figure you can generate yourself and check.",
+      "anchors": [
+        {
+          "id": "person",
+          "label": "A person, sustained mechanical output",
+          "value": 100,
+          "unit": "W",
+          "note": "Over an hour. A fit cyclist holds 200 to 300, a professional around 400, and a sprinter exceeds 1500 for a few seconds. Producing 100 W of output burns about 400 W of food energy, because muscle runs near 25% efficient.",
+          "source": "Widely measured in exercise physiology: sustained mechanical power for an untrained adult is roughly 75 to 100 W over an hour. Elite cyclists sustain about 400 W over the same period."
+        },
+        {
+          "id": "led-bulb",
+          "label": "An LED light bulb",
+          "value": 8,
+          "unit": "W",
+          "note": "Produces about as much light as the 60 W incandescent it replaced. The factor of seven is why lighting stopped being a meaningful part of a household bill within about a decade.",
+          "source": "Typical LED replacement for a 60 W incandescent lamp, rated 8 to 10 W for about 800 lumens."
+        },
+        {
+          "id": "fridge",
+          "label": "A domestic fridge, while running",
+          "value": 150,
+          "unit": "W",
+          "note": "The rating rather than the average. Its compressor runs perhaps a third of the time, so the average draw is nearer 50 W, and that distinction is the whole content of the duty cycle lesson.",
+          "source": "Typical rated power for a full-size domestic refrigerator, 100 to 200 W, with a duty cycle around one third giving 1 to 2 kWh per day."
+        },
+        {
+          "id": "kettle",
+          "label": "An electric kettle",
+          "value": 2500,
+          "unit": "W",
+          "note": "Twenty-five people. Among the highest power items in an ordinary house, and among the lowest energy users, because it runs for minutes a day.",
+          "source": "Typical domestic kettle ratings, 1500 W on a 120 V supply and 2200 to 3000 W on a 230 V supply."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "power.anchors-large",
+      "title": "Power you can only watch",
+      "estimatedMinutes": 5,
+      "intro": "Four references above anything a body produces. Two are engines you may one day be responsible for.",
+      "anchors": [
+        {
+          "id": "air-conditioner",
+          "label": "A domestic air conditioner",
+          "value": 3500,
+          "unit": "W",
+          "note": "The item that dominates a Florida electricity bill, because unlike a kettle it runs for hours. Rating and duty cycle both high is the combination that costs money.",
+          "source": "Typical central air conditioning unit for a domestic house, 3 to 5 kW electrical input for a 3 ton cooling capacity."
+        },
+        {
+          "id": "car-engine",
+          "label": "A car engine, maximum output",
+          "value": 110000,
+          "unit": "W",
+          "note": "110 kW, which is about eleven hundred people. Note that cruising on a level road uses a small fraction of this: the rating is for acceleration and hills.",
+          "source": "Honda Civic sedan, 2.0 L engine, manufacturer rating 158 hp, which is 118 kW. The 1.5 L turbo variant is rated 180 hp, 134 kW."
+        },
+        {
+          "id": "cessna-engine",
+          "label": "Cessna 172S engine, maximum output",
+          "value": 134000,
+          "unit": "W",
+          "note": "180 horsepower, which is 134 kW, which is about the same as a family car. The aircraft is lighter than the car, which is most of how it gets airborne on that.",
+          "source": "Lycoming IO-360-L2A as installed in the Cessna 172S, rated 180 hp at 2700 rpm, which is 134.2 kW."
+        },
+        {
+          "id": "airliner-takeoff",
+          "label": "An airliner at takeoff",
+          "value": 30000000,
+          "unit": "W",
+          "note": "On the scale of 30 MW, which is three hundred thousand people. A jet engine's rating is quoted as thrust rather than power, and the power figure depends on speed, so this is a rough scale rather than a specification.",
+          "source": "Derived: a 737-800 at takeoff produces about 107 kN of thrust per engine at a speed near 80 m/s, giving roughly 8.5 MW per engine of propulsive power, and considerably more in total energy terms."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "power.unit-iteration",
+      "title": "Unit iteration",
+      "estimatedMinutes": 7,
+      "strategy": "unit-iteration",
+      "prose": "Unit iteration for power means counting people. It sounds like a novelty and it is the fastest way to make any power figure mean something, because a person at 100 W is a round number you have direct experience of.\n\nThe count stays manageable across a surprising range. A kettle is twenty-five people. A car is eleven hundred. Beyond about a thousand the count stops being something you can picture, and that is itself informative: it marks the boundary between machines that replaced a household's worth of labour and machines that replaced a town's.\n\nThe discipline is remembering that the person figure is mechanical output rather than energy consumed, so a comparison in those terms is about work done rather than about fuel burned.",
+      "workedExample": {
+        "setup": "You want to know whether a 400 W solar panel on a roof is a lot or a little.",
+        "steps": [
+          "Count people. Four hundred watts is four people working hard, or one professional cyclist at their hour record pace.",
+          "Now correct for what it actually delivers. That rating is the peak in full sun. Over a whole day including night, cloud and low sun angles, a panel in Florida averages roughly a fifth of its rating.",
+          "So the honest figure is about 80 W averaged over 24 hours, which is under one person.",
+          "Turn that into energy: 80 W for 86 400 seconds is about 6.9 MJ a day, which is 1.9 kWh.",
+          "Compare against a household. A house using 30 kWh a day would need about sixteen of these panels to break even."
+        ],
+        "result": "One panel is roughly one person working continuously, day and night, forever. That is the comparison that makes the technology legible: a roof of sixteen panels is a permanent workforce of sixteen people, which is why it works and also why it is not free."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "power.bracketing",
+      "title": "Bracketing",
+      "estimatedMinutes": 6,
+      "strategy": "bracketing",
+      "prose": "Bracketing for power uses the fact that domestic electrical supply imposes a hard ceiling. Anything plugged into an ordinary wall socket in the United States draws at most about 1800 W, because the circuit is fused at 15 A at 120 V. Anything larger is hardwired or on a dedicated circuit.\n\nThat gives you a bracket for free: if it plugs into a normal socket, it is under 1800 W. If it has its own circuit, it is above.\n\nThe upper brackets are the vehicle ones. A car engine is around 100 kW, and essentially nothing in a domestic setting approaches it.",
+      "workedExample": {
+        "setup": "Somebody claims their new gaming computer draws 2 kW and you want to know whether that is plausible.",
+        "steps": [
+          "Bracket first. It plugs into a wall socket, so it is under about 1800 W.",
+          "So 2 kW is not possible on a single standard American circuit at all, before considering anything about computers.",
+          "Now close in from the other side. A demanding graphics card is around 350 W and a processor around 150. Everything else in a machine is tens of watts.",
+          "That puts a serious gaming machine near 600 W under load, and the power supply fitted might be rated 850 W to leave headroom.",
+          "The rating on the power supply is probably where the claim came from, and a power supply rating is a maximum it can deliver rather than what the machine draws."
+        ],
+        "result": "About 600 W under load, not 2 kW. The bracket did the work in one step and the detail only confirmed it. The specific error worth noticing is the one behind the claim: a component's rating is a ceiling, not a consumption, and the same confusion turns up with chargers, power supplies and engines."
+      }
+    },
+    {
+      "type": "band",
+      "id": "power.supply-bands",
+      "title": "What has to be wired for it",
+      "estimatedMinutes": 4,
+      "question": "Power is judged in practice by what it takes to supply it. Sort each thing into the band that describes what it needs.",
+      "bands": [
+        {
+          "label": "Runs off anything",
+          "range": "under about 100 W",
+          "guidance": "Lights, a laptop, a phone charger, a router. Draws less than a person produces, and a dozen of them on one circuit is fine."
+        },
+        {
+          "label": "An ordinary socket",
+          "range": "about 100 W to 1800 W",
+          "guidance": "A fridge, a television, a microwave, a small heater. Fits within a standard fused circuit, which is exactly why appliances cluster below the top of this band."
+        },
+        {
+          "label": "Its own circuit",
+          "range": "about 1800 W to 10 kW",
+          "guidance": "An electric shower, an oven, air conditioning, a car charger. Hardwired or on a dedicated high current outlet, because a standard circuit will not carry it."
+        },
+        {
+          "label": "An engine",
+          "range": "over about 10 kW",
+          "guidance": "Vehicles and aircraft. Nothing in a house reaches this, and the energy arrives as fuel rather than through a wire, which is a statement about energy density rather than about power."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "power.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 6,
+      "intro": "The power questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. Worth taking in one pass with the person figure held in mind, because counting people is the technique that makes every one of these arrive quickly."
+    },
+    {
+      "type": "field",
+      "id": "power.read-the-plates",
+      "title": "Read the rating plate on ten things",
+      "estimatedMinutes": 20,
+      "task": "Go around your house and find the rating plate on ten appliances. It is printed on the back or the base and gives the power in watts. Write down each one and your guess before you look. Then rank them two ways: by rating, and by how much you think each contributes to the electricity bill. The two rankings will be different, and the difference is the duty cycle. Almost nobody has ever read these plates and they are the most accessible power measurements in existence.",
+      "report": "Enter the highest and lowest ratings you found in watts, and name the appliance you think dominates your bill."
+    },
+    {
+      "type": "field",
+      "id": "power.measure-yourself",
+      "title": "Measure your own power output on a staircase",
+      "estimatedMinutes": 20,
+      "task": "Find a staircase and measure its total height, either directly or by counting steps and measuring one riser. Time yourself climbing it as fast as you comfortably can. Your mechanical power output is your mass in kilograms times 9.81 times the height in metres, divided by the time in seconds, and the answer is in watts with no factor anywhere. Most people produce 400 to 800 W over a short climb, which is far above the sustained figure, and that gap between what you can do for ten seconds and what you can do for an hour is the real content of this task.",
+      "report": "Enter the staircase height in metres, your time in seconds and the power you calculated in watts."
+    },
+    {
+      "type": "drill",
+      "id": "power.d1",
+      "question": "A laptop computer under an ordinary working load.",
+      "answer": { "value": 45, "unit": "W" },
+      "references": ["power.led-bulb", "power.person"]
+    },
+    {
+      "type": "drill",
+      "id": "power.d2",
+      "question": "A microwave oven while it is cooking.",
+      "answer": { "value": 1200, "unit": "W" },
+      "references": ["power.fridge", "power.kettle"]
+    },
+    {
+      "type": "drill",
+      "id": "power.d3",
+      "question": "A domestic solar panel at its peak rating in full sun.",
+      "answer": { "value": 400, "unit": "W" },
+      "references": ["power.fridge", "power.kettle"]
+    },
+    {
+      "type": "drill",
+      "id": "power.d4",
+      "question": "An electric shower heating water as it flows.",
+      "answer": { "value": 9000, "unit": "W" },
+      "references": ["power.air-conditioner", "power.car-engine"]
+    },
+    {
+      "type": "drill",
+      "id": "power.d5",
+      "question": "The engine of a small electric car, at maximum output.",
+      "answer": { "value": 100000, "unit": "W" },
+      "references": ["power.air-conditioner", "power.car-engine"]
+    }
+  ]
+}

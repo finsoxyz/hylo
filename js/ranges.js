@@ -30,6 +30,7 @@ import { intervalRuleFor } from './estimator.js';
  * things to keep in step. */
 export const PREFIXES = [
   ['da', 1e1],
+  ['n', 1e-9],
   ['µ', 1e-6],
   ['m', 1e-3],
   ['c', 1e-2],
@@ -37,12 +38,22 @@ export const PREFIXES = [
   ['h', 1e2],
   ['k', 1e3],
   ['M', 1e6],
+  ['G', 1e9],
 ];
 
 /* Symbols that are a unit on their own, so that the leading letter is never
  * read as a prefix. Without this, `m` parses as milli with nothing under it,
  * and `min` parses as a prefixed symbol rather than as minutes. */
-const BARE_UNITS = new Set(['m', 'g', 'L', 's', 'K', 'min', 'h', 'd', 'Pa', 'N', 'J', 'W', 'C', '°C']);
+const BARE_UNITS = new Set([
+  'm', 'g', 'L', 's', 'K', 'min', 'h', 'd', 'Pa', 'N', 'J', 'W', 'C', '°C',
+  /* The extended tier. `Wh` and `cal` are here so that `kWh` and `kcal` parse
+   * as prefixed forms rather than as families of their own, which is what gives
+   * an energy unit a dial labelled with the symbol its own content uses.
+   *
+   * `t` is deliberately absent. Adding the tonne would make `kt` parse as
+   * kilo-tonnes, and `kt` is knots, which the aviation tier uses throughout. */
+  'Wh', 'cal',
+]);
 
 /**
  * Split a unit symbol into its decimal prefix and the symbol underneath.
@@ -104,11 +115,13 @@ function label(min, max, unit) {
  * left out on purpose: a chip reading "10 to 100 dag" is correct and nobody
  * would say it. */
 const CHIP_PREFIXES = [
+  ['G', 1e9],
   ['M', 1e6],
   ['k', 1e3],
   ['', 1],
   ['m', 1e-3],
   ['µ', 1e-6],
+  ['n', 1e-9],
 ];
 
 /* The prefix a chip starting at `min` base units should be written in, given

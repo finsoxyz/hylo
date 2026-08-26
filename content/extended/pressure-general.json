@@ -1,0 +1,298 @@
+{
+  "id": "pressure-general",
+  "tier": "extended",
+  "title": "Pressure",
+  "estimatedMinutes": 44,
+  "objectives": [
+    "Give a car tyre, a bicycle tyre and a water main in kilopascals, and say which of them is closest to atmospheric.",
+    "Say what a bar is, why it exists alongside the pascal, and why both survive.",
+    "Work out the pressure at a depth in water using the ten metre rule."
+  ],
+  "summary": "The pascal is the coherent unit of pressure and it is uselessly small on its own: one newton spread over a square metre is about the pressure a banknote exerts lying on a table. Everything you meet in practice is thousands or hundreds of thousands of them, so the working units are the kilopascal and the bar. A bar is exactly 100 kPa, and it exists because that is very close to atmospheric pressure, which makes it a convenient unit for anything measured against the air around it. Atmospheric pressure is 101.3 kPa, a car tyre is around 220 kPa above atmospheric, a bicycle tyre around 700, a domestic water main around 400, and a scuba tank around 20 000. The relationship worth carrying is that water adds about one atmosphere for every ten metres of depth, which is the same fact the aviation tier uses upward and is easier to feel here, because you can dive to ten metres and notice.",
+  "furtherReading": [
+    "BIPM, The International System of Units (SI Brochure), 9th edition 2019, table 4 for the pascal and table 8 for the bar as a unit accepted for use alongside SI.",
+    "US Department of Transportation tyre placard requirements, which put the recommended cold inflation pressure on the driver's door frame of every car sold in the United States.",
+    "American Water Works Association guidance on distribution system pressures, which is the source for domestic supply figures.",
+    "Recreational scuba training standards on cylinder working pressures and on the pressure at depth, which is where the ten metre rule comes from."
+  ],
+  "glossary": [
+    { "term": "Pascal", "symbol": "Pa", "definition": "The coherent unit of pressure. One newton spread over one square metre. Very small: atmospheric pressure is about 101 325 of them." },
+    { "term": "Kilopascal", "symbol": "kPa", "definition": "A thousand pascals. The working unit for tyres, water supply and most engineering." },
+    { "term": "Bar", "symbol": "bar", "definition": "Exactly 100 kPa. Close enough to atmospheric pressure to be a convenient unit for anything measured against the air." },
+    { "term": "Gauge pressure", "symbol": "", "definition": "Pressure above atmospheric, which is what almost every gauge reads. A tyre gauge showing zero on a flat tyre is reading gauge pressure." },
+    { "term": "Absolute pressure", "symbol": "", "definition": "Pressure measured from a vacuum. Gauge pressure plus atmospheric. The one physics uses and the one gauges do not show." }
+  ],
+  "lessons": [
+    {
+      "type": "explain",
+      "id": "pressure-general.gauge-and-absolute",
+      "title": "Every gauge you have ever read was lying by one atmosphere",
+      "estimatedMinutes": 7,
+      "prose": "Put a tyre gauge on a completely flat tyre and it reads zero. The tyre is not empty. It contains air at atmospheric pressure, about 101 kPa, the same as the air outside it.\n\nWhat the gauge reads is the difference between the inside and the outside, and that quantity has a name: gauge pressure. Nearly every pressure instrument you will ever touch reads it, because nearly every pressure question is about a difference.\n\nAbsolute pressure is measured from a vacuum. Gauge pressure plus atmospheric.\n\nSo a car tyre reading 220 kPa on the gauge holds air at about 321 kPa absolute. Both figures are correct and they answer different questions. If you want to know how hard the air is pushing on the inside of the tyre, absolute. If you want to know whether the tyre will hold up the car, gauge, because the outside air is pushing back.\n\nThis is not a technicality. It is why a sealed container of air taken up in an aircraft bulges: the pressure inside has not changed and the pressure outside has fallen, so the gauge pressure went up without anything happening to the contents.\n\nIt is also the difference between the two pressure units in the aviation tier and this one. An altimeter is reading absolute pressure, because it is measuring the atmosphere itself rather than a difference across a wall. A tyre gauge, a water main gauge and a scuba gauge are all reading gauge pressure.\n\nThe practical rule is that if the instrument is attached to a container, it is reading gauge. If it is measuring the surrounding air, it is reading absolute. And when a figure is quoted without saying which, it is nearly always gauge, because that is what the person reading it can measure.\n\nThe pascal itself is worth a sentence. It is one newton over one square metre, which is a very small pressure indeed: a banknote lying flat on a table exerts about one pascal. That is why nothing is quoted in pascals and why the kilopascal and the bar both exist."
+      ,
+      "visual": "pressure-general.gauge-vs-absolute",
+      "visualSpec": {
+        "kind": "stacked-scale",
+        "note": "A vertical pressure scale from a vacuum upward, with atmospheric marked as a horizontal line partway up. Each example drawn twice, once as its absolute height from the bottom and once as its gauge height from the atmospheric line, so the constant offset of one atmosphere is a visible distance.",
+        "elements": [
+          { "label": "vacuum", "detail": "0 kPa absolute, the bottom of the scale" },
+          { "label": "atmospheric", "detail": "101.3 kPa absolute, 0 gauge, drawn as the reference line" },
+          { "label": "car tyre", "detail": "220 kPa gauge, 321 kPa absolute" },
+          { "label": "bicycle tyre", "detail": "700 kPa gauge, 801 kPa absolute" },
+          { "label": "a flat tyre", "detail": "0 gauge, 101.3 absolute, marked to make the point" }
+        ],
+        "monospaceValues": ["101.3 kPa", "220 kPa", "321 kPa", "700 kPa"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "pressure-general.bar-and-kilopascal",
+      "title": "Two units, one of which exists for convenience",
+      "estimatedMinutes": 6,
+      "prose": "A bar is exactly 100 kilopascals. That is the whole definition, and the reason it exists is that 100 kPa is very close to atmospheric pressure, which is 101.325 kPa.\n\nSo working in bar, atmospheric is almost exactly 1 and everything else reads as a multiple of the air around you. A car tyre is a bit over 2 bar. A bicycle tyre is 7. A scuba tank is 200. Those are numbers a person can hold, and they carry meaning directly: 200 bar is two hundred times the air outside.\n\nThe kilopascal has the opposite virtue. It is part of the coherent system, so it combines with everything else without a factor: a force in newtons over an area in square metres gives a pressure in pascals, full stop.\n\nBoth survive because they are good at different things, and this is the ordinary situation in measurement rather than a failure to standardise. The bar is a unit for talking. The pascal is a unit for calculating.\n\nA note on the millibar, because it connects this unit to the aviation tier. A millibar is a thousandth of a bar, which is 100 pascals, which is a hectopascal. Meteorology used millibars for decades, switched the name to hectopascals in the 1980s, and changed no numbers at all in the process. So the pressure unit on a weather chart and the pressure unit on a tyre gauge are on the same ladder: 1013 hPa is 101.3 kPa is 1.013 bar.\n\nThat is one quantity written three ways, and if you find yourself treating them as three units to reconcile, go back and read the foundation sequence on the prefix ladder, because this is exactly the case it exists to dissolve.\n\nThe unit you will meet on an American tyre placard is neither of these, and this course is not going to teach you a comparison for it. Learn the kilopascal figure directly: the placard on a modern car prints both, and reading the metric one is the entire exercise."
+      ,
+      "visual": "pressure-general.one-ladder",
+      "visualSpec": {
+        "kind": "decimal-ladder",
+        "note": "One pressure written at every rung: Pa, hPa, kPa, bar, MPa, with the decimal point aligned down a single column so the eye sees only the point moving. Atmospheric pressure used as the quantity, so the connection to the aviation tier is made by the choice of value rather than by a note.",
+        "elements": [
+          { "label": "Pa", "detail": "101 325 Pa" },
+          { "label": "hPa", "detail": "1013.25 hPa, marked as the aviation and meteorology rung" },
+          { "label": "kPa", "detail": "101.325 kPa, marked as the engineering rung" },
+          { "label": "bar", "detail": "1.01325 bar, marked as the talking rung" },
+          { "label": "MPa", "detail": "0.101325 MPa" }
+        ],
+        "monospaceValues": ["101 325 Pa", "1013.25 hPa", "101.3 kPa", "1.013 bar"]
+      }
+    },
+    {
+      "type": "explain",
+      "id": "pressure-general.ten-metres",
+      "title": "Ten metres of water is one atmosphere",
+      "estimatedMinutes": 6,
+      "prose": "Descend ten metres in water and the pressure goes up by about one atmosphere, which is 100 kPa, which is 1 bar.\n\nThe arithmetic behind it is one line. A column of water ten metres tall and one square metre across contains ten cubic metres of water, which is 10 000 kg. Its weight is 10 000 times 9.81, which is about 98 000 newtons, spread over one square metre, which is 98 kPa. Near enough one atmosphere.\n\nSo at the surface you are at 1 bar absolute. At 10 m, 2 bar. At 20 m, 3 bar. At 30 m, which is around the limit of recreational diving, 4 bar.\n\nThat relationship is the reason diving works the way it does, and it is worth understanding because it is the same physics the aviation tier uses in the other direction with a much less obliging fluid.\n\nAir is about 800 times less dense than water, so the ten metres that costs you an atmosphere underwater takes roughly eight kilometres in air. That is why an altimeter has to work so hard: it is measuring a quantity that changes by a factor of a thousand less quickly per metre than the same quantity in water.\n\nIt also explains something that surprises people about diving. The largest proportional pressure change in any dive happens in the first ten metres, because that is where the pressure doubles. From 30 m to 40 m the pressure changes by a quarter. From the surface to 10 m it changes by a factor of two, and that is why the shallowest part of an ascent is the part that needs the most care.\n\nGo and check it. If you can get to a pool with a deep end, a diving watch or a phone in a waterproof case with a barometer will show the change, and at 3 m of depth you will already be reading 30 kPa above the surface. It is one of the very few pressure relationships in this course you can verify with your own body in an afternoon."
+      ,
+      "visual": "pressure-general.depth-scale",
+      "visualSpec": {
+        "kind": "vertical-profile",
+        "note": "A water column with depth down the side and pressure across, drawn as a straight line because the relationship is linear. The proportional change is drawn separately as a second curve, so the doubling in the first ten metres and the flattening below are both visible. The equivalent height of air for one atmosphere marked at the top, far off the water scale.",
+        "elements": [
+          { "label": "surface", "detail": "1 bar absolute, 0 gauge" },
+          { "label": "10 m", "detail": "2 bar absolute, the pressure has doubled" },
+          { "label": "20 m", "detail": "3 bar absolute" },
+          { "label": "30 m", "detail": "4 bar absolute, near the recreational limit" },
+          { "label": "the same in air", "detail": "about 8 km for one atmosphere, drawn to scale off the top of the water column" }
+        ],
+        "monospaceValues": ["1 bar", "2 bar", "4 bar", "10 m", "8 km"]
+      }
+    },
+    {
+      "type": "anchor",
+      "id": "pressure-general.anchors-everyday",
+      "title": "Pressures you can check today",
+      "estimatedMinutes": 5,
+      "intro": "Four references you can put a gauge on. Two of them are printed on a label attached to the object, which makes them the easiest pressure figures in existence to verify.",
+      "anchors": [
+        {
+          "id": "atmospheric",
+          "label": "Atmospheric pressure at sea level",
+          "value": 101,
+          "unit": "kPa",
+          "note": "101.325 kPa exactly in the standard atmosphere, which is 1013.25 hPa on a weather chart and 1.013 bar on a tyre gauge scale. One quantity, three rungs.",
+          "source": "ICAO Standard Atmosphere: sea level pressure 101 325 Pa, which is 101.325 kPa."
+        },
+        {
+          "id": "car-tyre",
+          "label": "Car tyre, cold",
+          "value": 220,
+          "unit": "kPa",
+          "note": "Gauge pressure, so about 321 kPa absolute. The placard on the driver's door frame gives the figure for your own car, in kPa as well as in the customary unit, and it is not the number moulded into the tyre sidewall, which is a maximum.",
+          "source": "Typical passenger car recommended cold inflation pressure, 200 to 250 kPa. Every vehicle sold in the United States carries a placard with its own figure under the FMVSS 110 tyre labelling requirement."
+        },
+        {
+          "id": "water-main",
+          "label": "Domestic water supply",
+          "value": 400,
+          "unit": "kPa",
+          "note": "About 4 bar at the tap. It is what makes a shower work: enough pressure to push water up two storeys and out through a restrictor. Above about 550 kPa most codes require a reducing valve.",
+          "source": "American Water Works Association distribution guidance: normal working pressure at the service connection commonly 275 to 550 kPa."
+        },
+        {
+          "id": "bicycle-tyre",
+          "label": "Bicycle tyre, road",
+          "value": 700,
+          "unit": "kPa",
+          "note": "About 7 bar, more than three times a car tyre. A narrow tyre carries the same load on a much smaller contact patch, so the pressure has to be higher, which is the clearest everyday demonstration that pressure is a force over an area.",
+          "source": "Typical road bicycle tyre inflation, 600 to 800 kPa for a 25 mm tyre, printed on the tyre sidewall."
+        }
+      ]
+    },
+    {
+      "type": "anchor",
+      "id": "pressure-general.anchors-extremes",
+      "title": "Pressures at the edges",
+      "estimatedMinutes": 5,
+      "intro": "Four references from a partial vacuum to a compressed gas cylinder. The span is a factor of a thousand and everything in ordinary life sits in the middle of it.",
+      "anchors": [
+        {
+          "id": "cabin-altitude",
+          "label": "Airliner cabin at cruise",
+          "value": 75,
+          "unit": "kPa",
+          "note": "Pressurised to about the equivalent of 2400 m rather than to sea level, because pressurising further would cost structural mass. Below atmospheric, which is why a sealed bottle filled on the ground bulges up there.",
+          "source": "Airliner cabin altitude at cruise is typically 1800 to 2400 m, which in the standard atmosphere is 81 to 75 kPa. Newer types with composite fuselages hold a lower cabin altitude."
+        },
+        {
+          "id": "espresso",
+          "label": "An espresso machine",
+          "value": 900,
+          "unit": "kPa",
+          "note": "Nine bar, which is the figure the whole method is defined around. Slightly more than a bicycle tyre, and it is what forces water through packed coffee grounds in twenty-five seconds.",
+          "source": "The conventional espresso extraction pressure, 9 bar, which is 900 kPa. Italian espresso machine standards and the Specialty Coffee Association both use this figure."
+        },
+        {
+          "id": "deep-dive",
+          "label": "At 30 m of water",
+          "value": 400,
+          "unit": "kPa",
+          "note": "Gauge pressure, so 4 bar absolute including the atmosphere above the water. Around the limit of recreational diving, and reached by adding one atmosphere for every ten metres.",
+          "source": "Water adds about 98 kPa per 10 m of depth, from the weight of a column of water 10 m tall over one square metre. At 30 m that is about 294 kPa gauge, conventionally treated as 3 bar."
+        },
+        {
+          "id": "scuba-tank",
+          "label": "A full scuba cylinder",
+          "value": 20000,
+          "unit": "kPa",
+          "note": "200 bar, which is two hundred atmospheres. The highest pressure most people ever stand next to, and the reason the cylinders are made of steel or thick aluminium and are inspected on a schedule.",
+          "source": "Standard recreational scuba cylinder working pressure, 200 bar in most of the world and 3000 psi (207 bar) in the United States."
+        }
+      ]
+    },
+    {
+      "type": "strategy",
+      "id": "pressure-general.subdivision",
+      "title": "Subdivision",
+      "estimatedMinutes": 7,
+      "strategy": "subdivision",
+      "prose": "Subdivision for pressure means splitting the question into a force and an area, which is what pressure is. It is the technique when you have no reference for the pressure itself but you do have references for the two things it is made of.\n\nThe move that makes it work is realising you usually know the force already, because it is a weight, and you already have anchors for mass. The area is the part to think about, and it is where the surprises are: contact areas are almost always smaller than people expect.\n\nThe habit is to work in the coherent units throughout. Newtons and square metres give pascals, and then move onto kilopascals at the end rather than partway through.",
+      "workedExample": {
+        "setup": "You want to know the pressure under the wheels of a Cessna 172 sitting on the apron.",
+        "steps": [
+          "Get the force. The aircraft at maximum mass is 1157 kg, so its weight is 1157 times 9.81, about 11 350 N.",
+          "Split it between the wheels. Most of the mass sits on the main wheels, so call it about 5000 N on each main and the rest on the nose.",
+          "Get the contact area. A light aircraft tyre at pressure deforms very little: the patch is roughly a hand's width by a little less, so about 100 mm by 80 mm, which is 0.008 square metres.",
+          "Divide. 5000 N over 0.008 square metres is 625 000 Pa, which is 625 kPa.",
+          "Sanity check against the tyre. That is about 6 bar, and a Cessna 172 main tyre is inflated to around 2.4 bar. The two should be close, because the tyre pressure is what holds the patch open."
+        ],
+        "result": "The check failed, which is the useful outcome. The contact patch must be larger than estimated: at 2.4 bar the patch carrying 5000 N is about 0.021 square metres, which is nearer 150 mm by 140 mm. That is the real lesson of this technique. The pressure inside a tyre and the pressure under it are nearly the same number, and if your area estimate disagrees, the area estimate is what is wrong."
+      }
+    },
+    {
+      "type": "strategy",
+      "id": "pressure-general.bracketing",
+      "title": "Bracketing",
+      "estimatedMinutes": 6,
+      "strategy": "bracketing",
+      "prose": "Bracketing for pressure works because nearly everything in ordinary life sits between one atmosphere and ten. Below atmospheric means a vacuum system or an aircraft cabin. Above ten atmospheres means a compressed gas cylinder or an industrial process.\n\nSo the first question is whether the thing is in the ordinary band, and it almost always is. Inside that band, the reference points are the tyres: a car at about 2 bar and a bicycle at about 7.\n\nWhat pushes something out of the band is storing gas rather than using it, because storing a useful amount of a gas means compressing it a great deal.",
+      "workedExample": {
+        "setup": "Somebody asks what pressure a domestic gas cylinder for a barbecue is at.",
+        "steps": [
+          "Bracket first. It is a cylinder for storing gas, so it is above the ordinary band. Above 10 bar.",
+          "Upper bound. Is it like a scuba tank at 200 bar? Those are made of thick steel and are heavy for their size. A barbecue cylinder is thinner walled and lighter. So below 200.",
+          "Now use what is different about it. Propane liquefies under modest pressure at room temperature, which is why the cylinder holds so much gas for its size and why it sloshes.",
+          "That is the key: a liquefied gas sits at its own vapour pressure rather than at whatever you pumped it to. For propane at 20 degrees that is around 8 bar.",
+          "Check against the bracket: 8 bar is at the top of the ordinary band rather than above it, which contradicts the first step."
+        ],
+        "result": "About 8 bar, and the first bracket was wrong. That is worth keeping rather than tidying away: the bracket assumed compressed gas and the cylinder holds a liquefied one, which is a different mechanism with a much lower pressure. A bracket built on the wrong mechanism fails, and the only thing that catches it is knowing what is actually inside."
+      }
+    },
+    {
+      "type": "band",
+      "id": "pressure-general.container-bands",
+      "title": "What has to hold it",
+      "estimatedMinutes": 4,
+      "question": "Pressure is judged by what it takes to contain it. Sort each case into the band that says what the container has to be.",
+      "bands": [
+        {
+          "label": "Below atmospheric",
+          "range": "under about 100 kPa absolute",
+          "guidance": "An aircraft cabin, a vacuum flask, a suction cup. The container is holding the outside air out rather than holding anything in, which is a structurally easier problem."
+        },
+        {
+          "label": "Ordinary use",
+          "range": "about 100 to 1000 kPa",
+          "guidance": "Tyres, water supply, an espresso machine, a garden hose. Rubber, plastic and thin metal will hold this. Almost everything you meet lives here."
+        },
+        {
+          "label": "Engineered containment",
+          "range": "about 1 to 30 MPa",
+          "guidance": "Compressed gas cylinders, hydraulic systems, high pressure cleaners. Thick steel, inspection schedules, and fittings designed rather than chosen."
+        },
+        {
+          "label": "Industrial and beyond",
+          "range": "over about 30 MPa",
+          "guidance": "Deep ocean, water jet cutting, hydrogen storage, the inside of an engine cylinder at ignition. Nothing domestic reaches this and the containment is the hard part of the engineering."
+        }
+      ]
+    },
+    {
+      "type": "explore",
+      "id": "pressure-general.explore-sandbox",
+      "explorer": "sandbox",
+      "title": "Practice with nothing riding on it",
+      "estimatedMinutes": 6,
+      "intro": "The pressure questions from this unit with the scoring switched off. Nothing here moves a review date or counts towards the unit being done. The useful reference to hold while doing them is atmospheric at about 100 kPa, because almost every answer in this unit is a small multiple of it."
+    },
+    {
+      "type": "field",
+      "id": "pressure-general.check-your-tyres",
+      "title": "Read the placard and check the tyres",
+      "estimatedMinutes": 20,
+      "task": "Find the tyre placard on the driver's door frame of a car. It gives the recommended cold inflation pressure and it gives it in kPa as well as in the customary unit. Write down the kPa figure. Then check the actual pressure with a gauge, cold, before the car has been driven. Compare. Then look at the number moulded into the tyre sidewall, which is a maximum rather than a recommendation, and notice how much higher it is. Almost everybody confuses those two figures.",
+      "report": "Enter the placard pressure and the measured pressure in kilopascals, and the sidewall maximum."
+    },
+    {
+      "type": "field",
+      "id": "pressure-general.pressure-at-depth",
+      "title": "Feel the first ten metres",
+      "estimatedMinutes": 15,
+      "task": "In a pool with a deep end, or in the sea, swim down as far as you comfortably can and pay attention to when your ears need equalising. Note the depth at each time you had to clear them. Then work out the pressure at each of those depths using the ten metre rule. What you are testing is the shape of the relationship rather than the numbers: the clearings will cluster in the first few metres and thin out below, because the proportional change is largest at the top. Do not go deep and do not do this alone.",
+      "report": "Enter the depth at which you first needed to equalise, in metres, and the pressure at your deepest point in kilopascals gauge."
+    },
+    {
+      "type": "drill",
+      "id": "pressure-general.d1",
+      "question": "The pressure a garden hose delivers at the tap.",
+      "answer": { "value": 350, "unit": "kPa" },
+      "references": ["pressure-general.car-tyre", "pressure-general.water-main"]
+    },
+    {
+      "type": "drill",
+      "id": "pressure-general.d2",
+      "question": "The pressure in a mountain bike tyre, which runs softer than a road tyre.",
+      "answer": { "value": 250, "unit": "kPa" },
+      "references": ["pressure-general.car-tyre", "pressure-general.water-main"]
+    },
+    {
+      "type": "drill",
+      "id": "pressure-general.d3",
+      "question": "The gauge pressure at 15 m of water depth.",
+      "answer": { "value": 150, "unit": "kPa" },
+      "references": ["pressure-general.atmospheric", "pressure-general.car-tyre"]
+    },
+    {
+      "type": "drill",
+      "id": "pressure-general.d4",
+      "question": "The working pressure of a domestic high pressure washer.",
+      "answer": { "value": 10000, "unit": "kPa" },
+      "references": ["pressure-general.espresso", "pressure-general.scuba-tank"]
+    },
+    {
+      "type": "drill",
+      "id": "pressure-general.d5",
+      "question": "The pressure in a propane cylinder for a barbecue, at room temperature.",
+      "answer": { "value": 800, "unit": "kPa" },
+      "references": ["pressure-general.water-main", "pressure-general.espresso"]
+    }
+  ]
+}
