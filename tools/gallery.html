@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradation visual gallery</title>
+<!--
+  Every teaching visual in the course, on one page.
+
+  This is a verification tool, not a screen of the product. It exists so a
+  change to js/visuals/ can be looked at across all 82 specifications at once
+  rather than by walking 24 units, and so tests/visuals.spec.js has a single
+  place to render every kind and check that none of them throws.
+
+  Dev only. It is not linked from the site, not precached, and nothing under
+  js/ imports it.
+-->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css">
+<style>
+  body { padding: 24px; background: var(--ground); }
+  .gallery__item { border-top: 1px solid var(--hairline); padding-top: 16px; margin-top: 32px; }
+  .gallery__name { font-family: var(--font-mono); font-size: 12px; color: var(--label); }
+  .gallery__kind { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+  .gallery__note { max-width: 60ch; color: var(--muted); font-size: 14px; }
+  .gallery__count { font-family: var(--font-mono); }
+  .gallery__fail { color: #b00; font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+<h1 class="gallery__count" data-testid="gallery-heading">loading</h1>
+<div id="gallery"></div>
+
+<script type="module">
+import { renderVisual } from '../js/visuals/index.js';
+
+const TIERS = ['foundation', 'core', 'aviation', 'extended'];
+
+async function load() {
+  const manifest = await (await fetch('../content/manifest.json')).json();
+  const units = [];
+  for (const tier of TIERS) {
+    const listed = tier === 'foundation' ? manifest.foundation ?? [] : manifest.tiers?.[tier]?.units ?? [];
+    for (const id of listed) {
+      const path = `../content/${tier}/${id}.json`;
+      try {
+        units.push({ tier, unit: await (await fetch(path)).json() });
+      } catch {
+        /* A manifest shape this loader does not know is not this tool's
+         * problem to solve quietly, so it is reported below. */
+        units.push({ tier, unit: null, path });
+      }
+    }
+  }
+  return units;
+}
+
+const root = document.getElementById('gallery');
+const failures = [];
+let drawn = 0;
+let specs = 0;
+
+try {
+  const units = await load();
+  for (const { tier, unit, path } of units) {
+    if (!unit) {
+      failures.push(`could not load ${path}`);
+      continue;
+    }
+    for (const lesson of unit.lessons ?? []) {
+      if (!lesson.visualSpec) continue;
+      specs += 1;
+
+      const item = document.createElement('section');
+      item.className = 'gallery__item';
+      item.dataset.testid = 'gallery-item';
+      item.dataset.tier = tier;
+      item.dataset.kind = lesson.visualSpec.kind;
+
+      const name = document.createElement('p');
+      name.className = 'gallery__name';
+      name.textContent = `${unit.id} / ${lesson.visual}`;
+      const kind = document.createElement('p');
+      kind.className = 'gallery__kind';
+      kind.textContent = lesson.visualSpec.kind;
+      const note = document.createElement('p');
+      note.className = 'gallery__note';
+      note.textContent = lesson.visualSpec.note ?? '';
+      item.append(name, kind, note);
+
+      let figure = null;
+      try {
+        figure = renderVisual(lesson);
+      } catch (error) {
+        failures.push(`${lesson.visual}: ${error.message}`);
+      }
+      if (figure) {
+        item.append(figure);
+        drawn += 1;
+      } else {
+        const missing = document.createElement('p');
+        missing.className = 'gallery__fail';
+        missing.textContent = 'no drawing';
+        missing.dataset.testid = 'gallery-missing';
+        item.append(missing);
+        failures.push(`${lesson.visual}: renderVisual returned nothing`);
+      }
+      root.append(item);
+    }
+  }
+} catch (error) {
+  failures.push(String(error && error.message ? error.message : error));
+}
+
+const heading = document.querySelector('[data-testid="gallery-heading"]');
+heading.textContent = `${drawn} of ${specs} drawn, ${failures.length} problem${failures.length === 1 ? '' : 's'}`;
+heading.dataset.drawn = String(drawn);
+heading.dataset.specs = String(specs);
+heading.dataset.failures = failures.join(' | ');
+</script>
+</body>
+</html>

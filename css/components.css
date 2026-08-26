@@ -1625,3 +1625,182 @@
     gap: var(--space-16);
   }
 }
+
+/* ---------------------------------------------------------------------- */
+/* The teaching visuals                                                    */
+/* ---------------------------------------------------------------------- */
+/*
+ * BUILD.md section 6. One inline SVG per explain segment, drawn by
+ * js/visuals/ against these tokens. The geometry arrives in the markup; every
+ * colour, weight and face is here, which is what makes one drawing look like
+ * the next and both themes work without the renderer knowing about themes.
+ *
+ * Nothing in this block sets a colour of its own. If a value appears here that
+ * is not a token, that is a bug.
+ */
+
+.visual {
+  margin: var(--space-30) 0;
+  /* Wider than the reading measure. A drawing that had to fit inside 54ch
+   * would be half the width of the screen it sits on. */
+  max-width: 680px;
+}
+
+.visual__figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ---- Text inside a drawing ---- */
+
+.visual__text {
+  fill: var(--ink);
+  font-family: var(--font-display);
+  font-weight: var(--t-body-weight);
+}
+
+/* The rule from docs/DESIGN.md section 10 that has no exceptions: a measured
+ * value is monospace wherever it appears, including inside a diagram. */
+.visual__text--value {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.visual__text--small {
+  fill: var(--muted);
+}
+
+.visual__axis-label {
+  fill: var(--label);
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+/* ---- Lines ---- */
+
+.visual__axis {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.visual__rule,
+.visual__rung {
+  stroke: var(--hairline);
+  stroke-width: 1;
+}
+
+.visual__tick {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+/* A leader joins a label to the thing it names. It has to be visible without
+ * competing with the drawing, so it is the rule colour and dashed. */
+.visual__leader {
+  stroke: var(--rule);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.visual__line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.visual__line--0 { stroke: var(--ink); }
+.visual__line--1 { stroke: var(--accent); }
+.visual__line--2 { stroke: var(--muted); }
+
+.visual__head {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.visual__facet {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+/* ---- Shapes ---- */
+
+.visual__box {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+}
+
+.visual__box--shape {
+  fill: var(--accent-tint);
+  stroke: var(--ink);
+}
+
+.visual__box--over {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.75;
+  stroke-dasharray: 5 3;
+}
+
+.visual__box--band {
+  fill: var(--accent-tint);
+  stroke: var(--rule);
+}
+
+.visual__box--bar {
+  fill: var(--accent-tint);
+  stroke: var(--accent);
+}
+
+.visual__box--bar-2 {
+  fill: var(--bar-track);
+  stroke: none;
+}
+
+.visual__box--seg-0 { fill: var(--accent-tint); stroke: var(--rule); }
+.visual__box--seg-1 { fill: var(--bar-track); stroke: var(--rule); }
+.visual__box--seg-2 { fill: none; stroke: var(--rule); }
+
+.visual__dial {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.25;
+}
+
+.visual__arc {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: butt;
+}
+
+.visual__arc--0 { stroke: var(--bar-track); }
+.visual__arc--1 { stroke: var(--accent); }
+.visual__arc--2 { stroke: var(--muted); }
+
+.visual__envelope {
+  fill: var(--accent-tint);
+  stroke: none;
+  opacity: 0.6;
+}
+
+.visual__mark {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.visual__mark--0 { fill: var(--ink); }
+.visual__mark--1 { fill: var(--accent); }
+.visual__mark--2 { fill: var(--muted); }
+
+@media (min-width: 900px) {
+  .visual {
+    margin: var(--space-40) 0;
+  }
+}

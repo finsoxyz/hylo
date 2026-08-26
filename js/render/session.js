@@ -21,6 +21,7 @@ import { formatValue } from '../estimator.js';
 import { createSession } from '../session.js';
 import { button, el, link, measured } from './dom.js';
 import { renderDiagnostics } from './diagnostic.js';
+import { renderVisual } from '../visuals/index.js';
 
 /* Lesson types the session puts on screen, and what to call each one in the
  * eyebrow. Plain words: a lesson is a lesson, not a module. */
@@ -169,6 +170,15 @@ export function mountSession({ mount, content, store, go, clock = () => new Date
     }
 
     if (typeof lesson.intro === 'string') surface.append(el('p', 'prose', lesson.intro));
+
+    /* The teaching visual, after the reading and before the references.
+     * BUILD.md section 6 gives every explain segment one and the
+     * specification says nothing about where on the screen it goes, so it
+     * goes in the same place on every screen: the learner has read the
+     * passage, and the drawing is what they look at next. A lesson without
+     * one, or one that could not be drawn, gets nothing and no gap. */
+    const visual = renderVisual(lesson);
+    if (visual) surface.append(visual);
 
     for (const anchor of lesson.anchors ?? []) {
       const row = el('div', 'reference');

@@ -796,6 +796,73 @@ anchor reads UNVERIFIED. The course map renders 20 course units and 4 foundation
 anchors, the syllabus lists all 24, the glossary carries 136 terms, and nothing overflows at
 402px.
 
+## Step 11: the teaching visuals
+
+BUILD.md step 9, built after step 10 rather than before it, which turned out to be the right
+way round: the renderer was written against 82 finished specifications instead of against a
+guess at what they would say.
+
+**Nine families, not sixty one drawings.** The course carries 82 `visualSpec` objects across 61
+distinct `kind` values, and most of those kinds appear once or twice. Sixty one bespoke drawings
+would have been sixty one things to keep in step with the tokens, and they would not have looked
+like one product. `js/visuals/registry.js` maps every kind to one of nine families with options:
+`log-strip`, `band-scale` and `dual-scale` are one drawing with different settings, and saying so
+in one file is what keeps the energy strip recognisable to somebody who has read the length one.
+The registry holds data and touches no DOM, so `tools/validate-content.mjs` imports it and fails
+a content file whose kind has no entry. That is the part worth keeping: a new kind cannot be
+added to the content and quietly render as nothing.
+
+**A `detail` is written to the illustrator, not to the learner.** This is the decision that
+shaped the rest. Compare "0.25 m², 500 mm square" with "drawn once, dimensioned", "not drawn",
+"laid over it, covering about half". Setting all of that on the drawing would put build
+instructions in front of a learner. So a drawing shows the element's label and its figure, and
+`js/visuals/copy.js` decides whether any of the detail may also be shown: it reads the detail
+clause by clause and stops at the first one written in the language of staging, which keeps
+"floor to the top of the head, no shoes" and drops "drawn faded above kilo and struck through".
+243 of the 395 elements yield a visible gloss that way. The whole detail still reaches a screen
+reader through the `desc` element, where it does no harm. The `note` field is never rendered
+anywhere at all: it is a message from one author to another, and "the drawing must make the
+ambiguity visible" tells a listener nothing about the ambiguity.
+
+**True scale where the figures allow it, and nothing claimed where they do not.** `quantity.js`
+reads a figure out of `value` and `unit` where they exist and out of the detail sentence where
+they do not, which is how most of them are written. 228 of 395 elements yield one. A family lays
+its elements out proportionally only when every element in that drawing measures the same
+dimension, and it says so on the drawing when it has: "true scale, each step a factor of ten".
+All or nothing is deliberate. A strip where four marks sit at their true position and the fifth
+sits wherever there was room is worse than one that never claimed to be to scale.
+
+**Two layouts, not one scaled drawing.** A viewBox scales its text along with its geometry, so a
+drawing built for 1280 has type under the 9px floor from docs/DESIGN.md section 2 by the time it
+is squeezed into 380. `layoutFor` returns a narrow layout on a 420 unit viewBox and a wide one on
+900, and the figure redraws itself when the viewport crosses the same 900px breakpoint the
+stylesheet uses. The listener removes itself once the figure has left the document, which is what
+keeps a session of forty screens from accumulating forty of them.
+
+**Where a drawing sits is a product decision, and the specifications do not carry it.** None of
+them says where on the screen the picture goes. It goes after the prose and before the anchors,
+on every screen, so the learner reads the passage and then looks at the drawing. One placement,
+not eighty two.
+
+**A few things the specifications assume that a parser has to be told.** A `value` written as a
+pair is a band. A bare number under a row that already carries a unit takes that unit, which is
+how the density strip is written: "917 kg per cubic metre", then "2400", "2700", "7850". An
+element naming a relation rather than a figure, "double each dimension", "50% larger each way",
+is drawn at that relation, because for the scaling drawings the relation is the entire content.
+Energy per kilogram and energy per litre are two dimensions rather than one, so the fuel drawing
+cannot put hydrogen's two bars on one axis, which is exactly the point that drawing makes.
+
+**`tools/gallery.html` renders all 82 on one page.** It is a verification tool: it ships nowhere,
+nothing imports it, and it is not precached. It exists because a change to a family is a change
+to eleven drawings at once and walking 24 unit pages to see them is not a review. `tests/visuals.spec.js` drives the same page, which is how the suite checks that every specification
+draws, that no geometry resolved to `NaN`, that no run of text hangs outside its viewBox, and
+that no drawing writes an imperial figure outside the aviation tier.
+
+**One duplication, taken on purpose.** `js/explore/parts.js` has a six line `svg` helper for the
+five explorations. `js/visuals/svg.js` has its own. The reading view does not import from the
+explorations module and should not start to, so the helper is written twice rather than making
+one screen depend on the machinery of another.
+
 ## Known gaps
 
 **A quantity with a narrow working range has no chip mode.** `js/ranges.js` offers log decades
@@ -806,15 +873,20 @@ chips for a ratio quantity whose span is under a decade, would remove the workar
 also serve any later unit with the same shape.
 
 
-**The teaching visuals do not exist.** BUILD.md step 9 asks for one inline SVG per `explain`
-segment, built against the tokens. This build's step 9 was the service worker and the visuals
-were never built. Every `explain` segment in every unit carries a `visual` name and a
-`visualSpec` describing what the drawing must convey, and `tools/validate-content.mjs` enforces
-the presence of the name, but nothing renders them and there is no `js/visuals/` directory. The
-section 14 criterion that every unit has two `explain` segments each with its own visual is
-therefore not met. The specs are written and complete; the renderer and roughly eighty five
-drawings are their own step. Recorded here rather than quietly left, because a `visual` field
-that resolves to nothing is invisible until somebody looks for the picture.
+**A drawing cannot place a figure written in a unit the course does not convert.**
+`altitude.vertical-section` asks to be drawn to true vertical scale, and its rungs are written
+in feet.
+There is no factor for feet in `js/visuals/quantity.js` and there must not be one: this course
+does not convert, and a conversion table inside the renderer would be exactly the thing BUILD.md
+section 3 rule 1 forbids, whatever it was used for. So that drawing lists its rungs at even
+spacing with the author's figures set beside them, and says nothing about true scale. The
+aviation drawings that work in metres, hectopascals and knots are unaffected.
+
+**The plot family draws a shape rather than a scale.** Eight kinds describe a curve in words:
+"rising with height", "skewed with a long upper tail", "a spread of lines diverging upward". They
+carry no data series, so the drawing shows the shape the prose describes with the figures beside
+it as readings, and labels itself "the shape, not a scale". A specification that wanted a plotted
+series would have to carry one, and none of them does.
 
 
 ## Proposed, not built

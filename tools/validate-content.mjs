@@ -19,6 +19,11 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join, posix, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readTextFile } from './patterns.mjs';
+// The renderer's own registry, so the list of drawings it can build has one
+// home. js/visuals/registry.js holds data and touches no DOM, which is what
+// makes it importable here. A kind added to the content without a line in that
+// file fails this check rather than rendering nothing at all.
+import { knownKinds } from '../js/visuals/registry.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -146,6 +151,75 @@ function isNonEmptyString(value) {
 
 function isFiniteNumber(value) {
   return typeof value === 'number' && Number.isFinite(value);
+}
+
+/* The specification behind one teaching visual.
+ *
+ * BUILD.md section 6: every explain segment carries a visual, drawn from this
+ * object by js/visuals/. The kind has to be one the renderer knows, the note
+ * has to say what the drawing must convey, and there have to be enough
+ * labelled elements for a drawing to be made of. Two is the floor: a diagram
+ * of one thing is a caption.
+ */
+const VISUAL_KINDS = new Set(knownKinds());
+const MIN_VISUAL_ELEMENTS = 2;
+
+function checkVisualSpec(file, id, index, spec) {
+  const where = `lessons[${index}] visualSpec`;
+
+  if (spec === null || typeof spec !== 'object' || Array.isArray(spec)) {
+    fail(file, id, `${where} is missing (the drawing is built from it, BUILD.md 6)`);
+    return;
+  }
+
+  if (!isNonEmptyString(spec.kind)) {
+    fail(file, id, `${where}.kind must be a non-empty string`);
+  } else if (!VISUAL_KINDS.has(spec.kind)) {
+    fail(file, id, `${where}.kind "${spec.kind}" has no drawing in js/visuals/registry.js, so it would render as nothing. Add it there against one of the nine families.`);
+  }
+
+  if (!isNonEmptyString(spec.note)) {
+    fail(file, id, `${where}.note must say what the drawing has to convey`);
+  }
+
+  if (!Array.isArray(spec.elements) || spec.elements.length < MIN_VISUAL_ELEMENTS) {
+    fail(file, id, `${where}.elements must be an array of at least ${MIN_VISUAL_ELEMENTS} entries`);
+    return;
+  }
+
+  spec.elements.forEach((element, position) => {
+    if (element === null || typeof element !== 'object' || Array.isArray(element)) {
+      fail(file, id, `${where}.elements[${position}] must be an object`);
+      return;
+    }
+    /* `quantity` is the naming field on the map from a measured quantity to
+     * the unit it is said in, where "altitude and flight levels" is the name
+     * and there is no separate label. Either one names the element. */
+    if (!isNonEmptyString(element.label) && !isNonEmptyString(element.quantity)) {
+      fail(file, id, `${where}.elements[${position}] has no label or quantity, and one of them is what the drawing sets on the page`);
+    }
+    if (element.detail !== undefined && !isNonEmptyString(element.detail)) {
+      fail(file, id, `${where}.elements[${position}].detail must be a non-empty string when present`);
+    }
+    if (element.unit !== undefined && !isNonEmptyString(element.unit)) {
+      fail(file, id, `${where}.elements[${position}].unit must be a non-empty string when present`);
+    }
+    if (element.value !== undefined) {
+      const pair = Array.isArray(element.value);
+      const ok = pair
+        ? element.value.length === 2 && element.value.every(isFiniteNumber)
+        : isFiniteNumber(element.value);
+      if (!ok) {
+        fail(file, id, `${where}.elements[${position}].value must be a number, or a pair of numbers for a band`);
+      }
+    }
+  });
+
+  if (spec.monospaceValues !== undefined) {
+    if (!Array.isArray(spec.monospaceValues) || !spec.monospaceValues.every(isNonEmptyString)) {
+      fail(file, id, `${where}.monospaceValues must be an array of non-empty strings`);
+    }
+  }
 }
 
 function dimensionOf(unit) {
@@ -301,6 +375,7 @@ for (const { file, unit } of units) {
   for (const { lesson, index } of byType.explain) {
     if (!isNonEmptyString(lesson.prose)) fail(file, id, `lessons[${index}] explain segment has no prose`);
     if (!isNonEmptyString(lesson.visual)) fail(file, id, `lessons[${index}] explain segment has no visual (every explain segment carries an inline SVG)`);
+    checkVisualSpec(file, id, index, lesson.visualSpec);
   }
 
   // BUILD.md section 6. A strategy lesson shows the mental steps.
