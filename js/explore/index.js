@@ -45,7 +45,7 @@ export const EXPLORER_IDS = Object.freeze(Object.keys(EXPLORERS));
 export function buildExploration({ lesson, unit, content }) {
   const explorer = EXPLORERS[lesson?.explorer];
   if (!explorer) {
-    console.error(`gradation: ${lesson?.id ?? 'a lesson'} names the exploration "${lesson?.explorer}", which does not exist`);
+    console.error(`hylo: ${lesson?.id ?? 'a lesson'} names the exploration "${lesson?.explorer}", which does not exist`);
     return null;
   }
   return explorer.build({ lesson, unit, content });

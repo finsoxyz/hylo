@@ -14,14 +14,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
+import { STATE_KEY } from '../js/store.js';
 
 // The transfer panel was its own page through steps 3 to 7 and is a route on
 // the single page from step 8. The module is what the gate now looks for.
 const PANEL = fileURLToPath(new URL('../js/render/transfer.js', import.meta.url));
 const ROUTE = './#/transfer';
 
-// BUILD.md section 5. One versioned key, and the linter enforces the suffix.
-const STATE_KEY = 'gradation.state.v1';
 
 const SEL = {
   exportFile: '[data-testid="export-file"]',
@@ -154,7 +153,7 @@ test.describe('store and transfer', () => {
       page.locator(SEL.exportFile).click(),
     ]).then(([event]) => event);
 
-    expect(download.suggestedFilename()).toMatch(/^gradation-\d{4}-\d{2}-\d{2}\.json$/);
+    expect(download.suggestedFilename()).toMatch(/^hylo-\d{4}-\d{2}-\d{2}\.json$/);
 
     const path = await download.path();
     const text = readFileSync(path, 'utf8');

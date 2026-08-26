@@ -1,4 +1,4 @@
-## Project: Gradation
+## Project: Hylo
 
 A course that builds native metric intuition. Not a conversion trainer.
 Vanilla HTML + ES modules. No build step, no bundler, no framework.

@@ -39,7 +39,6 @@ export function mountToday({ mount, content, store, go, clock = () => new Date()
   head.dataset.viewHead = '';
   head.tabIndex = -1;
 
-  head.append(el('p', 'eyebrow', 'Gradation'));
   head.append(el('h1', 'transfer-title', held ? 'Pick up where you stopped' : 'Today'));
 
   const target = state.settings?.dailyTargetMinutes ?? 10;

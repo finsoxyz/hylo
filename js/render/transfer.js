@@ -61,7 +61,7 @@ function build() {
   const head = el('header', 'stack transfer-head');
   head.dataset.viewHead = '';
   head.tabIndex = -1;
-  head.append(el('p', 'eyebrow', 'Gradation'), el('h1', 'transfer-title', 'Transfer'));
+  head.append(el('h1', 'transfer-title', 'Transfer'));
   head.append(el(
     'p',
     'prose',

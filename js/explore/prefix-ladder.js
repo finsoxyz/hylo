@@ -36,7 +36,7 @@ for (const rung of RUNGS) {
   if (rung.symbol === '') continue;
   const known = PREFIXES.find(([symbol]) => symbol === rung.symbol);
   if (known && known[1] !== rung.factor) {
-    console.error(`gradation: the prefix "${rung.symbol}" is ${known[1]} in js/ranges.js and ${rung.factor} here`);
+    console.error(`hylo: the prefix "${rung.symbol}" is ${known[1]} in js/ranges.js and ${rung.factor} here`);
   }
 }
 

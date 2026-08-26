@@ -30,6 +30,12 @@
   --bar-track: #cfd5d0;
   --on-accent: #f2f4f1;
 
+  /* The wordmark. Deep green in light, near white in dark, which is not the
+   * pairing any other token makes: --ink stays neutral and --accent-solid
+   * darkens rather than lightening. The logotype is the one thing that wants
+   * both, so it gets its own name rather than a literal in the markup. */
+  --brand-mark: #12433e;
+
   /* Primary button hover is 6% darker in light, 8% lighter in dark. Expressed
    * as a filter rather than a second hex so the two stay in step. */
   --accent-solid-hover-shift: brightness(0.94);
@@ -152,6 +158,12 @@
   --t-eyebrow-line: 1.2;
   --t-eyebrow-track: 0.24em;
 
+  /* The nav borrowed the eyebrow tracking before this, and 0.22em on 10px type
+   * is what made four short words read as scattered across the bar. An eyebrow
+   * is one label above a heading and can carry that much air; a row of
+   * destinations cannot. */
+  --t-nav-track: 0.08em;
+
   /* Unit suffixes are one third of their value's size. Section 2. That rule
    * meets the other rule in the same section, that nothing renders below 9px,
    * on the smaller values, so the suffix takes whichever is larger. */
@@ -185,6 +197,8 @@
     --bar-track: #333a3d;
     --on-accent: #8fdccd;
 
+    --brand-mark: #f2f4f1;
+
     --accent-solid-hover-shift: brightness(1.08);
 
     --shadow-card: 0 20px 46px rgba(0, 0, 0, 0.5);
@@ -208,6 +222,8 @@
   --accent-tint: #1b2a29;
   --bar-track: #333a3d;
   --on-accent: #8fdccd;
+
+  --brand-mark: #f2f4f1;
 
   --accent-solid-hover-shift: brightness(1.08);
 

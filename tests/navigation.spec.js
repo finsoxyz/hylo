@@ -15,9 +15,9 @@
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
+import { STATE_KEY } from '../js/store.js';
 
 const ROUTER = fileURLToPath(new URL('../js/router.js', import.meta.url));
-const STATE_KEY = 'gradation.state.v1';
 
 const SEL = {
   nav: '[data-site-nav]',

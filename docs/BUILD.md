@@ -1,4 +1,4 @@
-# Gradation: build specification
+# Hylo: build specification
 
 > This document lives in the repository at `docs/BUILD.md`. It is the full specification, not
 > a chat prompt. Sessions reference it by section rather than pasting it, and it can be
@@ -20,7 +20,7 @@ junior training toward a commercial aviation career. He already has intuition in
 he knows 100 mph is fast without arithmetic. The course must install the same reflex for
 metric.
 
-The product is named **Gradation**.
+The product is named **Hylo**, from the Greek *hyle*, matter. It was called Gradation until the v1.0 brand pass.
 
 ### The standard to hit
 
@@ -122,7 +122,7 @@ lesson without a rebuild. A framework buys nothing here and costs portability.
 │   ├── scheduler.js            spaced repetition
 │   ├── estimator.js            estimation scoring engine
 │   ├── render/                 one module per screen
-│   └── components/             gradation-rail, scale-input, anchor-card, etc.
+│   └── components/             course-rail, scale-input, anchor-card, etc.
 ├── content/
 │   ├── manifest.json           tier and unit index
 │   ├── core/                   one JSON file per unit
@@ -175,7 +175,7 @@ The site is deployed to a GitHub Pages **project** site, served from a subpath s
 
 ## 5. Persistence
 
-Single versioned key in `localStorage`: `gradation.state.v1`. Write on every state-changing
+Single versioned key in `localStorage`: `hylo.state.v1`, adopted from `gradation.state.v1` on first load after the rename. Write on every state-changing
 interaction, debounced to 400ms. Never write on read.
 
 ```jsonc

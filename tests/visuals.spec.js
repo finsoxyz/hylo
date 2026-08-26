@@ -27,11 +27,11 @@ import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { findImperialTokens } from '../tools/patterns.mjs';
 import { knownKinds } from '../js/visuals/registry.js';
+import { STATE_KEY } from '../js/store.js';
 
 const INDEX = fileURLToPath(new URL('../index.html', import.meta.url));
 const GALLERY = fileURLToPath(new URL('../tools/gallery.html', import.meta.url));
 const VISUALS = fileURLToPath(new URL('../js/visuals/index.js', import.meta.url));
-const STATE_KEY = 'gradation.state.v1';
 
 const SEL = {
   visual: '[data-testid="visual"]',

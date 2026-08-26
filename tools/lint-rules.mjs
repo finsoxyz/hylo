@@ -59,10 +59,10 @@ const TEXT_EXTENSIONS = ['.html', '.htm', '.css', '.js', '.mjs', '.json', '.webm
 // A localStorage key must end in a version suffix: gradation.state.v1.
 const VERSIONED_KEY_RE = /\.v\d+$/;
 
-// Escape hatch. A line carrying `gradation-lint-disable-line <rule-id>` skips
+// Escape hatch. A line carrying `hylo-lint-disable-line <rule-id>` skips
 // that rule on that line; without a rule id it skips every rule on that line.
 // Suppressions are counted in the summary so they cannot accumulate unseen.
-const SUPPRESSION_RE = /gradation-lint-disable-line(?:\s+([a-z-]+))?/g;
+const SUPPRESSION_RE = /hylo-lint-disable-line(?:\s+([a-z-]+))?/g;
 
 // ===========================================================================
 

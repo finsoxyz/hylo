@@ -16,6 +16,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { findImperialTokens } from '../tools/patterns.mjs';
+import { STATE_KEY } from '../js/store.js';
 
 const INDEX = fileURLToPath(new URL('../index.html', import.meta.url));
 // The flow these tests walk arrives with the session screen at build step 6.
@@ -36,8 +37,6 @@ const SEL = {
   main: 'main',
 };
 
-// BUILD.md section 5. One versioned key, and the linter enforces the suffix.
-const STATE_KEY = 'gradation.state.v1';
 
 function siteReadiness() {
   if (!existsSync(INDEX)) return { ready: false, reason: 'index.html does not exist yet' };
@@ -94,7 +93,7 @@ async function submitWrongAnswer(page) {
   await page.locator(SEL.submit).first().click();
 }
 
-test.describe('gradation smoke', () => {
+test.describe('hylo smoke', () => {
   test.skip(!site.ready, `site not built yet: ${site.reason}`);
 
   test('entry screen renders with no console errors', async ({ page }) => {

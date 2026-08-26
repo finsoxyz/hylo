@@ -912,3 +912,49 @@ section above records how and why.
 anchors could feed it, which would mean the drawing grew as the course did. It was left alone
 because the span it needs runs from a pencil lead to the edge of space and the anchors of one
 unit do not cover that.
+
+## Phase 1 after v1.0: the rename to Hylo
+
+**The product is Hylo, from the Greek *hyle*, matter. Every reference above to Gradation is
+historical and left standing.** A working journal that gets rewritten to claim it always said
+something else stops being a record. The entries below say what changed and where.
+
+**The name had to dodge two domain terms, not one.** `gradations` is what the dial's tick marks
+are called, in `js/components/estimate-control.js` and `.dial__gradations`. That is why the old
+name had to go. Rung was the first replacement chosen and was abandoned partly because it
+collided just as badly: `RUNGS` in `js/explore/prefix-ladder.js`, `ladderRows`, `.visual__rung`
+and a dozen comments all use rung for a step on the prefix ladder. Hylo collides with nothing in
+the codebase, which is the property to check before picking a name here, not after.
+
+**Rung was never committed, so there was no second migration to write.** It existed only as
+working-tree state between two Phase 1 sessions. `LEGACY_STATE_KEYS` and `LEGACY_PREFIXES` name
+only the Gradation identifiers, because no device ever held a Rung one.
+
+**The storage key is `hylo.state.v1`, adopted from `gradation.state.v1` rather than migrated
+in place.** `LEGACY_STATE_KEYS` in `js/store.js` names the old key. On a load that finds nothing
+under the new key, the old value is read, written under the new key straight away, and then
+handed to the ordinary `migrate` and `normalise` path, because the shape did not change, only
+the prefix. The old key is left where it is: a learner who opens an older copy of the site still
+finds their progress, and the cost of leaving it is a few kilobytes nothing reads.
+
+**The cache prefix is `hylo-assets-`, and activate sweeps the old one too.** The handler only
+ever deleted names matching the current prefix, so changing the prefix on its own would have
+orphaned every existing device's cache with nothing left that could ever delete it.
+`LEGACY_PREFIXES` in `sw.js` is what closes that. Testing it needs a fresh script URL: registering
+a byte-identical worker does not fire `activate` at all, which makes a working sweep look broken.
+
+**The Pages subpath is still `/gradation/`.** `HYLO_BASE_PATH` in `tools/serve.mjs` and
+`playwright.config.js` defaults to it because it has to match the repository name, which has not
+been renamed. Both carry a comment saying to flip it when it is.
+
+**The seven test files that restated the storage key now import it.** They each carried their
+own copy of the literal, which is seven places for one constant to drift.
+
+**The mark is a ruler fragment, not a letter.** Two graduations of unequal length crossed by a
+rail that overhangs both. The H is what happens between them rather than something drawn on
+purpose, which is why the rail extends past the ticks: trimming it to the stems produced a clean
+H that read like a default avatar monogram. The two ticks are the value you gave and the true
+value, the span between them is the miss, and the rail is the scale they sit on, which makes the
+icon the same diagram as the feedback screen. Legibility is decided by the counter between the
+two ticks, 3.4px at a 16px render; the original six-rung mark put six strokes two pixels apart
+and dissolved.

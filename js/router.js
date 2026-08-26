@@ -175,7 +175,7 @@ export function createRouter({ screens = {}, target = globalThis, onBeforeEnter,
     } catch (error) {
       /* A screen that throws on the way out must not strand the learner on it.
        * Say so in the console and carry on to the next one. */
-      console.error(`gradation: the ${route?.name} screen threw while leaving. ${error.message}`);
+      console.error(`hylo: the ${route?.name} screen threw while leaving. ${error.message}`);
     }
   }
 
@@ -188,7 +188,7 @@ export function createRouter({ screens = {}, target = globalThis, onBeforeEnter,
     onBeforeEnter?.({ ...next, screen });
 
     if (!screen) {
-      console.error(`gradation: no screen is registered for the route "${next.name}"`);
+      console.error(`hylo: no screen is registered for the route "${next.name}"`);
       teardown = null;
     } else {
       teardown = screen.enter({ name: next.name, params: next.params, go, replace }) ?? null;

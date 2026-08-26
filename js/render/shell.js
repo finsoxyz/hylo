@@ -14,10 +14,14 @@ import { toHash } from '../router.js';
 import { el } from './dom.js';
 
 /* The nav, in reading rather than importance order. The session is absent on
- * purpose: it is entered from Today and left through its own close. */
+ * purpose: it is entered from Today and left through its own close.
+ *
+ * `short` is the label used on the narrowest phones, where the full set does
+ * not fit on one line and a wrapped nav splits the current-page underline
+ * across two rows. Only the entry that needs one carries one. */
 const NAV = [
   { name: 'today', label: 'Today' },
-  { name: 'rail', label: 'Course map' },
+  { name: 'rail', label: 'Course map', short: 'Map' },
   { name: 'transfer', label: 'Transfer' },
   { name: 'settings', label: 'Settings' },
 ];
@@ -40,7 +44,44 @@ const TITLES = {
   'not-found': 'That screen does not exist',
 };
 
-const SITE_NAME = 'Gradation';
+export const SITE_NAME = 'Hylo';
+
+/* The wordmark, drawn rather than set.
+ *
+ * The same four paths as icons/hylo-wordmark.svg, inlined because an SVG
+ * behind an img tag cannot see data-theme on this document. The app has three
+ * theme states and only two of them are prefers-color-scheme, so a linked file
+ * would theme wrongly the moment a learner overrides their device. Filled with
+ * currentColor instead, which css/components.css points at --brand-mark.
+ *
+ * Geometry lives in docs/DESIGN.md and in the asset's own comment. Change one,
+ * change the other.
+ */
+const WORDMARK = [
+  'M0 0H96V296H408V0H504V700H408V384H96V700H0Z',
+  'M550 190L648 190L771 498L894 190L992 190L716 880L618 880L722 620Z',
+  'M1026 0H1122V700H1026Z',
+  'M1170 445A260 265 0 1 0 1690 445A260 265 0 1 0 1170 445ZM1266 445A164 181 0 1 1 1594 445A164 181 0 1 1 1266 445Z',
+];
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function wordmark(doc) {
+  const node = doc.createElementNS(SVG_NS, 'svg');
+  node.setAttribute('class', 'site-nav__wordmark');
+  node.setAttribute('viewBox', '0 0 1690 880');
+  /* The anchor around it is already labelled, so the drawing itself is
+   * decoration as far as a screen reader is concerned. */
+  node.setAttribute('aria-hidden', 'true');
+  node.setAttribute('focusable', 'false');
+  for (const d of WORDMARK) {
+    const path = doc.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill-rule', 'evenodd');
+    node.append(path);
+  }
+  return node;
+}
 
 /**
  * Build the chrome and hand back the two hooks the router calls.
@@ -55,17 +96,42 @@ export function createShell({ nav, mount, status, doc = document } = {}) {
 
   const links = new Map();
   if (nav) {
+    /* The brand sits in the chrome rather than at the top of each screen. It
+     * was repeated as an eyebrow on seven screens before this, which is one
+     * wordmark written seven times and a top bar with nothing holding its left
+     * edge. Here it does both jobs at once. */
+    const brand = el('a', 'site-nav__brand');
+    brand.href = toHash('today');
+    /* The logotype is a graphic, so the anchor has to carry the name itself.
+     * Without this the only way out of the header is an unlabelled link. */
+    brand.setAttribute('aria-label', SITE_NAME);
+    brand.append(wordmark(doc));
+
     const list = el('ul', 'site-nav__list');
     for (const item of NAV) {
-      const link = el('a', 'site-nav__link', item.label);
+      const link = el('a', 'site-nav__link');
       link.href = toHash(item.name);
       link.dataset.testid = `nav-${item.name}`;
+      /* Two spans, one shown at a time by width. The hidden one is display
+       * none rather than merely invisible, which keeps it out of the
+       * accessible name as well as off the screen. */
+      if (item.short) {
+        link.append(
+          el('span', 'site-nav__label site-nav__label--long', item.label),
+          el('span', 'site-nav__label site-nav__label--short', item.short),
+        );
+      } else {
+        link.append(el('span', 'site-nav__label', item.label));
+      }
       const cell = el('li');
       cell.append(link);
       list.append(cell);
       links.set(item.name, link);
     }
-    nav.replaceChildren(list);
+
+    const inner = el('div', 'site-nav__inner');
+    inner.append(brand, list);
+    nav.replaceChildren(inner);
   }
 
   function markCurrent(name) {

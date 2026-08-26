@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">Hylo</title>
+  <rect width="512" height="512" fill="#12433e"/>
+  <g fill="none" stroke="#f2f4f1" stroke-linecap="butt">
+    <path d="M120 256H392" stroke-width="40"/>
+    <path d="M176 96V416" stroke-width="52"/>
+    <path d="M336 176V336" stroke-width="52"/>
+  </g>
+</svg>

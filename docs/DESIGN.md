@@ -1,9 +1,9 @@
-# Gradation — build specification
+# Hylo: build specification
 23 August 2026
 
-Exact values for the eight screens in Gradation Final. Two type families only: Newsreader for reading and display, Martian Mono for interface chrome and every measured value. No imperial value ever sits beside a metric one, on any screen, in any state. No em dashes in any string.
+Exact values for the eight screens in the final design set. Two type families only: Newsreader for reading and display, Martian Mono for interface chrome and every measured value. No imperial value ever sits beside a metric one, on any screen, in any state. No em dashes in any string.
 
-Screens: Gradation Final, options 4a to 4h. Earlier explorations, including the removed axis, are in Gradation Directions and Gradation Datum.
+Screens: the final set, options 4a to 4h. Earlier explorations, including the removed axis, are in the Directions and Datum sets.
 
 ## 1. Colour tokens
 

@@ -11,7 +11,7 @@ import { createRouter, toHash } from './router.js';
 import { loadContent } from './content.js';
 import { store } from './store.js';
 import { el, link } from './render/dom.js';
-import { createShell } from './render/shell.js';
+import { createShell, SITE_NAME } from './render/shell.js';
 import { mountGlossary } from './render/glossary.js';
 import { mountRail } from './render/rail.js';
 import { mountSession } from './render/session.js';
@@ -32,12 +32,12 @@ applyPreferences(store.read());
  * per BUILD.md section 4, and plain on screen. It is a broken install rather
  * than anything the learner did, so the copy says what happened and stops. */
 function reportFailure(error) {
-  console.error(`gradation: the course content could not be read. ${error.message}`);
+  console.error(`hylo: the course content could not be read. ${error.message}`);
   if (!mount) return;
   if (nav) nav.hidden = true;
   const panel = el('section', 'panel');
   panel.append(
-    el('p', 'eyebrow', 'Gradation'),
+    el('p', 'eyebrow', SITE_NAME),
     el('h1', 'panel__title', 'The course content did not load'),
     el('p', 'prose', 'The console names the file and the key. Nothing has been written and no progress is lost.'),
   );
@@ -51,7 +51,6 @@ function notFound({ params }) {
   head.dataset.viewHead = '';
   head.tabIndex = -1;
   head.dataset.testid = 'not-found';
-  head.append(el('p', 'eyebrow', 'Gradation'));
   head.append(el('h1', 'transfer-title', 'That screen does not exist'));
   head.append(el(
     'p',
@@ -67,7 +66,7 @@ function start(content) {
 
   const screens = {
     today: { enter: ({ go }) => mountToday({ mount, content, store, go }) },
-    session: { enter: ({ go }) => mountSession({ mount, content, store, go }) },
+    session: { enter: ({ go }) => mountSession({ mount, content, store, go, status }) },
     rail: { enter: () => mountRail({ mount, content, store }) },
     unit: { enter: ({ params }) => mountUnit({ mount, content, store, params }) },
     syllabus: { enter: () => mountSyllabus({ mount, content }) },

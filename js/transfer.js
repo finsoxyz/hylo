@@ -19,12 +19,12 @@ export const RESTORE_CODE_WARN_LENGTH = 8000;
 /* Serialising                                                               */
 /* ------------------------------------------------------------------------ */
 
-/** `gradation-2026-08-24.json`, dated so a folder of them sorts by itself. */
+/** `hylo-2026-08-24.json`, dated so a folder of them sorts by itself. */
 export function exportFilename(now = new Date()) {
   const yyyy = now.getFullYear();
   const mm = String(now.getMonth() + 1).padStart(2, '0');
   const dd = String(now.getDate()).padStart(2, '0');
-  return `gradation-${yyyy}-${mm}-${dd}.json`;
+  return `hylo-${yyyy}-${mm}-${dd}.json`;
 }
 
 /**

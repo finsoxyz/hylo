@@ -1,9 +1,9 @@
 {
-  "name": "gradation",
+  "name": "hylo",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Verification tooling for the Gradation course. Nothing here ships.",
+  "description": "Verification tooling for the Hylo course. Nothing here ships.",
   "scripts": {
     "check": "node tools/check.mjs",
     "check:content": "node tools/validate-content.mjs",

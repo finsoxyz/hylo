@@ -23,8 +23,8 @@ const SW = fileURLToPath(new URL('../sw.js', import.meta.url));
 const REGISTER = fileURLToPath(new URL('../js/register-sw.js', import.meta.url));
 
 // Kept in step with the two names in sw.js. If those change, this changes.
-const CACHE_PREFIX = 'gradation-assets-';
-const CACHE = 'gradation-assets-v1';
+const CACHE_PREFIX = 'hylo-assets-';
+const CACHE = 'hylo-assets-v1';
 
 const SEL = {
   main: 'main',

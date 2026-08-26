@@ -400,7 +400,8 @@
   cursor: pointer;
   transition: background-color var(--motion-screen) var(--ease),
     border-color var(--motion-screen) var(--ease),
-    box-shadow var(--motion-screen) var(--ease);
+    box-shadow var(--motion-screen) var(--ease),
+    filter var(--motion-screen) var(--ease);
 }
 
 .button--primary {
@@ -815,13 +816,49 @@
   background: var(--hairline);
 }
 
+/* The gap is the miss, so the gap is where the tier shows. It grows heavier as
+ * the answer gets further out, which is the one thing about a result worth
+ * saying twice: the drawing already carries the distance in its length, and
+ * this carries it again in its weight for a learner reading at a glance.
+ *
+ * Deliberately no second colour. A red miss and a green hit would make this a
+ * scoreboard, and the course's whole stance is that a miss is information. */
 .miss__gap {
   position: absolute;
   left: var(--from);
   right: calc(100% - var(--to));
-  top: 0;
-  height: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  height: var(--border-reference);
   background: var(--accent);
+  animation: miss-gap-open var(--motion-readout) var(--ease) backwards;
+}
+
+.feedback[data-tier='on-target'] .miss__gap {
+  height: var(--border-hairline);
+}
+
+.feedback[data-tier='close'] .miss__gap {
+  height: var(--border-reference);
+}
+
+.feedback[data-tier='off'] .miss__gap {
+  height: var(--bar-height);
+}
+
+/* The gap opens from the learner's own mark out to the true value, rather than
+ * arriving whole. The size of the error becomes a movement, which is the thing
+ * the course is trying to build a feel for.
+ *
+ * Only a from step: the end of the animation is the element's own computed
+ * position, so the geometry lives in one place. Under reduced motion both kill
+ * switches zero the duration and the gap is simply drawn where it belongs,
+ * which is the removed rather than shortened rule from docs/DESIGN.md 5. */
+@keyframes miss-gap-open {
+  from {
+    left: var(--at-guess);
+    right: calc(100% - var(--at-guess));
+  }
 }
 
 .miss__mark {
@@ -974,17 +1011,60 @@
 .site-nav {
   border-bottom: var(--border-hairline) solid var(--hairline);
   background: var(--surface);
+}
+
+/* The same box as .page in base.css, so the wordmark sits directly above the
+ * first character of the screen below it. The max-width has to sit on the
+ * element that carries the gutters, not inside them, or the two columns drift
+ * apart above 1280px. */
+.site-nav__inner {
+  display: flex;
+  /* Centred rather than baseline. A drawing has no baseline worth sharing
+   * with the links, and aligning on one drops the wordmark low. */
+  align-items: center;
+  gap: var(--space-20);
+  margin: 0 auto;
+  max-width: 1280px;
+  width: 100%;
   padding-inline: calc(var(--gutter) + env(safe-area-inset-left)) calc(var(--gutter) + env(safe-area-inset-right));
-  padding-block: var(--space-8) 0;
+  padding-block: var(--space-10) 0;
+}
+
+/* The wordmark holds the left edge. Without it the four links sit in the
+ * corner of a very wide rule with nothing answering them.
+ *
+ * The mark is a drawing rather than set type, so this rule carries no font.
+ * The colour reaches the paths through currentColor, which is the only
+ * construction that follows all three theme states: an img would see
+ * prefers-color-scheme and nothing else. */
+.site-nav__brand {
+  display: flex;
+  align-items: center;
+  color: var(--brand-mark);
+  text-decoration: none;
+  padding-block: var(--space-8);
+  border-bottom: var(--border-marker) solid transparent;
+}
+
+/* 23px tall, which puts the cap at 18px. The width follows from the artwork
+ * and lands near 44px, well short of the room the nav links need. */
+.site-nav__wordmark {
+  display: block;
+  height: 23px;
+  width: auto;
+  fill: currentColor;
+}
+
+.site-nav__brand:hover {
+  border-bottom-color: var(--hairline);
 }
 
 .site-nav__list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-16);
-  margin: 0 auto;
+  gap: var(--space-20);
+  margin-inline-start: auto;
   padding: 0;
-  max-width: 1280px;
   list-style: none;
 }
 
@@ -994,7 +1074,7 @@
   font-family: var(--font-mono);
   font-size: var(--t-chip-size);
   line-height: var(--t-chip-line);
-  letter-spacing: var(--t-section-label-track);
+  letter-spacing: var(--t-nav-track);
   text-transform: none;
   text-decoration: none;
   color: var(--label);
@@ -1008,6 +1088,25 @@
 .site-nav__link[aria-current='page'] {
   color: var(--ink);
   border-bottom-color: var(--accent);
+}
+
+/* The one width rule in the project that is not the 900px breakpoint from
+ * docs/DESIGN.md section 7. Below 420px the four full labels plus the wordmark
+ * cannot hold one line, and a wrapped nav breaks the current-page underline
+ * across two rows, which reads as damage rather than as a second row. The
+ * short label is swapped in rather than the row being allowed to wrap. */
+.site-nav__label--short {
+  display: none;
+}
+
+@media (max-width: 419.98px) {
+  .site-nav__label--long {
+    display: none;
+  }
+
+  .site-nav__label--short {
+    display: inline;
+  }
 }
 
 /* One transition between screens, an opacity change and nothing that moves the
@@ -1044,6 +1143,20 @@
   font-size: var(--t-row-size);
   line-height: var(--t-row-line);
   color: var(--accent);
+}
+
+/* The underline thickens rather than the colour changing. Accent is already
+ * this link's way of saying it is a link, and swapping it for ink on hover
+ * would read as the link going away under the pointer. */
+.link:hover {
+  text-decoration-thickness: var(--border-reference);
+}
+
+/* A unit on the course map is a card with one link in its heading. The card is
+ * not clickable itself, so it does not get a hover of its own; it answers the
+ * link inside it, which is what the pointer is actually over. */
+.map-unit:has(.link:hover) {
+  border-color: var(--rule);
 }
 
 /* The two ways out of a session sit together: leaving keeps the block open,

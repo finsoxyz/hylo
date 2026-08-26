@@ -91,7 +91,6 @@ export function mountSettings({ mount, content, store, go }) {
   const head = el('div', 'stack');
   head.dataset.viewHead = '';
   head.tabIndex = -1;
-  head.append(el('p', 'eyebrow', 'Gradation'));
   head.append(el('h1', 'transfer-title', 'Settings'));
   head.append(el('p', 'prose', 'Four choices, all of them saved on this device with everything else.'));
 

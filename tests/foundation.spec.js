@@ -19,10 +19,10 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { findImperialTokens } from '../tools/patterns.mjs';
+import { STATE_KEY } from '../js/store.js';
 
 const INDEX = fileURLToPath(new URL('../index.html', import.meta.url));
 const MANIFEST = fileURLToPath(new URL('../content/manifest.json', import.meta.url));
-const STATE_KEY = 'gradation.state.v1';
 
 const SEL = {
   mapFoundation: '[data-testid="map-foundation"]',

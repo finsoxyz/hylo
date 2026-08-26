@@ -306,7 +306,6 @@ export function mountUnit({ mount, content, store, params, clock = () => new Dat
     const missing = el('div', 'stack');
     missing.dataset.viewHead = '';
     missing.tabIndex = -1;
-    missing.append(el('p', 'eyebrow', 'Gradation'));
     missing.append(el('h1', 'transfer-title', 'No unit by that name'));
     missing.append(el('p', 'prose', `The course has nothing under "${params.unitId}". It may have been renamed since the link was made.`));
     missing.append(link('Back to the course map', toHash('rail'), { className: 'link' }));
@@ -369,7 +368,7 @@ export function mountUnit({ mount, content, store, params, clock = () => new Dat
       try {
         exploration.destroy?.();
       } catch (error) {
-        console.error(`gradation: an exploration threw while closing. ${error.message}`);
+        console.error(`hylo: an exploration threw while closing. ${error.message}`);
       }
     }
   };

@@ -8,8 +8,8 @@
 
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = Number(process.env.GRADATION_PORT ?? 4173);
-const BASE_PATH = process.env.GRADATION_BASE_PATH ?? '/gradation/';
+const PORT = Number(process.env.HYLO_PORT ?? 4173);
+const BASE_PATH = process.env.HYLO_BASE_PATH ?? '/gradation/'; // The live Pages repo name. Flip to '/hylo/' when the repo is renamed.
 
 export default defineConfig({
   testDir: 'tests',
@@ -29,6 +29,6 @@ export default defineConfig({
     url: `http://localhost:${PORT}${BASE_PATH}`,
     reuseExistingServer: !process.env.CI,
     timeout: 20_000,
-    env: { GRADATION_PORT: String(PORT), GRADATION_BASE_PATH: BASE_PATH },
+    env: { HYLO_PORT: String(PORT), HYLO_BASE_PATH: BASE_PATH },
   },
 });

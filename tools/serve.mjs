@@ -18,8 +18,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 
-export const BASE_PATH = process.env.GRADATION_BASE_PATH ?? '/gradation/';
-export const PORT = Number(process.env.GRADATION_PORT ?? 4173);
+export const BASE_PATH = process.env.HYLO_BASE_PATH ?? '/gradation/'; // The live Pages repo name. Flip to '/hylo/' when the repo is renamed.
+export const PORT = Number(process.env.HYLO_PORT ?? 4173);
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',

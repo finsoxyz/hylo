@@ -1,6 +1,6 @@
 /* The persistence layer.
  *
- * BUILD.md section 5. One versioned key in localStorage, `gradation.state.v1`,
+ * BUILD.md section 5. One versioned key in localStorage, `hylo.state.v1`,
  * written on every state changing interaction and debounced to 400ms. Nothing
  * is written on a read.
  *
@@ -16,8 +16,17 @@
 
 /* One key, versioned. CLAUDE.md rule 6: changing the shape of this key means
  * writing a migration, not renaming the key and hoping. */
-export const STATE_KEY = 'gradation.state.v1';
+export const STATE_KEY = 'hylo.state.v1';
 export const STATE_VERSION = 1;
+
+/* Keys this course wrote under its previous name, newest first. The shape did
+ * not change with the rename, only the prefix, so a legacy value is carried
+ * across verbatim and then handed to the ordinary migrate and normalise path.
+ *
+ * The old key is left where it is rather than deleted. A learner who opens an
+ * older copy of the site, or who reverts, still finds their progress, and the
+ * cost of leaving it is a few kilobytes that nothing reads. */
+export const LEGACY_STATE_KEYS = ['gradation.state.v1'];
 
 /* Long enough that a burst of dial movements collapses into one write, short
  * enough that a tab closed straight after an answer keeps it. BUILD.md 5. */
@@ -194,21 +203,54 @@ export function createStore({ storage = defaultStorage(), key = STATE_KEY, clock
      * explanation. */
     if (status.error) {
       console.error(
-        `gradation: could not read ${key}. ${status.error} A fresh state was started, and the unreadable value is kept at ${key}.recovered.`,
+        `hylo: could not read ${key}. ${status.error} A fresh state was started, and the unreadable value is kept at ${key}.recovered.`,
       );
     }
-    for (const note of status.notes) console.info(`gradation: ${note}`);
-    for (const repair of status.repairs) console.warn(`gradation: ${key} ${repair}`);
+    for (const note of status.notes) console.info(`hylo: ${note}`);
+    for (const repair of status.repairs) console.warn(`hylo: ${key} ${repair}`);
+  }
+
+  /* Nothing under the current key. Before starting fresh, look for a value the
+   * course wrote under an earlier name and adopt it. Returns the raw string and
+   * the key it came from, or null when there is genuinely nothing to carry. */
+  function adopt() {
+    for (const legacy of LEGACY_STATE_KEYS) {
+      if (legacy === key) continue;
+      let found = null;
+      try {
+        found = storage.getItem(legacy);
+      } catch {
+        /* A storage that refuses this read is a storage that has nothing to
+         * give us. Fall through to the next key and then to a fresh state. */
+        continue;
+      }
+      if (found !== null && found !== '') return { raw: found, from: legacy };
+    }
+    return null;
   }
 
   function load() {
     const notes = [];
-    const raw = storage.getItem(key);
+    let raw = storage.getItem(key);
 
     if (raw === null || raw === '') {
-      state = createDefaultState(clock());
-      status = { fresh: true, error: null, notes, repairs: [] };
-      return state;
+      const carried = adopt();
+      if (carried === null) {
+        state = createDefaultState(clock());
+        status = { fresh: true, error: null, notes, repairs: [] };
+        return state;
+      }
+      raw = carried.raw;
+      notes.push(`progress was carried across from ${carried.from}.`);
+      /* Write it under the new key straight away rather than waiting for the
+       * first change. A learner who opens the course and closes it again has
+       * still been migrated, and the next load takes the ordinary path. */
+      try {
+        storage.setItem(key, raw);
+      } catch {
+        /* Storage is full or refusing writes. The state below is still correct
+         * for this session, and the adoption simply runs again next time. */
+      }
     }
 
     try {
@@ -252,7 +294,7 @@ export function createStore({ storage = defaultStorage(), key = STATE_KEY, clock
       dirty = false;
     } catch (error) {
       console.error(
-        `gradation: could not write ${key}. ${error.message} Progress this session is held in memory only. Export it from the transfer screen to keep it.`,
+        `hylo: could not write ${key}. ${error.message} Progress this session is held in memory only. Export it from the transfer screen to keep it.`,
       );
     }
   }
@@ -270,7 +312,7 @@ export function createStore({ storage = defaultStorage(), key = STATE_KEY, clock
       try {
         listener(state);
       } catch (error) {
-        console.error(`gradation: a state listener threw. ${error.message}`);
+        console.error(`hylo: a state listener threw. ${error.message}`);
       }
     }
   }
@@ -376,7 +418,7 @@ export function defaultStorage() {
     };
   } catch {
     console.warn(
-      'gradation: this browser is refusing local storage, so progress will not survive a reload. Export it from the transfer screen to keep it.',
+      'hylo: this browser is refusing local storage, so progress will not survive a reload. Export it from the transfer screen to keep it.',
     );
     return memoryStorage();
   }

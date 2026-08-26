@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1690 880" role="img" aria-labelledby="tw">
+  <title id="tw">Hylo</title>
+  <!-- Geometric sans logotype. Cap height 700, x height 510, descender 180.
+       Vertical stems 96, horizontals thinner at 88 and 84, diagonals 91 across
+       the perpendicular. The H crossbar sits at 340 rather than the arithmetic
+       350 because a centred bar reads low. Filled outlines, not strokes, so
+       every terminal is a true horizontal cut.
+
+       This file is the standalone asset. The header draws the same four paths
+       inline from js/render/shell.js, because an SVG behind an img tag cannot
+       see data-theme on the document and would theme wrongly whenever the
+       learner overrides their device. Keep the two in step. -->
+  <g fill="#12433e" fill-rule="evenodd">
+    <path d="M0 0H96V296H408V0H504V700H408V384H96V700H0Z"/>
+    <path d="M550 190L648 190L771 498L894 190L992 190L716 880L618 880L722 620Z"/>
+    <path d="M1026 0H1122V700H1026Z"/>
+    <path d="M1170 445A260 265 0 1 0 1690 445A260 265 0 1 0 1170 445ZM1266 445A164 181 0 1 1 1594 445A164 181 0 1 1 1266 445Z"/>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "gradation",
+      "name": "hylo",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "serve"],
       "port": 4173

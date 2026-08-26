@@ -31,9 +31,9 @@ import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 
 import { parseUnit, rangesFor, toBaseUnit } from '../js/ranges.js';
+import { STATE_KEY } from '../js/store.js';
 
 const INDEX = fileURLToPath(new URL('../index.html', import.meta.url));
-const STATE_KEY = 'gradation.state.v1';
 
 /** The span a unit's drills produce, in base units, as js/content.js works it out. */
 function spanOf(answers) {

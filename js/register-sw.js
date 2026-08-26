@@ -18,7 +18,7 @@ if (supported) {
     navigator.serviceWorker.register('./sw.js').catch((error) => {
       /* A warning, not an error. Offline support is missing, the course is not
        * broken, and the smoke tests read a console error as a failure. */
-      console.warn(`gradation: offline support is unavailable. ${error.message}`);
+      console.warn(`hylo: offline support is unavailable. ${error.message}`);
     });
   });
 }

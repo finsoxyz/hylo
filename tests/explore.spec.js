@@ -35,9 +35,9 @@ import { HIGH, LOW, bandFor, fractionFor } from '../js/explore/temperature-scrub
 import { RUNGS, exampleFor, ladderRows, plain } from '../js/explore/prefix-ladder.js';
 import { chunk, conclusion, copiesNeeded } from '../js/explore/chunking-demonstrator.js';
 import { nextQuestion } from '../js/explore/sandbox.js';
+import { STATE_KEY } from '../js/store.js';
 
 const INDEX = fileURLToPath(new URL('../index.html', import.meta.url));
-const STATE_KEY = 'gradation.state.v1';
 
 const SEL = {
   panel: '[data-testid="unit-explorations"]',

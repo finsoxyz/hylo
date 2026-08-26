@@ -13,8 +13,13 @@
  * activate. Learner progress lives in localStorage and is untouched by that.
  */
 
-const CACHE = 'gradation-assets-v1';
-const PREFIX = 'gradation-assets-';
+const CACHE = 'hylo-assets-v1';
+const PREFIX = 'hylo-assets-';
+
+/* Names this worker used before the rename. Activate sweeps these as well as
+ * the current prefix, because a device that ran the old worker holds a cache
+ * the new prefix no longer matches, and nothing else would ever delete it. */
+const LEGACY_PREFIXES = ['gradation-assets-'];
 
 /* Everything the course needs to run with no network. Hand maintained, and
  * checked against the files on disk by tools/validate-offline.mjs, which reads
@@ -29,8 +34,9 @@ const PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/gradation.svg',
-  './icons/gradation-maskable.svg',
+  './icons/hylo.svg',
+  './icons/hylo-maskable.svg',
+  './icons/hylo-wordmark.svg',
   './css/tokens.css',
   './css/base.css',
   './css/components.css',
@@ -125,13 +131,14 @@ self.addEventListener('install', (event) => {
 
 /* Take over straight away and drop every earlier version of the cache. The
  * course is a single set of files that move together, so there is nothing to
- * keep from a previous version. */
+ * keep from a previous version, including the ones stored under the old name. */
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((names) => Promise.all(
         names
-          .filter((name) => name.startsWith(PREFIX) && name !== CACHE)
+          .filter((name) => name !== CACHE)
+          .filter((name) => name.startsWith(PREFIX) || LEGACY_PREFIXES.some((old) => name.startsWith(old)))
           .map((name) => caches.delete(name)),
       ))
       .then(() => self.clients.claim()),

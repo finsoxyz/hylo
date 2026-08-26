@@ -80,6 +80,10 @@ function missSegment(segment) {
   const gap = el('div', 'miss__gap');
   gap.style.setProperty('--from', place(Math.min(segment.guess, segment.actual)));
   gap.style.setProperty('--to', place(Math.max(segment.guess, segment.actual)));
+  /* Where the gap opens from. The learner's own mark, so the drawing grows out
+   * of the answer they gave rather than arriving whole. css/components.css
+   * reads this in the miss-gap-open keyframe. */
+  gap.style.setProperty('--at-guess', place(segment.guess));
 
   const marks = [
     { at: segment.guess, label: 'Yours', modifier: 'miss__mark--guess' },
@@ -113,7 +117,7 @@ function missSegment(segment) {
  * leaving the route by any means, the close, the nav, or the browser's own
  * back button, writes before the screen is discarded.
  */
-export function mountSession({ mount, content, store, go, clock = () => new Date() }) {
+export function mountSession({ mount, content, store, go, status = null, clock = () => new Date() }) {
   const root = mount;
   let session = null;
   let control = null;
@@ -123,8 +127,26 @@ export function mountSession({ mount, content, store, go, clock = () => new Date
    * hands focus to the incoming screen. */
   let moveFocus = false;
 
-  function paint(nodes) {
+  /* The four views inside a session do not go through the router, so none of
+   * what the shell does on a route change happens here on its own. These are
+   * the two pieces that were missing: the one transition between screens, and
+   * the announcement that tells a screen reader the view changed at all.
+   *
+   * `label` is what the learner hears. It is the view, not the question, so a
+   * drill and the result that follows it are distinguishable by ear. */
+  function paint(nodes, label = null) {
     root.replaceChildren(...nodes);
+
+    /* Restarted by hand, exactly as js/render/shell.js does it, because the
+     * same element is reused for every view and an animation does not replay
+     * on its own. Reduced motion zeroes the duration rather than shortening
+     * it, which makes this an instant state change. */
+    root.classList.remove('is-entering');
+    void root.offsetWidth;
+    root.classList.add('is-entering');
+
+    if (status && label) status.textContent = label;
+
     if (!moveFocus) return;
     const head = root.querySelector('[data-view-head]');
     head?.focus();
@@ -217,7 +239,7 @@ export function mountSession({ mount, content, store, go, clock = () => new Date
     actions.append(next);
     surface.append(actions);
 
-    paint([chrome(step, { escapable: false }), surface]);
+    paint([chrome(step, { escapable: false }), surface], LESSON_LABEL[lesson.type] ?? 'Reading');
   }
 
   /* ---- A drill ---- */
@@ -245,6 +267,10 @@ export function mountSession({ mount, content, store, go, clock = () => new Date
     const submit = button('Lock in estimate', { testid: 'submit-estimate' });
     submit.disabled = true;
     const note = el('p', 'action-note', 'Pick a range and move the dial to answer.');
+    /* This note is the only place a refused submit explains itself. Without a
+     * live region the button simply does nothing for anyone not watching the
+     * text under it. */
+    note.setAttribute('role', 'status');
     actions.append(submit, note);
 
     control.element.addEventListener('estimate-ready', () => {
@@ -275,7 +301,7 @@ export function mountSession({ mount, content, store, go, clock = () => new Date
     });
 
     surface.append(head, body, actions);
-    paint([chrome(step, { escapable: true }), surface]);
+    paint([chrome(step, { escapable: true }), surface], 'Estimate');
   }
 
   /* ---- The feedback that follows an answer ---- */
@@ -314,7 +340,7 @@ export function mountSession({ mount, content, store, go, clock = () => new Date
     }
 
     surface.append(head, body, actions);
-    paint([chrome(step, { escapable: true }), surface]);
+    paint([chrome(step, { escapable: true }), surface], 'Result');
   }
 
   /* ---- The close ---- */
@@ -409,7 +435,7 @@ export function mountSession({ mount, content, store, go, clock = () => new Date
     back.addEventListener('click', () => go('today'));
     actions.append(back);
     head.append(actions);
-    paint([head]);
+    paint([head], 'That is the block');
   }
 
   function start() {

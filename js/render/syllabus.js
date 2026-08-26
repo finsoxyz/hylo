@@ -92,7 +92,6 @@ export function mountSyllabus({ mount, content }) {
   const head = el('div', 'stack');
   head.dataset.viewHead = '';
   head.tabIndex = -1;
-  head.append(el('p', 'eyebrow', 'Gradation'));
   head.append(el('h1', 'transfer-title', 'Syllabus'));
   head.append(el(
     'p',

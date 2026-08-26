@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Gradation",
-  "short_name": "Gradation",
+  "name": "Hylo",
+  "short_name": "Hylo",
   "description": "A course that builds native metric intuition.",
   "lang": "en",
   "dir": "ltr",
@@ -13,13 +13,13 @@
   "theme_color": "#eaece9",
   "icons": [
     {
-      "src": "./icons/gradation.svg",
+      "src": "./icons/hylo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "./icons/gradation-maskable.svg",
+      "src": "./icons/hylo-maskable.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
