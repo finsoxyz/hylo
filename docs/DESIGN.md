@@ -105,12 +105,20 @@ Nothing else is removed: no reference, no value and no state is hidden behind a 
 
 Two further breakpoints, and neither one moves any of the type or the screens above. They add columns beside the reading column, which up to 1023px is still the whole layout.
 
-At 1024px a left rail appears, 220px wide, carrying the module index: the course map, Today, and every unit in the course grouped by its tier. At 1160px a right deck appears, 280px wide, carrying the references for the screen it is beside: the anchors a unit teaches and the terms it introduces on a unit page, and where the learner stands anywhere else. The gaps are 24px and so are the gutters, and the whole grid is capped at 1280px and centred.
+At 1024px a left rail appears, 220px wide, carrying the module index: the course map, Today, and every unit in the course grouped by its tier. At 1160px a right deck appears, 280px wide, carrying the references for the screen it is beside: the anchors a unit teaches and the terms it introduces on a unit page, and where the learner stands anywhere else. The gaps are 24px and so are the gutters, and the whole grid is capped at 1720px and centred.
+
+Both rails sit on the surface colour, the same face as the top bar, with a hairline on the edge they meet the screen at. They are chrome and the screen is not, and without that difference a half collapsed rail reads as text spilling into the page rather than as a panel folding away. Each rail scrolls itself when the course runs longer than the screen, on a thin gutter whose thumb is painted only once the pointer or the keyboard is in it: one screen wants one full scrollbar.
+
+1720 rather than 1280. 1280 is the cap on the reading column alone, from the type scale above, and holding the three column block to it left 320px of empty ground down each edge of a 1920 screen while the reading column itself was squeezed to 684.
 
 1160 is arithmetic rather than taste. 560px of reading column, 220 and 280 of rail, two 24px gaps and two 24px gutters come to 1156, and below that the third track would have to come out of the measure. Between 1024 and 1159 there are two columns and the right toggle is not in the bar at all, because a control that does nothing at the width you are at is worse than no control.
 
-Either rail can be put away, by its icon button in the top bar or by `[` and `]`, and the choice is saved with the rest of the learner's settings. The width a rail gives up goes to the reading column rather than staying as margin. The cap on that column is 720px with both rails showing, 900 with one put away and 1040 with both, and at the 1280 grid the first of those comes out at 684. That is the whole reason the toggles exist.
+Either rail can be put away, by its icon button in the top bar or by `[` and `]`, and the choice is saved with the rest of the learner's settings. The width a rail gives up goes to the reading column rather than staying as margin. The cap on that column is 900px with both rails showing, 1040 with one put away and 1180 with both. That is the whole reason the toggles exist.
+
+The collapse animates one property and one only, the grid's track list. Each rail paints into an inner block of fixed width, so shrinking the track clips that block rather than re-wrapping every line in it on every frame, and nothing about the rail itself is transitioned alongside.
 
 What may use the extra width. Prose keeps its 54ch measure at every one of those widths, because the measure is a reading decision and not a space one. A drawing, an interactive widget or a wide table may break out to the full centre column, up to 900px for a teaching drawing, which is what a collapsed rail is worth: the reclaimed space goes into the visuals rather than into the margin.
+
+A rail is scanned, not read. Every row in the index leads with a mark carrying its state, the same three the course map prints in words, so twenty four unit names do not have to be read to be understood; a title longer than two lines is clamped, because the whole of it is on the map. The deck's counts are bars rather than sentences, its references lead with the value, and the terms a unit introduces are their symbols.
 
 Neither rail holds anything that is not also on the course map or on the unit page it is beside. That is what lets both be put away without breaking the rule above: nothing is hidden behind a disclosure, because nothing is only in a rail. The session screen carries no rails at all, for the same reason it carries no navigation.

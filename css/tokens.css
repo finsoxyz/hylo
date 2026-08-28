@@ -73,18 +73,24 @@
    * css/components.css, because which of them are in play is a state of the
    * shell and not a value.
    *
-   * The three centre widths are the whole point of the collapse. Both rails
-   * out is 720, which is the reading column the course has always had. Taking
-   * one rail away hands the reclaimed width to the centre rather than leaving
-   * it as margin, and taking both away hands over the rest. */
-  --shell-max: 1280px;
+   * The three centre widths are the whole point of the collapse. Taking a rail
+   * away hands the reclaimed width to the centre rather than leaving it as
+   * margin, and taking both away hands over the rest.
+   *
+   * The shell cap is 1720 rather than the 1280 the rest of the type scale is
+   * written against. 1280 was the width of the reading column alone, and
+   * keeping it once two rails sit either side of that column left 320px of
+   * empty ground down each edge of a 1920 screen while the reading column
+   * itself was squeezed to 684. The cap is what the whole three column block
+   * may reach, not what one column may. */
+  --shell-max: 1720px;
   --shell-gap: var(--space-24);
   --shell-gutter: var(--space-24);
   --rail-left-width: 220px;
   --rail-right-width: 280px;
-  --center-max-base: 720px;
-  --center-max-roomy: 900px;
-  --center-max-full: 1040px;
+  --center-max-base: 900px;
+  --center-max-roomy: 1040px;
+  --center-max-full: 1180px;
 
   /* A drawing is capped rather than left to fill the column, for the reason in
    * the .visual rule. The wide value is what it may reach once a rail is out

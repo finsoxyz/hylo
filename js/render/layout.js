@@ -125,10 +125,15 @@ export function createLayout({ shell, store, doc = document } = {}) {
     if (!RAILS[side] || open[side] === next) return;
     open[side] = next;
     apply();
+    /* Written through the debounce rather than flushed here. A flush is a
+     * synchronous localStorage write on the same main thread that is running
+     * the collapse, and a rail worked quickly puts one of those in the middle
+     * of every animation. The 400ms window in js/store.js collapses a burst
+     * into one write, and the pagehide and visibilitychange handlers there
+     * mean a tab closed straight after a toggle still keeps the choice. */
     store?.update?.((current) => {
       current.settings[RAILS[side].setting] = next;
     });
-    store?.flush?.();
   }
 
   function toggle(side) {

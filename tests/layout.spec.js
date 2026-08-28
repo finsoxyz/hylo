@@ -209,6 +209,120 @@ test.describe('the desktop shell', () => {
     expect(width).toBeGreaterThan(NARROW.width * 0.5);
   });
 
+  // ---- The six faults the first cut of this shell shipped with ----
+
+  test('the rails do not put a second scrollbar down the page', async ({ page }) => {
+    await page.goto('./', { waitUntil: 'networkidle' });
+
+    const rail = await page.locator(SEL.railLeft).evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        scrolls: node.scrollHeight > node.clientHeight,
+        width: style.scrollbarWidth,
+        // Computed, so `transparent` comes back as rgba(0, 0, 0, 0).
+        thumb: style.scrollbarColor.split(' ')[0],
+      };
+    });
+
+    // It still scrolls, for a course longer than the screen. What it must not
+    // do is paint a second full scrollbar beside the page's own.
+    expect(rail.scrolls).toBe(true);
+    expect(rail.width, 'a rail scrollbar should be thin, not the page default').toBe('thin');
+    expect(rail.thumb, 'a rail should not paint a thumb until it is pointed at').toBe('rgba(0,');
+
+    // And it does paint one once the pointer is in it, so a scrollable rail is
+    // never scrollable with nothing saying so.
+    await page.locator(SEL.railLeft).hover();
+    const hovered = await page.locator(SEL.railLeft).evaluate(
+      (node) => getComputedStyle(node).scrollbarColor.split(' ')[0],
+    );
+    expect(hovered, 'a pointed-at rail should show its thumb').not.toBe('rgba(0,');
+  });
+
+  test('a rail is chrome and reads as a different surface from the screen', async ({ page }) => {
+    await page.goto('./', { waitUntil: 'networkidle' });
+
+    const colours = await page.evaluate(() => ({
+      rail: getComputedStyle(document.querySelector('[data-rail="left"]')).backgroundColor,
+      nav: getComputedStyle(document.querySelector('.site-nav')).backgroundColor,
+      body: getComputedStyle(document.body).backgroundColor,
+    }));
+
+    // Mid collapse a rail sharing the page's background reads as text spilling
+    // into the screen rather than as a panel folding away.
+    expect(colours.rail, 'a rail should not share the page background').not.toBe(colours.body);
+    expect(colours.rail, 'a rail is chrome, like the top bar').toBe(colours.nav);
+  });
+
+  test('a wide screen goes to the shell rather than to the margins', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.goto('./', { waitUntil: 'networkidle' });
+
+    const { dead, centre } = await page.evaluate(() => {
+      const shell = document.querySelector('[data-hylo-shell]').getBoundingClientRect();
+      const page_ = document.querySelector('[data-route-mount]').getBoundingClientRect();
+      return { dead: Math.round(shell.x), centre: Math.round(page_.width) };
+    });
+
+    // The first cut capped the shell at the 1280 the reading column alone used
+    // to have, which left 320px of empty ground down each edge of this screen
+    // while the reading column itself was squeezed to 684.
+    expect(dead, 'too much of a wide screen is going to the margins').toBeLessThan(160);
+    expect(centre, 'the reading column should not be squeezed on a wide screen').toBeGreaterThanOrEqual(880);
+  });
+
+  test('a collapsing rail is clipped rather than re-wrapped on every frame', async ({ page }) => {
+    await page.goto('./', { waitUntil: 'networkidle' });
+
+    const inner = page.locator(`${SEL.railLeft} [data-rail-inner]`);
+    const settled = (await inner.boundingBox()).width;
+
+    await page.locator(SEL.toggleLeft).click();
+    // Part way through the 200ms collapse, while the track is between widths.
+    await page.waitForTimeout(70);
+    const midFlight = await inner.evaluate((node) => node.getBoundingClientRect().width);
+
+    // A rail whose content narrows with the track re-lays out every line of
+    // itself sixty times a second, which is what the choppy collapse was.
+    expect(Math.round(midFlight), 'the rail content re-wrapped during the collapse').toBe(Math.round(settled));
+  });
+
+  test('a rapidly worked toggle settles in the state it was left in', async ({ page }) => {
+    await page.goto('./', { waitUntil: 'networkidle' });
+
+    const button = page.locator(SEL.toggleLeft);
+    // An odd number of presses, faster than the collapse can finish.
+    for (let i = 0; i < 7; i += 1) {
+      await button.click({ delay: 0 });
+      await page.waitForTimeout(30);
+    }
+
+    await expect(page.locator(SEL.shell)).toHaveClass(/sidebar-left-collapsed/);
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    // And the write still lands, through the debounce rather than seven
+    // synchronous writes in the middle of seven animations.
+    await expect
+      .poll(async () => (await storedState(page))?.settings?.railLeft)
+      .toBe(false);
+  });
+
+  test('the rails carry marks, not only words', async ({ page }) => {
+    await page.goto('./#/rail', { waitUntil: 'networkidle' });
+
+    // Every row in the index leads with a glyph carrying its state, so the
+    // column is scanned rather than read.
+    const rows = await page.locator(SEL.indexUnit).count();
+    const glyphs = await page.locator(`${SEL.railLeft} .hylo-rail__glyph`).count();
+    expect(glyphs).toBeGreaterThanOrEqual(rows);
+
+    // And the deck's counts are bars rather than sentences.
+    expect(await page.locator(`${SEL.railRight} .progress`).count()).toBeGreaterThan(0);
+
+    await page.locator(SEL.mapUnitLink).first().click();
+    // A unit's terms are their symbols rather than a list of definitions.
+    expect(await page.locator(`${SEL.railRight} .hylo-rail__term`).count()).toBeGreaterThan(0);
+  });
+
   test('an interactive widget breaks out past the reading measure', async ({ page }) => {
     await page.goto('./#/rail', { waitUntil: 'networkidle' });
     await page.locator(SEL.mapUnitLink).first().click();

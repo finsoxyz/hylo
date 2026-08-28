@@ -27,8 +27,8 @@ const mount = document.querySelector('[data-route-mount]');
 const nav = document.querySelector('[data-site-nav]');
 const status = document.querySelector('[data-route-status]');
 const shellGrid = document.querySelector('[data-hylo-shell]');
-const railLeft = document.querySelector('[data-rail="left"]');
-const railRight = document.querySelector('[data-rail="right"]');
+const railLeft = document.querySelector('[data-rail="left"] [data-rail-inner]');
+const railRight = document.querySelector('[data-rail="right"] [data-rail-inner]');
 
 /* Before anything paints, so a chosen mode does not flash the other one. */
 applyPreferences(store.read());

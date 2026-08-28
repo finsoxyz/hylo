@@ -25,9 +25,15 @@
         The two rails only ever repeat what the course map and the unit page
         already carry, which is what lets them be collapsed without hiding
         anything: docs/DESIGN.md section 7.
+
+        Each rail paints into an inner block rather than into the aside. That
+        block carries a fixed width, so collapsing the rail clips it instead of
+        re-wrapping every line of it on every frame.
       -->
       <div class="hylo-shell" data-hylo-shell>
-        <aside class="hylo-rail hylo-rail--left" data-rail="left" aria-label="Course modules"></aside>
+        <aside class="hylo-rail hylo-rail--left" data-rail="left" aria-label="Course modules">
+          <div class="hylo-rail__inner" data-rail-inner></div>
+        </aside>
 
         <main class="page stack" data-route-mount>
           <noscript>
@@ -39,7 +45,9 @@
           </noscript>
         </main>
 
-        <aside class="hylo-rail hylo-rail--right" data-rail="right" aria-label="Reference"></aside>
+        <aside class="hylo-rail hylo-rail--right" data-rail="right" aria-label="Reference">
+          <div class="hylo-rail__inner" data-rail-inner></div>
+        </aside>
       </div>
 
       <p class="visually-hidden" role="status" aria-live="polite" data-route-status></p>

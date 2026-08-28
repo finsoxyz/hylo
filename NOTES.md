@@ -992,3 +992,32 @@ transition, so the rail simply goes.
 range input, and losing a rail because the caret happened to be on a control is worse than a
 hotkey that occasionally has to be clicked instead.
 
+**The first cut of the shell shipped six faults, and four of them were one frame.** Catching the
+collapse part way through showed the left rail's text re-wrapped to one and two characters a
+line, bleeding straight through the heading beside it. That single frame is the choppy
+animation, the missing depth, and the rapid click problem at once.
+
+**A rail paints into an inner block of fixed width, not into the aside.** The aside is what the
+track shrinks and what clips; the block never changes width, so the collapse is a clip rather
+than a full text layout on every frame. Nothing else about the rail is transitioned any more:
+padding went to a margin on that block, so a 0px track can close completely without a border-box
+padding holding it open.
+
+**The toggle no longer flushes the store.** `store.flush()` is a synchronous localStorage write,
+and putting one in the middle of every collapse is what a rail worked quickly felt like. The
+400ms debounce coalesces a burst, and the `pagehide` and `visibilitychange` handlers already in
+`js/store.js` mean a tab closed straight after a toggle still keeps the choice.
+
+**The shell cap is 1720, not the 1280 in the type scale.** 1280 is the cap on the reading column
+alone. Keeping it once two rails sat either side left 320px of dead ground down each edge of a
+1920 screen with the reading column squeezed to 684. The centre caps moved with it, to 900, 1040
+and 1180.
+
+**The rails are `--surface` because they are chrome.** They shared `--ground` with the screen at
+first, which looks settled when nothing is moving and looks like a spill when something is. Same
+face as the top bar, hairline on the inner edge.
+
+**Each rail scrolls itself, on a thumb that is painted only on hover or focus.** One screen wants
+one full scrollbar. `scrollbar-width: thin` keeps the gutter stable so nothing shifts when the
+thumb appears.
+
