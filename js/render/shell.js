@@ -5,10 +5,12 @@
  * course. This module owns that chrome: the nav, where focus goes on a route
  * change, what a screen reader hears, and the one transition between screens.
  *
- * From the desktop layout in docs/DESIGN.md section 7 it also carries the two
- * rail toggles in the top bar, and it is what tells the rails to repaint on a
- * route change. It builds neither: `layout` and `rails` are handed in, so the
- * three column grid can be absent altogether and this still runs.
+ * From the desktop layout in docs/DESIGN.md section 7a it also stands the grid
+ * up and down around the session, and tells the rails to repaint on a route
+ * change. It builds neither, and it no longer carries their controls: those
+ * are mounted on the rails' own edges by `js/render/layout.js`. `layout` and
+ * `rails` are handed in, so the three column grid can be absent altogether and
+ * this still runs.
  *
  * It paints no screen content. `js/router.js` decides which screen runs and
  * the screen modules paint it; this sits either side of that and does the
@@ -136,10 +138,6 @@ export function createShell({ nav, mount, status, layout, rails, doc = document 
 
     const inner = el('div', 'site-nav__inner');
     inner.append(brand, list);
-    /* The rail toggles sit at the end of the bar, over the deck on the right
-     * rather than over the wordmark. They are out of the bar entirely below
-     * the width their rails appear at, which css/components.css decides. */
-    if (layout) inner.append(layout.controls());
     nav.replaceChildren(inner);
   }
 

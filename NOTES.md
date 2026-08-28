@@ -1021,3 +1021,33 @@ face as the top bar, hairline on the inner edge.
 one full scrollbar. `scrollbar-width: thin` keeps the gutter stable so nothing shifts when the
 thumb appears.
 
+**The shell has no maximum width, and that was the third attempt.** 1280 left 320px of dead
+ground down each edge of a 1920 screen; 1720 left 100px and moved the problem rather than solving
+it. Above 1024 the shell is the window, the rails are flush to its edges, and the reading column
+is centred in what they leave. The cap that matters was always the one on the reading column.
+
+**The top bar gave up its own max-width at the same time, for the same reason.** A bar centred on
+a 1280 column with a 1920 window behind it is what made the wordmark look adrift from everything
+under it. It now runs the full width on the rail's own padding, so the first character of the
+wordmark and the first character of the index share a left edge.
+
+**The rail gap moved from a margin on the inner block to padding inside it.** As a margin it sat
+entirely on one side, so the index hugged the panel's other edge and the panel read as broken.
+The rail widths in `css/tokens.css` are now the panel including its padding: 260 of panel is 220
+of index.
+
+**The toggles are grid items in the centre column, not children of the rail.** A control inside
+the rail it works would leave with it. Placed in the centre column and pulled half its width
+outward, each one rides the edge the track list is already moving, so it needs no animation of
+its own and cannot desync from the collapse. The overhang is dropped once the rail is away, or
+half the button hangs off the side of the window: that was a real fault, caught by measuring
+rather than by looking.
+
+**The rail hairline is an inset shadow rather than a border.** A border is part of the box, so a
+collapsed 0px track still painted a 1px sliver and pushed the reading column over by it.
+
+**Two type roles in the rails, and the split means something.** A unit takes the display face at
+the reference size, the pairing `.map-unit__title` already uses. A destination takes the
+monospace face at the chip size, the same as the top bar. The rails were set entirely in mono
+before this, which is what made every row look like every other row.
+

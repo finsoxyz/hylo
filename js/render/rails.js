@@ -102,8 +102,10 @@ function group(label) {
   return node;
 }
 
-function railLink(label, hash, { current = false, mark = 'untouched', markClass = '', testid } = {}) {
-  const node = el('a', 'hylo-rail__link');
+function railLink(label, hash, { current = false, mark = 'untouched', markClass = '', place = false, testid } = {}) {
+  /* A place to go and a thing to learn are set in different faces, monospace
+   * and display, the same split the top bar and the course map already use. */
+  const node = el('a', `hylo-rail__link${place ? ' hylo-rail__link--place' : ''}`);
   node.href = hash;
   if (testid) node.dataset.testid = testid;
   if (current) node.setAttribute('aria-current', 'page');
@@ -129,21 +131,22 @@ function unitMark(unit, state, now, isFoundation) {
     const seen = new Set(state.units?.[unit.id]?.lessonsSeen ?? []);
     const teaching = unit.lessons.filter((lesson) => lesson.teaching);
     const read = teaching.length > 0 && teaching.every((lesson) => seen.has(lesson.id));
-    return { mark: read ? 'done' : 'reading', markClass: read ? 'hylo-rail__glyph--done' : '' };
+    return { mark: read ? 'done' : 'reading', markClass: read ? 'hylo-rail__glyph--done' : 'hylo-rail__glyph--reading' };
   }
   const status = unitProgress(unit, state, now).status;
-  return {
-    mark: status === 'done' ? 'done' : status === 'learning' ? 'learning' : 'untouched',
-    markClass: status === 'done' ? 'hylo-rail__glyph--done' : '',
-  };
+  if (status === 'done') return { mark: 'done', markClass: 'hylo-rail__glyph--done' };
+  if (status === 'learning') return { mark: 'learning', markClass: 'hylo-rail__glyph--active' };
+  /* Untouched carries no class, so it stays at --rule and a course nobody has
+   * started yet reads as quiet rather than as twenty marks demanding a look. */
+  return { mark: 'untouched', markClass: '' };
 }
 
 function moduleIndex(content, state, now, currentUnitId) {
   const nodes = [];
 
   const top = group('Course');
-  top.append(railLink('Course map', toHash('rail'), { mark: 'map', testid: 'rail-index-map' }));
-  top.append(railLink('Today', toHash('today'), { mark: 'today' }));
+  top.append(railLink('Course map', toHash('rail'), { mark: 'map', place: true, testid: 'rail-index-map' }));
+  top.append(railLink('Today', toHash('today'), { mark: 'today', place: true }));
   nodes.push(top);
 
   const foundation = (content.foundation ?? [])
@@ -196,8 +199,8 @@ function referenceRow(anchor) {
 /* A count with a mark beside it, and a bar under it when the count is part of
  * something. Three sentences of the form "units started: 0 of 20" was the
  * densest text in either rail and the least worth reading as words. */
-function stat(mark, label, value, { fraction = null, meterLabel } = {}) {
-  const row = el('div', 'hylo-rail__stat');
+function stat(mark, label, value, { fraction = null, meterLabel, waiting = false } = {}) {
+  const row = el('div', `hylo-rail__stat${waiting ? ' hylo-rail__stat--waiting' : ''}`);
   row.dataset.testid = 'rail-stat';
   row.append(glyph(mark));
   row.append(el('span', '', label));
@@ -245,7 +248,7 @@ function unitDeck(unit) {
 function courseDeck(content, state, now) {
   const progress = courseProgress(content, state, now);
   const section = group('Where you are');
-  section.append(stat('due', 'Due now', String(progress.dueNow)));
+  section.append(stat('due', 'Due now', String(progress.dueNow), { waiting: progress.dueNow > 0 }));
   section.append(stat('started', 'Started', `${progress.unitsStarted}/${progress.unitsTotal}`, {
     fraction: progress.unitsTotal === 0 ? 0 : progress.unitsStarted / progress.unitsTotal,
     meterLabel: `${progress.unitsStarted} of ${progress.unitsTotal} units started.`,
@@ -259,9 +262,9 @@ function courseDeck(content, state, now) {
 
 function referenceLinks() {
   const section = group('Reference');
-  section.append(railLink('Syllabus', toHash('syllabus'), { mark: 'book' }));
-  section.append(railLink('Glossary', toHash('glossary'), { mark: 'tag' }));
-  section.append(railLink('Transfer', toHash('transfer'), { mark: 'transfer' }));
+  section.append(railLink('Syllabus', toHash('syllabus'), { mark: 'book', place: true }));
+  section.append(railLink('Glossary', toHash('glossary'), { mark: 'tag', place: true }));
+  section.append(railLink('Transfer', toHash('transfer'), { mark: 'transfer', place: true }));
   return section;
 }
 

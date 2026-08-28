@@ -77,20 +77,26 @@
    * away hands the reclaimed width to the centre rather than leaving it as
    * margin, and taking both away hands over the rest.
    *
-   * The shell cap is 1720 rather than the 1280 the rest of the type scale is
-   * written against. 1280 was the width of the reading column alone, and
-   * keeping it once two rails sit either side of that column left 320px of
-   * empty ground down each edge of a 1920 screen while the reading column
-   * itself was squeezed to 684. The cap is what the whole three column block
-   * may reach, not what one column may. */
-  --shell-max: 1720px;
+   * There is no cap on the shell. Above 1024px it is the width of the window,
+   * the rails are flush to its edges, and the reading column is centred in
+   * what is left. Two earlier caps, 1280 and then 1720, both did the same
+   * thing at a wide enough screen: they parked the whole three column block in
+   * the middle with dead ground down both edges, which is the one thing this
+   * layout exists to stop. The cap that matters is on the reading column, and
+   * that is the three widths above.
+   *
+   * The rail widths include the padding inside them. --rail-pad is what keeps
+   * the text off both edges of its panel, so the numbers here are the panel
+   * and not its contents: 260 of panel is 220 of index. */
   --shell-gap: var(--space-24);
-  --shell-gutter: var(--space-24);
-  --rail-left-width: 220px;
-  --rail-right-width: 280px;
+  --rail-pad: var(--space-20);
+  --rail-left-width: 260px;
+  --rail-right-width: 300px;
   --center-max-base: 900px;
   --center-max-roomy: 1040px;
   --center-max-full: 1180px;
+  --rail-toggle-width: 26px;
+  --rail-toggle-height: 46px;
 
   /* A drawing is capped rather than left to fill the column, for the reason in
    * the .visual rule. The wide value is what it may reach once a rail is out

@@ -7,7 +7,8 @@
  *
  * Three ways to work the rails, all of them the same state underneath:
  *
- *   1. Two icon buttons in the top bar, one per rail.
+ *   1. An icon button mounted on each rail's own edge, riding the boundary
+ *      that the collapse moves and on screen in both states.
  *   2. The `[` and `]` keys, ignored while a text field has the caret so that
  *      a bracket typed into a field task note stays in the note.
  *   3. Whatever was saved last time, which is read back before the first paint.
@@ -32,6 +33,7 @@ const RAILS = {
     key: '[',
     label: 'course modules',
     testid: 'toggle-rail-left',
+    controls: 'hylo-rail-left',
   },
   right: {
     setting: 'railRight',
@@ -39,36 +41,33 @@ const RAILS = {
     key: ']',
     label: 'references',
     testid: 'toggle-rail-right',
+    controls: 'hylo-rail-right',
   },
 };
 
 const SIDES = Object.keys(RAILS);
 
-/* A panel with a rule down one side. The filled half is the rail, which the
- * stylesheet paints in when the rail is open, so the pair reads at a glance
- * and not only from the label. */
-function panelIcon(doc, side) {
+/* A chevron, pointing the way the rail is about to go.
+ *
+ * The button sits on the rail's own edge rather than in the top bar, so it no
+ * longer has to say which rail it belongs to: it is standing on it. What it
+ * has to say is what pressing it does, and an arrow pointing into the screen
+ * or out of it says that without a legend. The path is redrawn on each state
+ * change, which is two line segments and cheaper than carrying four of them
+ * and hiding three. */
+function chevron(doc, side, isOpen) {
   const node = doc.createElementNS(SVG_NS, 'svg');
   node.setAttribute('class', 'rail-toggle__icon');
-  node.setAttribute('viewBox', '0 0 18 18');
+  node.setAttribute('viewBox', '0 0 14 14');
   node.setAttribute('aria-hidden', 'true');
   node.setAttribute('focusable', 'false');
 
-  const frame = doc.createElementNS(SVG_NS, 'rect');
-  frame.setAttribute('x', '1.5');
-  frame.setAttribute('y', '2.5');
-  frame.setAttribute('width', '15');
-  frame.setAttribute('height', '13');
-  node.append(frame);
-
-  const panel = doc.createElementNS(SVG_NS, 'rect');
-  panel.setAttribute('class', 'rail-toggle__panel');
-  panel.setAttribute('x', side === 'left' ? '1.5' : '11');
-  panel.setAttribute('y', '2.5');
-  panel.setAttribute('width', '5.5');
-  panel.setAttribute('height', '13');
-  node.append(panel);
-
+  /* Open points back at its own rail, which is where the rail is going.
+   * Closed points into the screen, which is where it will come from. */
+  const pointsLeft = side === 'left' ? isOpen : !isOpen;
+  const path = doc.createElementNS(SVG_NS, 'path');
+  path.setAttribute('d', pointsLeft ? 'M9 2.5 4.5 7 9 11.5' : 'M5 2.5 9.5 7 5 11.5');
+  node.append(path);
   return node;
 }
 
@@ -118,6 +117,7 @@ export function createLayout({ shell, store, doc = document } = {}) {
       button.setAttribute('aria-expanded', open[side] ? 'true' : 'false');
       button.title = `${open[side] ? 'Hide' : 'Show'} the ${RAILS[side].label}`;
       button.setAttribute('aria-label', button.title);
+      button.replaceChildren(chevron(doc, side, open[side]));
     }
   }
 
@@ -138,6 +138,26 @@ export function createLayout({ shell, store, doc = document } = {}) {
 
   function toggle(side) {
     set(side, !open[side]);
+  }
+
+  /* The buttons are children of the grid rather than of the top bar. Each one
+   * is placed in the centre column and pulled half its width outward, so it
+   * rides the edge the collapse is moving without an animation of its own, and
+   * it is on screen in both states because it is never inside the rail it
+   * works. css/components.css does the placing. */
+  if (shell) {
+    for (const side of SIDES) {
+      const spec = RAILS[side];
+      const button = doc.createElement('button');
+      button.type = 'button';
+      button.className = `rail-toggle rail-toggle--${side}`;
+      button.dataset.testid = spec.testid;
+      button.dataset.railToggle = side;
+      button.setAttribute('aria-controls', spec.controls);
+      button.addEventListener('click', () => toggle(side));
+      buttons.set(side, button);
+      shell.append(button);
+    }
   }
 
   read();
@@ -161,29 +181,6 @@ export function createLayout({ shell, store, doc = document } = {}) {
   });
 
   return {
-    /** The two icon buttons, for the caller to put in the top bar. */
-    controls() {
-      const row = doc.createElement('div');
-      row.className = 'rail-toggles';
-      row.dataset.railToggles = '';
-
-      for (const side of SIDES) {
-        const spec = RAILS[side];
-        const button = doc.createElement('button');
-        button.type = 'button';
-        button.className = `rail-toggle rail-toggle--${side}`;
-        button.dataset.testid = spec.testid;
-        button.dataset.railToggle = side;
-        button.append(panelIcon(doc, side));
-        button.addEventListener('click', () => toggle(side));
-        buttons.set(side, button);
-        row.append(button);
-      }
-
-      apply();
-      return row;
-    },
-
     /**
      * Put the grid in or out of the layout.
      * The session carries no navigation, so it carries no rails either, and a

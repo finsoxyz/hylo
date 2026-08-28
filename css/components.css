@@ -1113,7 +1113,7 @@
  *
  * docs/DESIGN.md section 7a. Below 1024px this is a plain block and the single
  * reading column is the whole layout. At 1024px a left rail carrying the
- * module index appears, and at 1160px a right deck carrying the references for
+ * module index appears, and at 1180px a right deck carrying the references for
  * the screen you are on.
  *
  * Neither rail holds anything that is not also on the course map or the unit
@@ -1121,28 +1121,30 @@
  * section 7 that nothing is hidden behind a disclosure. Putting one away hands
  * its width to the centre column rather than leaving a hole.
  *
- * Three things about the collapse are worth knowing before changing any of it.
+ * Four things about this grid are load bearing.
  *
- * The gap lives on the rail's inner block as a margin rather than as a grid
- * column-gap or as padding on the rail. A column-gap either side of a 0px
- * track survives the collapse and shifts the reading column off centre by half
- * of itself, and padding on a border-box element cannot shrink below itself,
- * so a 0px track with padding is forced back open.
+ * It has no maximum width. Above 1024 the shell is the window, the rails are
+ * flush to its edges, and the reading column is centred in what is left. Two
+ * earlier versions capped it, at 1280 and then 1720, and both did the same
+ * thing on a wide enough screen: they parked the whole block in the middle and
+ * left dead ground down both edges.
  *
- * The inner block carries a fixed width. Without it the rail's text re-wraps
- * on every frame of the collapse, which is a full text layout sixty times a
- * second and is exactly what a choppy animation looks like. Fixed width plus
- * overflow hidden makes the collapse a clip.
+ * The gaps are padding on the elements rather than a grid column-gap. A
+ * column-gap either side of a 0px track survives the collapse and shifts the
+ * reading column off centre by half of itself.
+ *
+ * A rail paints into an inner block of the track's full width, padded inside.
+ * The fixed width is what makes the collapse a clip rather than a text
+ * re-layout on every frame, and the padding is what keeps the index off both
+ * edges of its own panel.
  *
  * The rails sit on --surface, the same face as the top bar, because they are
- * chrome and the screen is not. Without that the two share a background and a
- * half collapsed rail reads as text spilling into the page rather than as a
- * panel folding away.
+ * chrome and the screen is not.
  */
 
 .hylo-shell {
-  --track-left: calc(var(--rail-left-width) + var(--shell-gap));
-  --track-right: calc(var(--rail-right-width) + var(--shell-gap));
+  --track-left: var(--rail-left-width);
+  --track-right: var(--rail-right-width);
   --center-max: var(--center-max-base);
   /* What a drawing, a widget or a wide table may claim inside the centre
    * column. It follows the centre width, so a breakout grows with the collapse
@@ -1177,62 +1179,77 @@
 .hylo-rail__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-20);
+  gap: var(--space-24);
 }
 
 .hylo-rail__group {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 1px;
 }
 
+/* The label, then a rule running out to the edge of the panel. A row of
+ * uppercase mono on its own reads as one more line in a column of lines; the
+ * rule is what makes it the top of a group instead. */
 .hylo-rail__label {
   display: flex;
   align-items: center;
   gap: var(--space-8);
-  padding-bottom: var(--space-4);
-  border-bottom: var(--border-hairline) solid var(--hairline);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
+  color: var(--label);
+}
+
+.hylo-rail__label::after {
+  content: '';
+  flex: 1 1 auto;
+  height: var(--border-hairline);
+  background: var(--hairline);
 }
 
 /* ---- A row in a rail ----
  *
- * A glyph, then the words. The glyph is the point: twenty four unit names in a
- * column is a wall of text, and a mark that says untouched, part read or done
- * is read without reading. */
+ * Two type roles, and the split carries meaning rather than variety. A unit is
+ * course content and takes the display face at the reference size, the same
+ * pairing .map-unit__title uses on the course map. A destination is chrome and
+ * takes the monospace face at the chip size, the same as the top bar. So the
+ * eye can tell a place to go from a thing to learn without reading either.
+ *
+ * Both lead with a glyph, and the glyph carries the state in its colour: faint
+ * for a unit not started, accent for one under way or finished. */
 
 .hylo-rail__link {
   display: grid;
   grid-template-columns: 16px minmax(0, 1fr);
   align-items: start;
-  gap: var(--space-8);
+  gap: var(--space-10);
   padding: var(--space-6) var(--space-8);
-  font-family: var(--font-mono);
-  font-size: var(--t-chip-size);
-  line-height: 1.45;
-  letter-spacing: var(--t-nav-track);
   text-decoration: none;
-  color: var(--label);
+  color: var(--ink-2);
   border-left: var(--border-marker) solid transparent;
 }
 
 .hylo-rail__link:hover {
-  color: var(--ink);
   background: var(--accent-tint);
+  color: var(--ink);
 }
 
 .hylo-rail__link[aria-current='page'] {
-  color: var(--ink);
-  border-left-color: var(--accent);
   background: var(--accent-tint);
+  border-left-color: var(--accent);
+  color: var(--ink);
 }
 
-/* Two lines and then an ellipsis. A unit title is written to be read on the
- * course map, which is one click away and where the whole of it is; in a
- * 220px rail a four line title is what turns the index into a wall. The
- * title attribute carries the rest for a pointer, and the link's own
- * accessible name is still the full string. */
+/* A unit. The display face, as on the course map. */
 .hylo-rail__title {
+  font-family: var(--font-display);
+  font-size: var(--t-reference-size);
+  font-weight: var(--t-body-weight);
+  line-height: 1.28;
+  /* Two lines and then an ellipsis. A unit title is written to be read on the
+   * course map, which is one click away and where the whole of it is; in a
+   * 220px index a four line title is what turns it into a wall. The clamp is a
+   * paint, so the link's accessible name is still the whole string, and the
+   * title attribute carries it for a pointer. */
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -1240,18 +1257,49 @@
   overflow: hidden;
 }
 
+.hylo-rail__link[aria-current='page'] .hylo-rail__title {
+  font-weight: 500;
+}
+
+/* A destination. The monospace face, as in the top bar. */
+.hylo-rail__link--place .hylo-rail__title {
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
+  line-height: 1.5;
+  letter-spacing: var(--t-nav-track);
+  color: var(--label);
+}
+
+.hylo-rail__link--place:hover .hylo-rail__title,
+.hylo-rail__link--place[aria-current='page'] .hylo-rail__title {
+  color: var(--ink);
+}
+
 .hylo-rail__glyph {
   width: 16px;
   height: 16px;
-  margin-top: 1px;
+  margin-top: 2px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
-  color: var(--muted);
+  color: var(--rule);
 }
 
-/* A unit that is done reads at a glance rather than from a word. */
+/* Under way and finished both take the accent, which is the only colour in the
+ * product that means something. Not started stays at --rule, so a column of
+ * untouched units reads as quiet rather than as a list of marks. */
+.hylo-rail__glyph--active,
 .hylo-rail__glyph--done {
+  color: var(--accent);
+}
+
+.hylo-rail__glyph--reading,
+.hylo-rail__link--place .hylo-rail__glyph {
+  color: var(--label);
+}
+
+.hylo-rail__link:hover .hylo-rail__glyph,
+.hylo-rail__link[aria-current='page'] .hylo-rail__glyph {
   color: var(--accent);
 }
 
@@ -1262,46 +1310,67 @@
 
 /* ---- The right deck ---- */
 
-/* A count and a bar rather than a sentence. The bar is the same one every
- * other progress mark in the course uses. */
+/* A count and a bar rather than a sentence. The value takes the reference size
+ * and the ink, so it is the thing the eye lands on; the word beside it stays
+ * small and monospace. */
 .hylo-rail__stat {
   display: grid;
   grid-template-columns: 16px minmax(0, 1fr) auto;
-  align-items: center;
+  align-items: baseline;
   gap: var(--space-8);
   padding: var(--space-6) var(--space-8);
   font-family: var(--font-mono);
   font-size: var(--t-chip-size);
-  color: var(--muted);
+  letter-spacing: var(--t-nav-track);
+  color: var(--label);
+}
+
+.hylo-rail__stat .hylo-rail__glyph {
+  align-self: center;
+  margin-top: 0;
+  color: var(--label);
 }
 
 .hylo-rail__stat-value {
+  font-size: var(--t-reference-size);
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
   color: var(--ink);
+}
+
+/* Something waiting is the one number on this deck worth a colour. */
+.hylo-rail__stat--waiting .hylo-rail__glyph,
+.hylo-rail__stat--waiting .hylo-rail__stat-value {
+  color: var(--accent);
 }
 
 .hylo-rail__meter {
   grid-column: 2 / -1;
-  margin-top: var(--space-4);
+  margin-top: var(--space-6);
 }
 
-/* A reference in the right deck. The value keeps the monospace face and the
- * tabular figures every measured quantity in the course carries, and it is
- * the value that does the work here: a column of numbers is scanned, a column
- * of sentences is read. */
+/* A reference. The value leads, in the monospace face with tabular figures
+ * like every measured quantity in the course, and the label follows it in the
+ * display face. A column of numbers is scanned; a column of sentences is not. */
 .hylo-rail__reference {
   display: grid;
   gap: 1px;
-  padding: var(--space-6) var(--space-8);
+  padding: var(--space-6) var(--space-10);
   border-left: var(--border-hairline) solid var(--hairline);
+}
+
+.hylo-rail__reference:hover {
+  border-left-color: var(--accent);
 }
 
 .hylo-rail__reference-value {
   font-size: var(--t-reference-size);
+  line-height: 1.2;
 }
 
 .hylo-rail__reference-label {
-  font-size: var(--t-chip-size);
+  font-family: var(--font-display);
+  font-size: var(--t-row-size);
   line-height: 1.35;
   color: var(--muted);
   display: -webkit-box;
@@ -1311,8 +1380,8 @@
   overflow: hidden;
 }
 
-/* The terms a unit introduces, as their symbols. The symbol is the thing a
- * learner is trying to recognise, so it leads and the word follows it small. */
+/* The terms a unit introduces, as their symbols. The symbol is what a learner
+ * is trying to recognise, so it leads in ink and the word follows it muted. */
 .hylo-rail__terms {
   display: flex;
   flex-wrap: wrap;
@@ -1323,74 +1392,64 @@
 .hylo-rail__term {
   display: inline-flex;
   align-items: baseline;
-  gap: var(--space-4);
-  padding: 2px var(--space-6);
+  gap: var(--space-6);
+  padding: 3px var(--space-8);
+  background: var(--ground);
   border: var(--border-hairline) solid var(--hairline);
-  font-family: var(--font-mono);
-  font-size: var(--t-chip-size);
+  font-family: var(--font-display);
+  font-size: var(--t-row-size);
   color: var(--muted);
 }
 
 .hylo-rail__term-symbol {
-  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
   font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
 /* ---- The toggles ----
  *
- * Two icon buttons in the top bar, one per rail, sitting over the rail each
- * one works. They are chrome, so they are drawn rather than set: a panel with
- * a rule where the rail is, filled when the rail is open and empty when it is
- * not.
+ * One per rail, mounted on the edge the rail meets the screen at rather than
+ * parked in the top bar. Each one is a grid item in the centre column, pulled
+ * half its width outward, so it rides the boundary the collapse is moving and
+ * needs no animation of its own: the track list carries it. It sticks to the
+ * top of the window, so it is reachable from anywhere down a long screen, and
+ * it is on screen in both states because it is never inside the rail it works.
  */
 
-.rail-toggles {
-  display: none;
-  gap: var(--space-6);
-  margin-inline-start: var(--space-16);
-}
-
 .rail-toggle {
-  display: grid;
+  display: none;
+  grid-row: 1;
+  grid-column: 2;
+  position: sticky;
+  top: var(--space-16);
+  align-self: start;
+  z-index: 2;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: var(--rail-toggle-width);
+  height: var(--rail-toggle-height);
   padding: 0;
   color: var(--label);
   cursor: pointer;
-  border: var(--border-hairline) solid transparent;
+  background: var(--surface);
+  border: var(--border-hairline) solid var(--hairline);
   border-radius: var(--radius);
 }
 
 .rail-toggle:hover {
   color: var(--ink);
-  border-color: var(--hairline);
-}
-
-/* The right toggle stays out of the bar until the deck it works exists. A
- * button that does nothing at the width you are at is worse than no button.
- * The 1160px block below puts it back. */
-.rail-toggle--right {
-  display: none;
-}
-
-.rail-toggle[aria-pressed='true'] {
-  color: var(--ink);
+  border-color: var(--rule);
+  background: var(--accent-tint);
 }
 
 .rail-toggle__icon {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
-}
-
-/* The filled half is the rail. It is painted when the rail is open, which is
- * what makes the pair readable at a glance rather than only from the label. */
-.rail-toggle[aria-pressed='true'] .rail-toggle__panel {
-  fill: currentColor;
-  fill-opacity: 0.28;
+  stroke-width: 1.75;
+  stroke-linecap: square;
 }
 
 /* ---- 1024px. The left rail arrives ---- */
@@ -1401,9 +1460,6 @@
     grid-template-columns: var(--track-left) minmax(0, 1fr);
     column-gap: 0;
     width: 100%;
-    max-width: var(--shell-max);
-    margin-inline: auto;
-    padding-inline: calc(var(--shell-gutter) + env(safe-area-inset-left)) calc(var(--shell-gutter) + env(safe-area-inset-right));
     /* The one animated property in the layout, and the only one: both track
      * lists are lengths in the same number of tracks, so the collapse
      * interpolates. Nothing else transitions, because everything else that
@@ -1412,18 +1468,58 @@
     transition: grid-template-columns var(--motion-panel) var(--ease);
   }
 
+  /* Placed rather than flowed. Two of the grid's children are toggles sitting
+   * in the centre column, and auto-placement would push the rails out of the
+   * columns they belong to. */
   .hylo-shell[data-rails='on'] .hylo-rail--left {
     display: block;
+    grid-row: 1;
+    grid-column: 1;
   }
 
-  /* The gutters and the centring now belong to the grid, so the reading column
-   * gives them up. It stays centred in whatever track it is given, so the
-   * width left over once the cap is reached falls either side of the reading
-   * column rather than all on one edge of it. */
+  .hylo-shell[data-rails='on'] .hylo-rail--right {
+    grid-row: 1;
+    grid-column: 3;
+  }
+
+  /* Centred in whatever the rails leave, with the gutter that keeps the text
+   * off the rail's edge. The cap is on the reading column itself, so the
+   * padding is added to it rather than taken out of it. */
   .hylo-shell[data-rails='on'] .page {
-    max-width: var(--center-max);
+    grid-row: 1;
+    grid-column: 2;
+    max-width: calc(var(--center-max) + var(--shell-gap) * 2);
     margin-inline: auto;
-    padding-inline: 0;
+    padding-inline: calc(var(--shell-gap) + env(safe-area-inset-left)) calc(var(--shell-gap) + env(safe-area-inset-right));
+  }
+
+  .rail-toggle {
+    display: grid;
+  }
+
+  /* Half on the rail, half on the screen, riding the edge between them. */
+  .rail-toggle--left {
+    justify-self: start;
+    margin-inline-start: calc(var(--rail-toggle-width) / -2);
+  }
+
+  .rail-toggle--right {
+    justify-self: end;
+    margin-inline-end: calc(var(--rail-toggle-width) / -2);
+    /* Out of the layout until the deck it works exists. A button that does
+     * nothing at the width you are at is worse than no button. */
+    display: none;
+  }
+
+  /* Once the rail is away there is no edge left to straddle, and the overhang
+   * would hang half the button off the side of the window. It sits flush
+   * against the edge instead, which is where the rail will come back from. */
+  .hylo-shell.sidebar-left-collapsed .rail-toggle--left {
+    margin-inline-start: 0;
+  }
+
+  .hylo-shell.sidebar-right-collapsed .rail-toggle--right {
+    margin-inline-end: 0;
   }
 
   .hylo-rail {
@@ -1436,8 +1532,6 @@
      * screen. */
     overflow-x: hidden;
     overflow-y: auto;
-    /* Chrome, on the same face as the top bar, so a half collapsed rail reads
-     * as a panel folding away rather than as text spilling into the page. */
     background: var(--surface);
     /* The page's scrollbar is enough for one screen. The rail keeps a stable
      * thin gutter so nothing shifts when it appears, and only paints a thumb
@@ -1467,29 +1561,29 @@
     background: var(--rule);
   }
 
-  /* The fixed width is the whole reason the collapse is smooth. The gap is a
-   * margin here rather than padding on the rail, so a 0px track can close
-   * completely. */
+  /* The fixed width is the whole reason the collapse is smooth, and the
+   * padding is what keeps the index off both edges of its panel. */
   .hylo-rail__inner {
     width: var(--rail-left-width);
-    padding-block: var(--section-gap);
+    padding: var(--section-gap) var(--rail-pad);
   }
 
+  /* The hairline is an inset shadow rather than a border. A border is part of
+   * the box, so a collapsed 0px track would still paint a 1px sliver and push
+   * the reading column over by it; an inset shadow costs no width and fades
+   * with the rest of the rail. */
   .hylo-rail--left {
-    border-inline-end: var(--border-hairline) solid var(--hairline);
-  }
-
-  .hylo-rail--left .hylo-rail__inner {
-    margin-inline-end: var(--shell-gap);
+    box-shadow: inset calc(var(--border-hairline) * -1) 0 0 var(--hairline);
+    padding-inline-start: env(safe-area-inset-left);
   }
 
   .hylo-rail--right {
-    border-inline-start: var(--border-hairline) solid var(--hairline);
+    box-shadow: inset var(--border-hairline) 0 0 var(--hairline);
+    padding-inline-end: env(safe-area-inset-right);
   }
 
   .hylo-rail--right .hylo-rail__inner {
     width: var(--rail-right-width);
-    margin-inline-start: var(--shell-gap);
   }
 
   /* A collapsed rail keeps its box so the fade has something to run on. The
@@ -1500,20 +1594,18 @@
   .hylo-shell.sidebar-right-collapsed .hylo-rail--right {
     opacity: 0;
     visibility: hidden;
-    border-color: transparent;
     transition:
       opacity var(--motion-panel) var(--ease),
       visibility 0s linear var(--motion-panel);
   }
 
-  /* The top bar shares the shell's gutter above 1024, so the wordmark holds
-   * the same left edge as the rail below it. */
+  /* The top bar runs the full width above 1024, and its first character sits
+   * on the same left edge as the index below it. A bar centred on an old
+   * 1280 column while the screen behind it is 1920 is what made the wordmark
+   * look adrift. */
   .site-nav__inner {
-    padding-inline: calc(var(--shell-gutter) + env(safe-area-inset-left)) calc(var(--shell-gutter) + env(safe-area-inset-right));
-  }
-
-  .rail-toggles {
-    display: flex;
+    max-width: none;
+    padding-inline: calc(var(--rail-pad) + env(safe-area-inset-left)) calc(var(--rail-pad) + env(safe-area-inset-right));
   }
 
   /* ---- Breakouts ----
@@ -1537,9 +1629,13 @@
   }
 }
 
-/* ---- 1160px. The right deck arrives ---- */
+/* ---- 1180px. The right deck arrives ----
+ *
+ * Arithmetic rather than taste: 560 of reading column, its two 24px gutters,
+ * a 260px index and a 300px deck come to 1168, and below that the third track
+ * would have to come out of the measure. */
 
-@media (min-width: 1160px) {
+@media (min-width: 1180px) {
   .hylo-shell[data-rails='on'] {
     grid-template-columns: var(--track-left) minmax(0, 1fr) var(--track-right);
   }

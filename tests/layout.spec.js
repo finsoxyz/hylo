@@ -1,6 +1,6 @@
 // The desktop shell.
 //
-// docs/DESIGN.md section 7. Three columns above 1160px, two above 1024, and
+// docs/DESIGN.md section 7a. Three columns above 1180px, two above 1024, and
 // the single reading column everywhere below that. What is pinned down here is
 // the part that is easy to break and invisible until someone hits it: that
 // collapsing a rail actually hands its width to the reading column rather than
@@ -31,8 +31,9 @@ const SEL = {
   mapUnitLink: '[data-testid="map-unit-link"]',
 };
 
-// Wide enough for all three columns. 560 of reading column, both rails, the
-// gaps and the gutters come to 1156, so the third track appears at 1160.
+// Wide enough for all three columns. 560 of reading column, its two 24px
+// gutters, a 260px index and a 300px deck come to 1168, so the third track
+// appears at 1180.
 const WIDE = { width: 1400, height: 900 };
 const MEDIUM = { width: 1080, height: 900 };
 const NARROW = { width: 820, height: 900 };
@@ -66,7 +67,7 @@ test.describe('the desktop shell', () => {
     await page.setViewportSize(WIDE);
   });
 
-  test('three columns above 1160, with both rails painted from the course', async ({ page }) => {
+  test('three columns above 1180, with both rails painted from the course', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('./', { waitUntil: 'networkidle' });
 
@@ -191,7 +192,7 @@ test.describe('the desktop shell', () => {
     await expect(page.locator(SEL.railLeft)).toBeVisible();
   });
 
-  test('two columns between 1024 and 1160, one below', async ({ page }) => {
+  test('two columns between 1024 and 1180, one below', async ({ page }) => {
     await page.setViewportSize(MEDIUM);
     await page.goto('./', { waitUntil: 'networkidle' });
 
@@ -321,6 +322,138 @@ test.describe('the desktop shell', () => {
     await page.locator(SEL.mapUnitLink).first().click();
     // A unit's terms are their symbols rather than a list of definitions.
     expect(await page.locator(`${SEL.railRight} .hylo-rail__term`).count()).toBeGreaterThan(0);
+  });
+
+  // ---- The second round of faults ----
+
+  test('the shell is the window, and the top bar starts where the index does', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.goto('./', { waitUntil: 'networkidle' });
+
+    const edges = await page.evaluate(() => {
+      const shell = document.querySelector('[data-hylo-shell]').getBoundingClientRect();
+      const rail = document.querySelector('[data-rail="left"]').getBoundingClientRect();
+      const deck = document.querySelector('[data-rail="right"]').getBoundingClientRect();
+      const brand = document.querySelector('.site-nav__brand').getBoundingClientRect();
+      const label = document.querySelector('[data-rail="left"] .section-label').getBoundingClientRect();
+      return {
+        shellLeft: Math.round(shell.x),
+        shellRight: Math.round(window.innerWidth - shell.right),
+        railLeft: Math.round(rail.x),
+        deckRight: Math.round(window.innerWidth - deck.right),
+        brandX: Math.round(brand.x),
+        labelX: Math.round(label.x),
+      };
+    });
+
+    // No dead ground down either edge, and the rails are flush to the window.
+    expect(edges.shellLeft).toBe(0);
+    expect(edges.shellRight).toBe(0);
+    expect(edges.railLeft).toBe(0);
+    expect(edges.deckRight).toBe(0);
+    // And the wordmark sits on the same left edge as the index below it, which
+    // is what a bar centred on an old 1280 column could not do.
+    expect(Math.abs(edges.brandX - edges.labelX), 'the wordmark is adrift from the index').toBeLessThanOrEqual(1);
+  });
+
+  test('rail text is inset from both edges of its own panel', async ({ page }) => {
+    await page.goto('./', { waitUntil: 'networkidle' });
+
+    const insets = await page.evaluate(() => {
+      const measure = (railSelector) => {
+        const rail = document.querySelector(railSelector);
+        const box = rail.getBoundingClientRect();
+        const rows = [...rail.querySelectorAll('.hylo-rail__link, .hylo-rail__stat, .hylo-rail__reference, .section-label')];
+        const left = Math.min(...rows.map((n) => n.getBoundingClientRect().left));
+        const right = Math.max(...rows.map((n) => n.getBoundingClientRect().right));
+        return { start: Math.round(left - box.left), end: Math.round(box.right - right) };
+      };
+      return { left: measure('[data-rail="left"]'), right: measure('[data-rail="right"]') };
+    });
+
+    // The first cut put the whole gap on one side, so the text hugged an edge
+    // and the panel looked broken. Both sides now, and near enough equal.
+    for (const [name, side] of Object.entries(insets)) {
+      expect(side.start, `${name} rail text hugs the leading edge`).toBeGreaterThanOrEqual(12);
+      expect(side.end, `${name} rail text hugs the trailing edge`).toBeGreaterThanOrEqual(12);
+    }
+  });
+
+  test('each toggle rides its own rail edge and stays reachable when it closes', async ({ page }) => {
+    await page.goto('./', { waitUntil: 'networkidle' });
+
+    // Not in the top bar any more.
+    expect(await page.locator('.site-nav .rail-toggle').count()).toBe(0);
+
+    const edgeOf = async () => page.evaluate(() => {
+      const toggle = document.querySelector('.rail-toggle--left').getBoundingClientRect();
+      const rail = document.querySelector('[data-rail="left"]').getBoundingClientRect();
+      return { toggleLeft: Math.round(toggle.x), toggleRight: Math.round(toggle.right), railEdge: Math.round(rail.right) };
+    });
+
+    const open = await edgeOf();
+    // Straddling the boundary the collapse is about to move.
+    expect(open.toggleLeft).toBeLessThan(open.railEdge);
+    expect(open.toggleRight).toBeGreaterThan(open.railEdge);
+
+    await page.locator(SEL.toggleLeft).click();
+    await page.waitForTimeout(400);
+    const closed = await edgeOf();
+
+    // With the rail gone there is no edge to straddle, and an overhang would
+    // hang half the button off the side of the window.
+    expect(closed.toggleLeft, 'the toggle went off the edge of the window').toBeGreaterThanOrEqual(0);
+    await expect(page.locator(SEL.toggleLeft)).toBeVisible();
+    await page.locator(SEL.toggleLeft).click();
+    await expect(page.locator(SEL.shell)).not.toHaveClass(/sidebar-left-collapsed/);
+  });
+
+  test('a place to go and a thing to learn are set in different faces', async ({ page }) => {
+    await page.goto('./', { waitUntil: 'networkidle' });
+
+    const faces = await page.evaluate(() => {
+      const face = (selector) => getComputedStyle(document.querySelector(selector)).fontFamily;
+      return {
+        unit: face('[data-rail="left"] .hylo-rail__link:not(.hylo-rail__link--place) .hylo-rail__title'),
+        place: face('[data-rail="left"] .hylo-rail__link--place .hylo-rail__title'),
+        label: face('[data-rail="left"] .section-label'),
+      };
+    });
+
+    // A unit is course content and takes the display face, as on the course
+    // map. A destination is chrome and takes the monospace face, as in the top
+    // bar. A rail set entirely in one face is the wall this replaced.
+    expect(faces.unit).toContain('Newsreader');
+    expect(faces.place).toContain('Martian Mono');
+    expect(faces.label).toContain('Martian Mono');
+    expect(faces.unit).not.toBe(faces.place);
+  });
+
+  test('a unit wears its state as a mark, in the one colour that means something', async ({ page }) => {
+    await page.goto('./', { waitUntil: 'networkidle' });
+    /* Nothing is written on a read, per BUILD.md section 5, so a fresh visit
+     * has no key to patch. `normalise` fills in every branch left out here. */
+    await page.evaluate((key) => {
+      const now = new Date().toISOString();
+      localStorage.setItem(key, JSON.stringify({
+        version: 1,
+        createdAt: now,
+        lastSeenAt: now,
+        units: { length: { status: 'done', doneAt: now, imperialRevealsUsed: 0, rollingAccuracy: [0.08] } },
+      }));
+    }, STATE_KEY);
+    await page.reload({ waitUntil: 'networkidle' });
+
+    const marks = await page.evaluate(() => {
+      const rows = [...document.querySelectorAll('[data-rail="left"] .hylo-rail__link')];
+      const find = (title) => rows.find((row) => row.querySelector('.hylo-rail__title').textContent.trim() === title);
+      const colour = (row) => getComputedStyle(row.querySelector('svg')).color;
+      return { done: colour(find('Length')), untouched: colour(find('Mass')) };
+    });
+
+    // A finished unit takes the accent. One nobody has started stays quiet, so
+    // a fresh course does not read as twenty marks demanding a look.
+    expect(marks.done).not.toBe(marks.untouched);
   });
 
   test('an interactive widget breaks out past the reading measure', async ({ page }) => {
