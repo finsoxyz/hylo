@@ -65,6 +65,33 @@
   --space-88: 88px;
   --space-96: 96px;
 
+  /* ---- The desktop shell. docs/DESIGN.md section 7 ----
+   *
+   * The three column grid, its rails, and how wide the reading column is
+   * allowed to become when a rail is put away. Every one of these is a length
+   * rather than a track list: the tracks themselves are assembled in
+   * css/components.css, because which of them are in play is a state of the
+   * shell and not a value.
+   *
+   * The three centre widths are the whole point of the collapse. Both rails
+   * out is 720, which is the reading column the course has always had. Taking
+   * one rail away hands the reclaimed width to the centre rather than leaving
+   * it as margin, and taking both away hands over the rest. */
+  --shell-max: 1280px;
+  --shell-gap: var(--space-24);
+  --shell-gutter: var(--space-24);
+  --rail-left-width: 220px;
+  --rail-right-width: 280px;
+  --center-max-base: 720px;
+  --center-max-roomy: 900px;
+  --center-max-full: 1040px;
+
+  /* A drawing is capped rather than left to fill the column, for the reason in
+   * the .visual rule. The wide value is what it may reach once a rail is out
+   * of the way, and it stops well short of the widest centre column. */
+  --visual-max: 680px;
+  --visual-max-wide: 900px;
+
   /* Layout measures that differ by width. 402 values here, 1280 below. */
   --gutter: var(--space-22);
   --section-gap: var(--space-24);

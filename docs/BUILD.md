@@ -608,6 +608,12 @@ happened and what to do. Empty states invite action. No exclamation marks in sys
 - **Transfer**, export, import, restore code, and a plain explanation of where data lives.
 - **Settings**, mode, daily target, reduced motion, tier opt-in, reset.
 
+Above 1024px every screen but the session sits in the three column shell described in
+docs/DESIGN.md section 7a: a module index on the left, the screen in the middle, and a
+deck of references on the right. Both rails are collapsible and neither holds anything
+that is not already on one of the screens above, so the screens themselves are unchanged
+by it. `js/render/layout.js` owns the state of that grid and `js/render/rails.js` paints it.
+
 ---
 
 ## 12. Content authoring

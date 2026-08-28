@@ -1109,6 +1109,309 @@
   }
 }
 
+/* ---- The three column shell ----
+ *
+ * docs/DESIGN.md section 7. Below 1024px this is a plain block and the single
+ * reading column is the whole layout, exactly as it was. At 1024px a left rail
+ * carrying the module index appears, and at 1160px a right deck carrying the
+ * references for the screen you are on. 1160 is not a taste: 560 of reading
+ * column plus both rails plus the gaps and the gutters is 1156px, and below
+ * that the third track would eat the measure.
+ *
+ * Neither rail holds anything that is not also on the course map or the unit
+ * page, which is what lets them be put away without breaking the rule in
+ * section 7 that nothing is hidden behind a disclosure. Putting one away hands
+ * its width to the centre column rather than leaving a hole, which is the
+ * whole reason the toggles exist.
+ *
+ * The gaps live inside the rail tracks as padding rather than as a grid
+ * column-gap. A collapsed track is 0px wide, and a gap either side of it would
+ * survive the collapse and shift the reading column off centre by half of
+ * itself.
+ */
+
+.hylo-shell {
+  --track-left: calc(var(--rail-left-width) + var(--shell-gap));
+  --track-right: calc(var(--rail-right-width) + var(--shell-gap));
+  --center-max: var(--center-max-base);
+  /* What a drawing, a widget or a wide table may claim inside the centre
+   * column. It follows the centre width, so a breakout grows with the collapse
+   * that made room for it. */
+  --breakout-max: var(--center-max);
+}
+
+/* The two collapse states, named as the layout module writes them. One rail
+ * away widens the centre to 900, both away to 1040. */
+.hylo-shell.sidebar-left-collapsed {
+  --track-left: 0px;
+  --center-max: var(--center-max-roomy);
+}
+
+.hylo-shell.sidebar-right-collapsed {
+  --track-right: 0px;
+  --center-max: var(--center-max-roomy);
+}
+
+.hylo-shell.sidebar-left-collapsed.sidebar-right-collapsed {
+  --center-max: var(--center-max-full);
+}
+
+/* A rail stays out of the layout until its own breakpoint brings it back.
+ * Without the data-rails stamp, which js/render/layout.js writes once it has
+ * painted them, that never happens: no script, no rails, and the reading
+ * column is the whole page. */
+.hylo-rail {
+  display: none;
+  min-width: 0;
+}
+
+.hylo-rail__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-block: var(--space-16) 0;
+}
+
+.hylo-rail__group + .hylo-rail__group {
+  border-top: var(--border-hairline) solid var(--hairline);
+}
+
+.hylo-rail__link {
+  display: block;
+  padding-block: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
+  line-height: 1.5;
+  letter-spacing: var(--t-nav-track);
+  text-decoration: none;
+  color: var(--label);
+  border-left: var(--border-marker) solid transparent;
+  padding-left: var(--space-10);
+}
+
+.hylo-rail__link:hover {
+  color: var(--ink);
+}
+
+.hylo-rail__link[aria-current='page'] {
+  color: var(--ink);
+  border-left-color: var(--accent);
+}
+
+/* A reference in the right deck. The value keeps the monospace face and the
+ * tabular figures every measured quantity in the course carries. */
+.hylo-rail__reference {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--space-6);
+}
+
+.hylo-rail__reference-value {
+  font-size: var(--t-reference-size);
+}
+
+.hylo-rail__reference-label {
+  font-size: var(--t-chip-size);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.hylo-rail__note {
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---- The toggles ----
+ *
+ * Two icon buttons in the top bar, one per rail, sitting over the rail each
+ * one controls. They are chrome, so they are drawn rather than set: a panel
+ * with a rule where the rail is, filled when the rail is open and empty when
+ * it is not.
+ */
+
+.rail-toggles {
+  display: none;
+  gap: var(--space-6);
+  margin-inline-start: var(--space-16);
+}
+
+.rail-toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--label);
+  cursor: pointer;
+  border: var(--border-hairline) solid transparent;
+  border-radius: var(--radius);
+}
+
+.rail-toggle:hover {
+  color: var(--ink);
+  border-color: var(--hairline);
+}
+
+/* The right toggle stays out of the bar until the deck it works exists. A
+ * button that does nothing at the width you are at is worse than no button.
+ * The 1160px block below puts it back. */
+.rail-toggle--right {
+  display: none;
+}
+
+.rail-toggle[aria-pressed='true'] {
+  color: var(--ink);
+}
+
+.rail-toggle__icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+/* The filled half is the rail. It is painted when the rail is open, which is
+ * what makes the pair readable at a glance rather than only from the label. */
+.rail-toggle[aria-pressed='true'] .rail-toggle__panel {
+  fill: currentColor;
+  fill-opacity: 0.28;
+}
+
+/* ---- 1024px. The left rail arrives ---- */
+
+@media (min-width: 1024px) {
+  .hylo-shell[data-rails='on'] {
+    display: grid;
+    grid-template-columns: var(--track-left) minmax(0, 1fr);
+    column-gap: 0;
+    width: 100%;
+    max-width: var(--shell-max);
+    margin-inline: auto;
+    padding-inline: calc(var(--shell-gutter) + env(safe-area-inset-left)) calc(var(--shell-gutter) + env(safe-area-inset-right));
+    /* The one animated property in the layout. Both track lists are lengths in
+     * the same number of tracks, so the collapse interpolates rather than
+     * jumping. Reduced motion zeroes the duration in css/base.css. */
+    transition: grid-template-columns var(--motion-panel) var(--ease);
+  }
+
+  .hylo-shell[data-rails='on'] .hylo-rail--left {
+    display: block;
+  }
+
+  /* The gutters and the centring now belong to the grid, so the reading column
+   * gives them up. It keeps its own vertical rhythm. */
+  .hylo-shell[data-rails='on'] .page {
+    max-width: var(--center-max);
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  /* With the left rail away there is nothing on that side to sit against, so
+   * the reading column centres itself rather than staying pinned left. */
+  .hylo-shell[data-rails='on'].sidebar-left-collapsed .page {
+    margin-inline: auto;
+  }
+
+  .hylo-rail {
+    align-self: start;
+    position: sticky;
+    top: var(--space-24);
+    max-height: calc(100svh - var(--space-56));
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-block: var(--section-gap);
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity var(--motion-panel) var(--ease),
+      padding var(--motion-panel) var(--ease),
+      visibility 0s;
+  }
+
+  .hylo-rail--left {
+    padding-inline-end: var(--shell-gap);
+  }
+
+  .hylo-rail--right {
+    padding-inline-start: var(--shell-gap);
+  }
+
+  /* A collapsed rail keeps its box so the fade has something to run on, and
+   * loses its padding so a 0px track cannot be forced open by it. The
+   * visibility change is delayed to the end of the fade, which is also what
+   * takes the rail out of the tab sequence and out of the accessibility tree
+   * rather than leaving invisible links in the way of the keyboard. */
+  .hylo-shell.sidebar-left-collapsed .hylo-rail--left,
+  .hylo-shell.sidebar-right-collapsed .hylo-rail--right {
+    opacity: 0;
+    visibility: hidden;
+    padding-inline: 0;
+    transition:
+      opacity var(--motion-panel) var(--ease),
+      padding var(--motion-panel) var(--ease),
+      visibility 0s linear var(--motion-panel);
+  }
+
+  /* The top bar shares the shell's gutter above 1024, so the wordmark holds
+   * the same left edge as the rail below it. */
+  .site-nav__inner {
+    padding-inline: calc(var(--shell-gutter) + env(safe-area-inset-left)) calc(var(--shell-gutter) + env(safe-area-inset-right));
+  }
+
+  .rail-toggles {
+    display: flex;
+  }
+
+  /* ---- Breakouts ----
+   *
+   * A drawing, an interactive widget or a wide table is not prose and has no
+   * measure to respect. Inside the wide shell each is allowed the width of the
+   * centre column, which is what makes putting a rail away worth doing: the
+   * reclaimed space goes into the visuals rather than into the margin. */
+  .hylo-shell[data-rails='on'] .breakout,
+  .hylo-shell[data-rails='on'] .explore__figure,
+  .hylo-shell[data-rails='on'] .explore__control {
+    width: 100%;
+    max-width: var(--breakout-max);
+  }
+
+  /* A teaching drawing takes the smaller of the two caps. An SVG scales its
+   * whole geometry with its box, so the reason the .visual rule gives for a cap
+   * at all still holds at 1040. */
+  .hylo-shell[data-rails='on'] .visual {
+    max-width: min(var(--breakout-max), var(--visual-max-wide));
+  }
+}
+
+/* ---- 1160px. The right deck arrives ---- */
+
+@media (min-width: 1160px) {
+  .hylo-shell[data-rails='on'] {
+    grid-template-columns: var(--track-left) minmax(0, 1fr) var(--track-right);
+  }
+
+  .hylo-shell[data-rails='on'] .hylo-rail--right {
+    display: block;
+  }
+
+  /* Pinned left again with the left rail back, and centred only when there is
+   * nothing either side of it. */
+  .hylo-shell[data-rails='on'].sidebar-left-collapsed .page {
+    margin-inline: 0;
+  }
+
+  .hylo-shell[data-rails='on'].sidebar-left-collapsed.sidebar-right-collapsed .page {
+    margin-inline: auto;
+  }
+
+  .rail-toggle--right {
+    display: grid;
+  }
+}
+
 /* One transition between screens, an opacity change and nothing that moves the
  * layout. Reduced motion zeroes the duration in css/base.css, which makes it an
  * instant state change rather than a quicker one, and the learner's own choice
@@ -1755,8 +2058,9 @@
 .visual {
   margin: var(--space-30) 0;
   /* Wider than the reading measure. A drawing that had to fit inside 54ch
-   * would be half the width of the screen it sits on. */
-  max-width: 680px;
+   * would be half the width of the screen it sits on. The wide shell raises
+   * this to --visual-max-wide once a rail is put away. */
+  max-width: var(--visual-max);
 }
 
 .visual__figure {

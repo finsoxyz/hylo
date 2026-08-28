@@ -12,6 +12,8 @@ import { loadContent } from './content.js';
 import { store } from './store.js';
 import { el, link } from './render/dom.js';
 import { createShell, SITE_NAME } from './render/shell.js';
+import { createLayout } from './render/layout.js';
+import { createRails } from './render/rails.js';
 import { mountGlossary } from './render/glossary.js';
 import { mountRail } from './render/rail.js';
 import { mountSession } from './render/session.js';
@@ -24,6 +26,9 @@ import { mountUnit } from './render/unit.js';
 const mount = document.querySelector('[data-route-mount]');
 const nav = document.querySelector('[data-site-nav]');
 const status = document.querySelector('[data-route-status]');
+const shellGrid = document.querySelector('[data-hylo-shell]');
+const railLeft = document.querySelector('[data-rail="left"]');
+const railRight = document.querySelector('[data-rail="right"]');
 
 /* Before anything paints, so a chosen mode does not flash the other one. */
 applyPreferences(store.read());
@@ -35,6 +40,10 @@ function reportFailure(error) {
   console.error(`hylo: the course content could not be read. ${error.message}`);
   if (!mount) return;
   if (nav) nav.hidden = true;
+  /* The rails are painted from the same content that just failed to read, so
+   * the shell stands down with the nav rather than framing the message with
+   * two empty columns. */
+  if (shellGrid) shellGrid.dataset.rails = 'off';
   const panel = el('section', 'panel');
   panel.append(
     el('p', 'eyebrow', SITE_NAME),
@@ -62,7 +71,9 @@ function notFound({ params }) {
 }
 
 function start(content) {
-  const shell = createShell({ nav, mount, status });
+  const layout = createLayout({ shell: shellGrid, store });
+  const rails = createRails({ left: railLeft, right: railRight, content, store });
+  const shell = createShell({ nav, mount, status, layout, rails });
 
   const screens = {
     today: { enter: ({ go }) => mountToday({ mount, content, store, go }) },

@@ -44,7 +44,7 @@ function sampleState(overrides = {}) {
     version: 1,
     createdAt: '2026-08-01T09:00:00.000Z',
     lastSeenAt: '2026-08-20T18:30:00.000Z',
-    settings: { mode: 'auto', dailyTargetMinutes: 12, reducedMotion: true },
+    settings: { mode: 'auto', dailyTargetMinutes: 12, reducedMotion: true, railLeft: true, railRight: false },
     tiers: { core: 'active', aviation: 'active', extended: 'locked' },
     units: {
       length: {

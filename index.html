@@ -18,15 +18,29 @@
     <div class="shell">
       <nav class="site-nav" data-site-nav aria-label="Course"></nav>
 
-      <main class="page stack" data-route-mount>
-        <noscript>
-          <p class="eyebrow">Hylo</p>
-          <p class="prose">
-            The course needs JavaScript. The lessons and the estimate control are both built in the
-            browser, and neither has a version that works without it.
-          </p>
-        </noscript>
-      </main>
+      <!--
+        The three column shell. It is a plain block until js/render/layout.js
+        stamps data-rails on it, so a browser with no JavaScript, and every
+        width below 1024px, gets the single reading column and nothing else.
+        The two rails only ever repeat what the course map and the unit page
+        already carry, which is what lets them be collapsed without hiding
+        anything: docs/DESIGN.md section 7.
+      -->
+      <div class="hylo-shell" data-hylo-shell>
+        <aside class="hylo-rail hylo-rail--left" data-rail="left" aria-label="Course modules"></aside>
+
+        <main class="page stack" data-route-mount>
+          <noscript>
+            <p class="eyebrow">Hylo</p>
+            <p class="prose">
+              The course needs JavaScript. The lessons and the estimate control are both built in the
+              browser, and neither has a version that works without it.
+            </p>
+          </noscript>
+        </main>
+
+        <aside class="hylo-rail hylo-rail--right" data-rail="right" aria-label="Reference"></aside>
+      </div>
 
       <p class="visually-hidden" role="status" aria-live="polite" data-route-status></p>
     </div>

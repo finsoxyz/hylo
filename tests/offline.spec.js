@@ -24,7 +24,7 @@ const REGISTER = fileURLToPath(new URL('../js/register-sw.js', import.meta.url))
 
 // Kept in step with the two names in sw.js. If those change, this changes.
 const CACHE_PREFIX = 'hylo-assets-';
-const CACHE = 'hylo-assets-v1';
+const CACHE = 'hylo-assets-v2';
 
 const SEL = {
   main: 'main',

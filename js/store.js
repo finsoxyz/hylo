@@ -62,6 +62,14 @@ export function createDefaultState(now = new Date()) {
       mode: 'auto',
       dailyTargetMinutes: 10,
       reducedMotion: false,
+      /* The two desktop rails, open until the learner puts one away. They are
+       * settings rather than a key of their own because this module is the
+       * only place in the shipped site that touches localStorage, and because
+       * `normalise` merges the defaults over whatever a stored state carries:
+       * a state written before these existed reads back with both rails open
+       * rather than as undefined. */
+      railLeft: true,
+      railRight: true,
     },
     /* The aviation tier unlocks alongside core, not after it. BUILD.md 6. */
     tiers: { core: 'active', aviation: 'active', extended: 'locked' },

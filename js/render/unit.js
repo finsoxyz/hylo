@@ -148,7 +148,12 @@ function explorations(unit, content, built) {
       block.append(el('p', 'action-note', `About ${lesson.estimatedMinutes} minutes, or as long as you want.`));
     }
 
-    const region = el('div', 'exploration__region');
+    /* The interactive canvas is the one thing on this page with a reason to
+     * be wider than the reading measure. `breakout` lets it claim the whole
+     * centre column of the desktop shell, including whatever width a
+     * collapsed rail just handed back: css/components.css section on the
+     * three column shell. */
+    const region = el('div', 'exploration__region breakout');
     region.id = `exploration-${lesson.id.replace(/[^a-zA-Z0-9-]/g, '-')}`;
     region.hidden = true;
     region.setAttribute('role', 'group');

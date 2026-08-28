@@ -93,10 +93,24 @@ Non-text marks, hairline ticks and bar tracks, are decorative and carry no infor
 
 ## 7. Breakpoints, 402 to 1280
 
-One breakpoint, at 900px. Below it, everything is a single column.
+One breakpoint for the type scale and the screens, at 900px. Below it, everything is a single column.
 
 What reflows. The two-column entry and first run collapse, unit progress moving below the due list. The drill's reference pair moves from a right column to full width under the body. The task card becomes a bottom-anchored surface with the question at its head and the action at its foot, and the range chips stretch to equal width. Feedback's readout keeps its three cells but drops to 34px values; the how-far-off segment moves below the sentence. The course map's three tiers stack, keeping their headers.
 
 What drops. Session detail in the eyebrow, session 14 and the unit name, keeping only the shorter form. The due list shows three items and a count of the rest. Unit progress shows four rows and the rest is on the course map.
 
 Nothing else is removed: no reference, no value and no state is hidden behind a gesture, a scroll edge or a disclosure at any width.
+
+### 7a. The desktop shell, 1024 and up
+
+Two further breakpoints, and neither one moves any of the type or the screens above. They add columns beside the reading column, which up to 1023px is still the whole layout.
+
+At 1024px a left rail appears, 220px wide, carrying the module index: the course map, Today, and every unit in the course grouped by its tier. At 1160px a right deck appears, 280px wide, carrying the references for the screen it is beside: the anchors a unit teaches and the terms it introduces on a unit page, and where the learner stands anywhere else. The gaps are 24px and so are the gutters, and the whole grid is capped at 1280px and centred.
+
+1160 is arithmetic rather than taste. 560px of reading column, 220 and 280 of rail, two 24px gaps and two 24px gutters come to 1156, and below that the third track would have to come out of the measure. Between 1024 and 1159 there are two columns and the right toggle is not in the bar at all, because a control that does nothing at the width you are at is worse than no control.
+
+Either rail can be put away, by its icon button in the top bar or by `[` and `]`, and the choice is saved with the rest of the learner's settings. The width a rail gives up goes to the reading column rather than staying as margin. The cap on that column is 720px with both rails showing, 900 with one put away and 1040 with both, and at the 1280 grid the first of those comes out at 684. That is the whole reason the toggles exist.
+
+What may use the extra width. Prose keeps its 54ch measure at every one of those widths, because the measure is a reading decision and not a space one. A drawing, an interactive widget or a wide table may break out to the full centre column, up to 900px for a teaching drawing, which is what a collapsed rail is worth: the reclaimed space goes into the visuals rather than into the margin.
+
+Neither rail holds anything that is not also on the course map or on the unit page it is beside. That is what lets both be put away without breaking the rule above: nothing is hidden behind a disclosure, because nothing is only in a rail. The session screen carries no rails at all, for the same reason it carries no navigation.

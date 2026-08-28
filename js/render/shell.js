@@ -5,6 +5,11 @@
  * course. This module owns that chrome: the nav, where focus goes on a route
  * change, what a screen reader hears, and the one transition between screens.
  *
+ * From the desktop layout in docs/DESIGN.md section 7 it also carries the two
+ * rail toggles in the top bar, and it is what tells the rails to repaint on a
+ * route change. It builds neither: `layout` and `rails` are handed in, so the
+ * three column grid can be absent altogether and this still runs.
+ *
  * It paints no screen content. `js/router.js` decides which screen runs and
  * the screen modules paint it; this sits either side of that and does the
  * three things a screen would otherwise each have to remember.
@@ -88,7 +93,7 @@ function wordmark(doc) {
  *
  * `nav`, `mount` and `status` are the three elements in `index.html`.
  */
-export function createShell({ nav, mount, status, doc = document } = {}) {
+export function createShell({ nav, mount, status, layout, rails, doc = document } = {}) {
   /* Focus does not move on the first paint. The learner may already be
    * somewhere on the page by the time the modules finish loading, and taking
    * focus off them is worse than leaving it where it is. */
@@ -131,6 +136,10 @@ export function createShell({ nav, mount, status, doc = document } = {}) {
 
     const inner = el('div', 'site-nav__inner');
     inner.append(brand, list);
+    /* The rail toggles sit at the end of the bar, over the deck on the right
+     * rather than over the wordmark. They are out of the bar entirely below
+     * the width their rails appear at, which css/components.css decides. */
+    if (layout) inner.append(layout.controls());
     nav.replaceChildren(inner);
   }
 
@@ -149,6 +158,10 @@ export function createShell({ nav, mount, status, doc = document } = {}) {
       /* BUILD.md section 11: the session carries no navigation. The attribute
        * takes it out of the tab stop as well as off the screen. */
       if (nav) nav.hidden = route.name === 'session';
+      /* No navigation means no rails either, so the grid stands down and the
+       * session gets the single column it has always had. */
+      layout?.setActive(route.name !== 'session');
+      if (route.name !== 'session') rails?.paint(route);
     },
 
     /** Called once the screen has painted. */

@@ -958,3 +958,37 @@ value, the span between them is the miss, and the rail is the scale they sit on,
 icon the same diagram as the feedback screen. Legibility is decided by the counter between the
 two ticks, 3.4px at a 16px render; the original six-rung mark put six strokes two pixels apart
 and dissolved.
+
+**The desktop shell is two breakpoints above the one in docs/DESIGN.md section 7, and it adds
+no screens.** The left rail arrives at 1024px and the right deck at 1160px, and both only
+repeat what the course map and the unit page already carry. That was the condition for having
+them at all: section 7 says nothing is hidden behind a disclosure at any width, and a
+collapsible rail holding something of its own would break it.
+
+**1160 is not a round number, it is the sum.** 560px of reading measure, a 220px rail, a 280px
+deck, two 24px gaps and two 24px gutters come to 1156. The brief for this work asked for all
+three columns at 1024px, and at 1024 they do not fit: the arithmetic leaves 396px for a column
+whose stated minimum is 560. So the third track waits for the width that holds it, and between
+1024 and 1159 there are two columns and no right toggle in the bar.
+
+**The rail state rides `settings` rather than a key of its own.** `js/store.js` is the only
+module in the shipped site that touches localStorage, and CLAUDE.md rule 6 wants keys versioned
+and shape changes migrated. `settings.railLeft` and `settings.railRight` need neither: `normalise`
+merges the defaults over whatever came off disk, so a state written before they existed reads
+back with both rails open. `sampleState` in `tests/transfer.spec.js` had to gain them, because
+that fixture is compared against a normalised export.
+
+**The gaps live inside the rail tracks as padding, not as a grid `column-gap`.** A collapsed
+track is 0px wide and a `column-gap` either side of it survives the collapse, which shifts the
+reading column off centre by half a gap. Padding on the rail disappears with the rail.
+
+**A collapsed rail is `visibility: hidden`, delayed to the end of the fade.** Opacity alone
+leaves invisible links in the tab sequence and in the accessibility tree. `display: none` would
+give the fade nothing to run on. The delay is zeroed under reduced motion along with every other
+transition, so the rail simply goes.
+
+**The bracket hotkeys ignore every field, not only text ones.** `js/render/layout.js` skips
+`input`, `textarea`, `select` and anything contenteditable. The scale traveller's slider is a
+range input, and losing a rail because the caret happened to be on a control is worse than a
+hotkey that occasionally has to be clicked instead.
+

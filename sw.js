@@ -13,7 +13,7 @@
  * activate. Learner progress lives in localStorage and is untouched by that.
  */
 
-const CACHE = 'hylo-assets-v1';
+const CACHE = 'hylo-assets-v2';
 const PREFIX = 'hylo-assets-';
 
 /* Names this worker used before the rename. Activate sweeps these as well as
@@ -67,6 +67,8 @@ const PRECACHE = [
   './js/render/diagnostic.js',
   './js/render/dom.js',
   './js/render/glossary.js',
+  './js/render/layout.js',
+  './js/render/rails.js',
   './js/render/rail.js',
   './js/render/session.js',
   './js/render/settings.js',
