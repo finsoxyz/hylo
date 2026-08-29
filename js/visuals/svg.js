@@ -13,9 +13,11 @@
  * machinery of another.
  *
  * Geometry is in user units on a viewBox, so a drawing scales with its column.
- * The two layouts in `layoutFor` exist because a single viewBox cannot serve
- * both widths: text that reads at 1280 falls under the 9px floor from
- * docs/DESIGN.md section 2 when the same drawing is squeezed to 380px.
+ * The two layouts exist because a single viewBox cannot serve both widths:
+ * text that reads at 1280 falls under the 9px floor from docs/DESIGN.md
+ * section 2 when the same drawing is squeezed to 380px. Which of the two a
+ * drawing gets is decided by `layoutForBox`, from the width of the box it is
+ * being drawn into rather than the width of the window.
  */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -61,6 +63,33 @@ const LAYOUTS = {
 /** The layout for a viewport width. The breakpoint is the one in tokens.css. */
 export function layoutFor(viewportWidth) {
   return viewportWidth >= 900 ? LAYOUTS.wide : LAYOUTS.narrow;
+}
+
+/* The width of drawing, in css pixels, from which the wide layout reads better
+ * than the narrow one.
+ *
+ * A viewBox is scaled into whatever box it is given, so the size the type comes
+ * out at is decided by the box and not by the window. Those two part company
+ * between 860 and 900 css pixels of viewport, where the reading column is
+ * already at its 680px cap while the media query still says narrow: a drawing
+ * built for a 420 unit box was stretched into 680 of them and set its labels at
+ * 24px, half again the size of the prose beside it, and then halved the moment
+ * the window crossed 900.
+ *
+ * 480 is where the two layouts land nearest their intended sizes: the wide one
+ * scaled into 480px sets its labels at 9.1px, and the narrow one at 15.3px.
+ */
+const WIDE_FROM = 480;
+
+/**
+ * The layout for a drawing that has been given `boxWidth` css pixels.
+ *
+ * This is the question `layoutFor` was standing in for. Ask it of the box the
+ * drawing is actually in, and a rail put away or a window resized to any width
+ * at all gets the layout built for the room it now has.
+ */
+export function layoutForBox(boxWidth) {
+  return boxWidth >= WIDE_FROM ? LAYOUTS.wide : LAYOUTS.narrow;
 }
 
 /** The inner width of a drawing, inside its padding. */
@@ -118,8 +147,12 @@ export function text(x, y, content, { variant = 'label', anchor = 'start', layou
  * The two faces have different measures: Martian Mono is wide and even, and
  * Newsreader averages narrower. Both figures were taken from the shipped
  * subsets and are approximations, which is all a layout decision needs.
+ *
+ * `caption` is the axis note. It carries the `small` size but the monospace
+ * face and the tracking that css/components.css puts on `.visual__axis-label`,
+ * so measuring it as ordinary small text reads it at close to half its width.
  */
-const CHAR_WIDTH = { label: 0.5, value: 0.72, small: 0.52 };
+const CHAR_WIDTH = { label: 0.5, value: 0.72, small: 0.52, caption: 0.79 };
 
 export function textWidth(content, fontSize, variant = 'label') {
   return String(content).length * fontSize * (CHAR_WIDTH[variant] ?? 0.5);

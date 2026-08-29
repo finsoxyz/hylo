@@ -205,7 +205,10 @@ export function draw(context) {
     });
     shapes.append(heading.node);
     if (item.reading) {
-      shapes.append(text(listX, y + layout.size.value * 1.15, item.reading, { variant: 'value', layout }));
+      /* The row already budgets a full value line for the figure; setting it
+       * 1.15 down from the name put the monospace ascenders into the name's
+       * descenders, which the row height had left room to avoid. */
+      shapes.append(text(listX, y + layout.size.value * 1.3, item.reading, { variant: 'value', layout }));
     }
   });
 

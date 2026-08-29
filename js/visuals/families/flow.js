@@ -20,6 +20,7 @@ import {
   group,
   innerWidth,
   panel,
+  panelRoom,
   rule,
   text,
   textBlock,
@@ -93,7 +94,16 @@ function drawTree(context) {
   const rootWidth = (inner - gap * (roots.length - 1)) / Math.max(1, roots.length);
   const leafWidth = (inner - gap * (leaves.length - 1)) / Math.max(1, leaves.length);
 
-  const nodeHeight = layout.size.label * 1.35 * 2 + layout.size.small * 1.35 + gap;
+  /* Every node in a row is drawn the same depth, and that depth is whatever
+   * the deepest thing in it needs. A fixed guess of two label lines and one
+   * gloss line is right until a symbol wraps, and then the last row of the
+   * drawing hangs below its own viewBox. `kg per m cubed` is that symbol. */
+  const room = (item, width) => panelRoom(width, item, { layout });
+  const nodeHeight = Math.max(
+    layout.size.label * 1.35 * 2 + layout.size.small * 1.35 + gap,
+    ...roots.map((item) => room(item, rootWidth)),
+    ...leaves.map((item) => room(item, leafWidth)),
+  );
   const top = layout.pad;
   const leafTop = top + nodeHeight + layout.gap * 2.2;
   const height = leafTop + nodeHeight + layout.pad;
@@ -131,8 +141,11 @@ export function draw(context) {
 
   const gap = layout.gap * 1.6;
   const count = context.items.length;
-  const nodeHeight = layout.size.label * 1.35 * 2 + layout.size.value * 1.3 + layout.size.small * 1.35 + gap * 0.5;
   const nodeWidth = down ? inner : (inner - gap * (count - 1)) / count;
+  const nodeHeight = Math.max(
+    layout.size.label * 1.35 * 2 + layout.size.value * 1.3 + layout.size.small * 1.35 + gap * 0.5,
+    ...context.items.map((item) => panelRoom(nodeWidth, item, { layout })),
+  );
 
   const top = layout.pad;
   const height = down

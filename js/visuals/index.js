@@ -19,7 +19,7 @@ import { el } from '../render/dom.js';
 import { lookup } from './registry.js';
 import { describe, gloss, titleFor } from './copy.js';
 import { displayReading, parseAll, parseQuantity, quantityOf, rangeOf, sharedDimension } from './quantity.js';
-import { layoutFor } from './svg.js';
+import { layoutForBox } from './svg.js';
 
 import { draw as drawScale } from './families/scale.js';
 import { draw as drawLadder } from './families/ladder.js';
@@ -43,9 +43,19 @@ const DRAW = {
   instrument: drawInstrument,
 };
 
-/* The same breakpoint as tokens.css. A drawing built for the narrow column
- * cannot simply be scaled up to the wide one: the type would grow with it. */
-const WIDE = '(min-width: 900px)';
+/* The width a drawing is likely to be given, before it can be measured.
+ *
+ * A figure has no box until it is in the document, and `renderVisual` has to
+ * hand one back before that can happen. The reading column runs to the width
+ * of the window less its gutters, up to the 680px cap that css/components.css
+ * puts on a `.visual`, and that estimate lands within a pixel or two of the
+ * real box at every width the course supports. The observer below corrects it
+ * where it does not, which is what a rail put away or a breakout does to it.
+ */
+function estimateBox() {
+  const viewport = typeof window === 'undefined' ? 900 : window.innerWidth;
+  return Math.min(680, viewport - 90);
+}
 
 /** One element of a specification, read into what a family needs. */
 function readItem(element) {
@@ -139,10 +149,16 @@ function build(spec, name, layout) {
 /**
  * The figure for a lesson, or null when it has no specification.
  *
- * The figure redraws itself when the viewport crosses the breakpoint, so a
- * phone turned on its side gets the layout built for the width it now has.
- * The listener removes itself once the figure has left the document, which is
- * what keeps a session of forty screens from accumulating forty of them.
+ * The figure redraws itself whenever the room it has crosses between the two
+ * layouts, so a phone turned on its side, a window dragged narrower or a rail
+ * put away all get the drawing built for the width they leave it. The observer
+ * disconnects once the figure has left the document, which is what keeps a
+ * session of forty screens from accumulating forty of them.
+ *
+ * It watches the figure rather than the window because the window is not what
+ * scales the drawing. Between 860 and 900 css pixels the two disagree, and a
+ * media query put the narrow drawing into the wide column at half again the
+ * size its type was drawn for.
  */
 export function renderVisual(lesson) {
   const spec = lesson?.visualSpec;
@@ -154,33 +170,39 @@ export function renderVisual(lesson) {
   figure.dataset.visual = name;
   figure.dataset.kind = spec.kind;
 
-  const paint = () => {
-    const query = typeof window.matchMedia === 'function' ? window.matchMedia(WIDE) : null;
-    const wide = query ? query.matches : window.innerWidth >= 900;
+  let painted = null;
+
+  const paint = (boxWidth) => {
+    const layout = layoutForBox(boxWidth);
+    if (layout.name === painted) return true;
+
     let drawing = null;
     try {
-      drawing = build(spec, name, layoutFor(wide ? 900 : 402));
+      drawing = build(spec, name, layout);
     } catch (error) {
       console.warn(`visuals: ${name} could not be drawn`, error);
       drawing = null;
     }
     figure.replaceChildren();
     if (drawing) figure.append(drawing);
+    painted = drawing ? layout.name : null;
     return drawing !== null;
   };
 
-  if (!paint()) return null;
+  if (!paint(estimateBox())) return null;
 
-  if (typeof window.matchMedia === 'function') {
-    const query = window.matchMedia(WIDE);
-    const onChange = () => {
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver((entries) => {
       if (!figure.isConnected) {
-        query.removeEventListener('change', onChange);
+        observer.disconnect();
         return;
       }
-      paint();
-    };
-    query.addEventListener('change', onChange);
+      /* Width only. Repainting changes the drawing's height, and reading that
+       * back as a reason to repaint again is how an observer starts a loop. */
+      const width = entries[0]?.contentRect?.width ?? figure.clientWidth;
+      if (width > 0) paint(width);
+    });
+    observer.observe(figure);
   }
 
   return figure;

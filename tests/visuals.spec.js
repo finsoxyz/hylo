@@ -180,6 +180,127 @@ test.describe('the teaching visuals', () => {
     }
   });
 
+  test('no drawing sets two runs of text on top of one another', async ({ page }) => {
+    test.skip(!existsSync(GALLERY), 'tools/gallery.html does not exist yet');
+
+    /* SVG stacks text silently: two labels at the same place are drawn one
+     * over the other and the drawing merely looks wrong. Every case this
+     * caught was a row sized from an assumption about the type rather than
+     * from the type, or a set of marks closer together than the words naming
+     * them. The tolerance is two user units, which is under half the ink of
+     * the smallest overlap any of them produced and above the rounding the
+     * browser does on a box that only touches its neighbour. */
+    for (const width of [1280, 900, 380]) {
+      await page.setViewportSize({ width, height: 900 });
+      await openGallery(page);
+
+      const stacked = await page.evaluate(() => {
+        const found = [];
+        for (const figure of document.querySelectorAll('[data-testid="visual"]')) {
+          const runs = [...figure.querySelectorAll('svg text')].map((node) => ({
+            text: node.textContent.slice(0, 24),
+            box: node.getBBox(),
+          }));
+          for (let i = 0; i < runs.length; i += 1) {
+            for (let j = i + 1; j < runs.length; j += 1) {
+              const a = runs[i].box;
+              const b = runs[j].box;
+              const across = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+              const down = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+              if (across > 2 && down > 2) {
+                found.push(`${figure.dataset.visual}: "${runs[i].text}" over "${runs[j].text}"`);
+              }
+            }
+          }
+        }
+        return found;
+      });
+
+      expect(stacked, `at ${width}px`).toEqual([]);
+    }
+  });
+
+  test('a dated timeline writes every label against its own mark', async ({ page }) => {
+    test.skip(!existsSync(GALLERY), 'tools/gallery.html does not exist yet');
+
+    /* The metre timeline is the case that named this rule. Two of its three
+     * events carry a figure in their detail, which the general reading of a
+     * specification takes for the element's quantity; that left them off the
+     * dated axis entirely, in a list down the left margin, with their figures
+     * flushed to the opposite edge. Each run of text belongs on the tick of
+     * the event it describes, with the anchor written out. */
+    for (const width of [1280, 380]) {
+      await page.setViewportSize({ width, height: 900 });
+      await openGallery(page);
+
+      const drawing = page.locator('[data-visual="length.meridian-to-light"] svg');
+      await expect(drawing, `at ${width}px`).toHaveCount(1);
+
+      const runs = await drawing.evaluate((svg) => {
+        const ticks = [...svg.querySelectorAll('.visual__tick')].map((node) => Number(node.getAttribute('x1')));
+        const plain = (value) => value.replace(/\u00a0/g, ' ');
+        const wanted = ['1791 definition', '1799 bar', '1983 definition', '0.2 mm', '299 792 458 s'];
+        return [...svg.querySelectorAll('text')]
+          .filter((node) => wanted.includes(plain(node.textContent)))
+          .map((node) => ({
+            text: plain(node.textContent),
+            anchor: node.getAttribute('text-anchor'),
+            onMark: ticks.some((x) => Math.abs(x - Number(node.getAttribute('x'))) < 0.5),
+          }));
+      });
+
+      expect(runs.map((run) => run.text).sort(), `at ${width}px`).toEqual([
+        '0.2 mm',
+        '1791 definition',
+        '1799 bar',
+        '1983 definition',
+        '299 792 458 s',
+      ]);
+      expect(runs.filter((run) => !run.onMark), `at ${width}px`).toEqual([]);
+      expect(runs.filter((run) => !run.anchor), `at ${width}px`).toEqual([]);
+    }
+  });
+
+  test('a drawing is sized from its own column rather than from the window', async ({ page }) => {
+    /* A viewBox is scaled into the box it is given, so the size the type comes
+     * out at follows the reading column and not the window. The two part
+     * company between 860 and 900px, where the column has already reached its
+     * cap while a `(min-width: 900px)` query still reads narrow: the drawing
+     * built for a 420 unit box was stretched into 680 of them and set its
+     * labels at 24px, against 12.8px on either side of that band. */
+    const measured = [];
+    for (const width of [1280, 1024, 880, 760, 600, 380]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('./#/session');
+
+      const drawing = page.locator(SEL.visual).locator('svg');
+      await expect(drawing, `at ${width}px`).toHaveCount(1);
+
+      measured.push({
+        width,
+        label: await drawing.evaluate((svg) => {
+          const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+          const label = svg.querySelector('.visual__text--label');
+          return Number(label.getAttribute('font-size')) * scale;
+        }),
+      });
+    }
+
+    /* docs/DESIGN.md section 2: nothing below 9px renders anywhere, and
+     * BUILD.md section 12 supports the course down to 380px. */
+    const small = measured.filter((entry) => entry.label < 9);
+    expect(small, 'every supported width clears the 9px type floor').toEqual([]);
+
+    /* Narrowing the window never makes the type in a drawing grow. A drawing
+     * that reads at one width and shouts at the next is the bug this covers,
+     * whichever direction it jumps in. */
+    const growing = measured
+      .slice(1)
+      .filter((entry, index) => entry.label > measured[index].label + 1.5)
+      .map((entry) => `${entry.width}px sets its labels at ${entry.label.toFixed(1)}px`);
+    expect(growing, 'a narrower window never enlarges a drawing').toEqual([]);
+  });
+
   test('every kind the course uses has a drawing registered for it', async ({ page }) => {
     test.skip(!existsSync(GALLERY), 'tools/gallery.html does not exist yet');
     await openGallery(page);

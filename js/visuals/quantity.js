@@ -157,6 +157,23 @@ const QUANTITY_RE = new RegExp(
  * year the moment the unit table missed the symbol. */
 const YEAR_RE = /\b(1[5-9]\d{2}|20\d{2})\b/;
 
+/**
+ * The first four figure year in a string, or null.
+ *
+ * `parseQuantity` reads a year only when it finds no unit before one, which is
+ * right for the general case and wrong for a timeline: "1799 bar" describes a
+ * bar whose detail happens to mention 0.2 mm, and the figure that decides
+ * where it sits on a dated axis is the year in its name, not the millimetres
+ * in its description. The timeline asks this question directly.
+ */
+export function parseYear(text) {
+  if (typeof text !== 'string' || text === '') return null;
+  const found = YEAR_RE.exec(text);
+  if (!found) return null;
+  const value = toNumber(found[1]);
+  return value === null ? null : { value, reading: found[1] };
+}
+
 /** The numeric value of a figure written with spaces between digit groups. */
 function toNumber(text) {
   const cleaned = String(text).replace(/[  ]/g, '');

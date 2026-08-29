@@ -14,6 +14,7 @@
  */
 
 import {
+  anchorAt,
   axisLabel,
   axisPositions,
   box,
@@ -23,6 +24,7 @@ import {
   labelBlock,
   readingOf,
   rule,
+  spreadAlong,
   text,
   textWidth,
 } from './common.js';
@@ -59,8 +61,33 @@ export function draw(context) {
   const laneTop = axisY + layout.gap + layout.size.value;
   const laneHeight = layout.size.value * 1.5;
 
-  const bandTop = laneTop + (lanes - 1) * laneHeight + layout.gap;
-  const bandHeight = layout.size.label * 2.5;
+  /* Each extra lane, and how many rows of its own it needs.
+   *
+   * A lane repeats the axis in another unit, so it carries one figure per
+   * mark. Five readings of `1.4 m/s` do not fit across the narrow layout on
+   * one line, and spacing them evenly anyway is what put two of them on top of
+   * one another. Where they do not fit, the lane is staggered over two rows,
+   * which is what the labels above the axis already do. */
+  const extraLanes = [];
+  for (let lane = 1; lane < lanes; lane += 1) {
+    const written = points
+      .map((item) => ({ item, reading: item.quantities[lane] }))
+      .filter((entry) => entry.reading);
+    const widthOf = (entry) => textWidth(entry.reading.reading, layout.size.value, 'value');
+    const total = written.reduce((sum, entry) => sum + widthOf(entry), 0)
+      + layout.gap * 0.5 * Math.max(0, written.length - 1);
+    extraLanes.push({ written, widthOf, rows: total > inner ? 2 : 1 });
+  }
+  const laneRowCount = extraLanes.reduce((sum, lane) => sum + lane.rows, 0);
+
+  const bandTop = laneTop + laneRowCount * laneHeight + layout.gap;
+  /* A band carries its name and its figure on two lines, so its depth is
+   * those two lines and the descender under the lower one. Sizing it from the
+   * label alone left the figure's ascenders sitting across the name above it,
+   * which is what a range band looked like everywhere it was used. */
+  const bandLead = layout.size.label * 1.05;
+  const bandDrop = layout.size.value * 1.3;
+  const bandHeight = Math.max(layout.size.label * 2.5, bandLead + bandDrop + layout.size.value * 0.4);
   /* A drawing that claims a true scale says so on a line of its own, so the
    * room for that line is part of the height rather than an afterthought. */
   const captionRoom = layout.size.small * 2;
@@ -96,15 +123,32 @@ export function draw(context) {
   /* Extra lanes. The same physical positions, labelled in another unit, which
    * is the entire content of a dual or triple scale: two labellings of one
    * line rather than two lines. */
-  for (let lane = 1; lane < lanes; lane += 1) {
-    const y = laneTop + (lane - 1) * laneHeight;
-    points.forEach((item) => {
-      const reading = item.quantities[lane];
-      if (!reading) return;
-      const x = at.get(item);
-      const anchor = x < left + 30 ? 'start' : x > left + inner - 30 ? 'end' : 'middle';
-      marks.append(text(x, y, reading.reading, { variant: 'value', anchor, layout }));
-    });
+  let laneRow = 0;
+  for (const lane of extraLanes) {
+    const top = laneTop + laneRow * laneHeight;
+    laneRow += lane.rows;
+
+    for (let row = 0; row < lane.rows; row += 1) {
+      /* Two marks close enough together on the axis put their two figures on
+       * top of one another, so each row is opened up to hold them apart. The
+       * anchor is decided by how wide a figure is rather than by how near the
+       * end of the line it started, which is what keeps a short one at the
+       * edge sitting on its own mark. */
+      const inRow = lane.written.filter((_, index) => index % lane.rows === row);
+      const placed = spreadAlong(
+        inRow.map((entry) => ({ x: at.get(entry.item), width: lane.widthOf(entry) })),
+        { left, right: left + inner, gap: layout.gap * 0.5 },
+      );
+
+      inRow.forEach((entry, index) => {
+        const x = placed[index];
+        marks.append(text(x, top + row * laneHeight, entry.reading.reading, {
+          variant: 'value',
+          anchor: anchorAt(x, lane.widthOf(entry) / 2, left, left + inner),
+          layout,
+        }));
+      });
+    }
   }
 
   /* Bands. Each gets its own row so two overlapping ranges stay readable, and
@@ -148,9 +192,9 @@ export function draw(context) {
     const inside = bandWidth > needed + 12;
     const textX = inside ? x1 + 6 : Math.min(x2 + 8, left + inner - needed);
 
-    marks.append(text(textX, y + layout.size.label * 1.1, item.label, { variant: 'label', layout }));
+    marks.append(text(textX, y + bandLead, item.label, { variant: 'label', layout }));
     if (reading) {
-      marks.append(text(textX, y + bandHeight - layout.size.value * 0.4, reading, { variant: 'value', layout }));
+      marks.append(text(textX, y + bandLead + bandDrop, reading, { variant: 'value', layout }));
     }
   });
 

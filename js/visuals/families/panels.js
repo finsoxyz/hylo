@@ -19,10 +19,9 @@ import {
   innerWidth,
   labelBlock,
   panel,
-  readingOf,
+  panelRoom,
   rule,
   text,
-  wrap,
 } from './common.js';
 
 /** How many panels sit across the drawing. */
@@ -100,19 +99,7 @@ export function draw(context) {
    * set rather than as a ragged edge. The tallest is measured from what the
    * panels actually carry: a pair with no figure and no gloss is two lines of
    * text and must not be drawn as an empty box four lines deep. */
-  const inset = Math.min(10, panelWidth * 0.08);
-  const contentHeight = (item) => {
-    const labelLines = Math.min(2, wrap(item.label, panelWidth - inset * 2, layout.size.label).length);
-    const glossLines = item.gloss
-      ? Math.min(2, wrap(item.gloss, panelWidth - inset * 2, layout.size.small, 'small').length)
-      : 0;
-    return labelLines * layout.size.label * 1.35
-      + (readingOf(item) ? layout.size.value * 1.15 : 0)
-      + glossLines * layout.size.small * 1.35;
-  };
-
-  const panelHeight = Math.max(...context.items.map(contentHeight))
-    + inset * 2
+  const panelHeight = Math.max(...context.items.map((item) => panelRoom(panelWidth, item, { layout })))
     + gap * 0.6
     + (options.dimensioned ? layout.size.value * 1.8 : 0);
 
