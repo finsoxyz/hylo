@@ -313,7 +313,7 @@ test.describe('the desktop shell', () => {
     // Every row in the index leads with a glyph carrying its state, so the
     // column is scanned rather than read.
     const rows = await page.locator(SEL.indexUnit).count();
-    const glyphs = await page.locator(`${SEL.railLeft} .hylo-rail__glyph`).count();
+    const glyphs = await page.locator(`${SEL.railLeft} .glyph`).count();
     expect(glyphs).toBeGreaterThanOrEqual(rows);
 
     // And the deck's counts are bars rather than sentences.
@@ -321,7 +321,7 @@ test.describe('the desktop shell', () => {
 
     await page.locator(SEL.mapUnitLink).first().click();
     // A unit's terms are their symbols rather than a list of definitions.
-    expect(await page.locator(`${SEL.railRight} .hylo-rail__term`).count()).toBeGreaterThan(0);
+    expect(await page.locator(`${SEL.railRight} .term-chip`).count()).toBeGreaterThan(0);
   });
 
   // ---- The second round of faults ----

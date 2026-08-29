@@ -27,6 +27,7 @@ import {
   toRestoreCode,
 } from '../transfer.js';
 import { button, el, link } from './dom.js';
+import { sectionHead } from './chips.js';
 
 const SUMMARY_ROWS = [
   ['Started', (s) => formatDate(s.createdAt)],
@@ -48,12 +49,16 @@ function formatDate(value) {
 /* The markup                                                                */
 /* ------------------------------------------------------------------------ */
 
-function panel(sectionLabel, title, id) {
+/* Five panels of identical grey label over serif heading is a screen you have
+ * to read before you can navigate it. A mark per section is one the eye can
+ * jump around, and on this screen the difference between saving a file and
+ * clearing the device is worth seeing from the top. */
+function panel(sectionLabel, title, id, mark) {
   const node = el('section', 'panel');
   node.setAttribute('aria-labelledby', id);
   const heading = el('h2', 'panel__title', title);
   heading.id = id;
-  node.append(el('p', 'section-label', sectionLabel), heading);
+  node.append(sectionHead(sectionLabel, mark), heading);
   return node;
 }
 
@@ -72,7 +77,7 @@ function build() {
   head.append(back);
 
   /* ---- What is saved here ---- */
-  const state = panel('On this device', 'What is saved here', 'state-heading');
+  const state = panel('On this device', 'What is saved here', 'state-heading', 'archive');
   const summary = el('dl', 'summary');
   summary.dataset.summary = '';
   const storageNote = el('p', 'panel__note');
@@ -80,7 +85,7 @@ function build() {
   state.append(summary, storageNote);
 
   /* ---- Export ---- */
-  const exportPanel = panel('Export', 'Save a file', 'export-heading');
+  const exportPanel = panel('Export', 'Save a file', 'export-heading', 'download');
   exportPanel.append(el(
     'p',
     'prose',
@@ -94,7 +99,7 @@ function build() {
   exportPanel.append(exportActions, exportNote);
 
   /* ---- Import ---- */
-  const importPanel = panel('Import', 'Read a file back', 'import-heading');
+  const importPanel = panel('Import', 'Read a file back', 'import-heading', 'upload');
   importPanel.append(el(
     'p',
     'prose',
@@ -143,7 +148,7 @@ function build() {
   importPanel.append(compare);
 
   /* ---- Restore code ---- */
-  const codePanel = panel('Restore code', 'Move without a file', 'code-heading');
+  const codePanel = panel('Restore code', 'Move without a file', 'code-heading', 'key');
   codePanel.append(el(
     'p',
     'prose',
@@ -174,7 +179,7 @@ function build() {
   codePanel.append(codeActions, codeField, codeNote, applyActions);
 
   /* ---- Reset ---- */
-  const resetPanel = panel('Reset', 'Start again', 'reset-heading');
+  const resetPanel = panel('Reset', 'Start again', 'reset-heading', 'reset');
   resetPanel.append(el(
     'p',
     'prose',

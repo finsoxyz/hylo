@@ -19,9 +19,28 @@ import { progressBar } from '../components/progress-bar.js';
 import { courseProgress, heldSession } from '../progress.js';
 import { shouldOfferExport } from '../store.js';
 import { button, el, link } from './dom.js';
+import { sectionHead } from './chips.js';
+import { glyph } from './glyphs.js';
 
-function summaryRow(list, term, value) {
-  list.append(el('dt', '', term), el('dd', 'value', value));
+/* A row of the day's figures.
+ *
+ * Still a description list, because that is what these are and because the
+ * pairing is what a screen reader needs. The mark in the term and the bar
+ * under the figure are what stop four of them reading as a block of text.
+ * `mark` is decoration: the word beside it says the same thing. */
+function summaryRow(list, term, value, { mark, fraction = null, meterLabel, waiting = false } = {}) {
+  const key = el('dt', waiting ? 'summary__term is-waiting' : 'summary__term');
+  if (mark) key.append(glyph(mark, waiting ? 'glyph--active' : ''));
+  key.append(el('span', '', term));
+
+  const figure = el('dd', 'value');
+  figure.append(el('span', '', value));
+  if (fraction !== null) {
+    const meter = el('div', 'summary__meter');
+    meter.append(progressBar(fraction, meterLabel ?? `${term}, ${value}.`));
+    figure.append(meter);
+  }
+  list.append(key, figure);
 }
 
 /**
@@ -42,17 +61,23 @@ export function mountToday({ mount, content, store, go, clock = () => new Date()
   head.append(el('h1', 'transfer-title', held ? 'Pick up where you stopped' : 'Today'));
 
   const target = state.settings?.dailyTargetMinutes ?? 10;
-  const lines = el('dl', 'summary');
-  summaryRow(lines, 'Today', `about ${target} minutes`);
-  summaryRow(lines, 'Due now', String(progress.dueNow));
-  summaryRow(lines, 'Units started', `${progress.unitsStarted} of ${progress.unitsTotal}`);
-  summaryRow(lines, 'Units done', String(progress.unitsDone));
+  const total = progress.unitsTotal;
+  const lines = el('dl', 'summary summary--marked');
+  summaryRow(lines, 'Today', `about ${target} minutes`, { mark: 'today' });
+  /* Something waiting is the one figure here worth a colour. A day with
+   * nothing due is a normal day, so a zero stays quiet. */
+  summaryRow(lines, 'Due now', String(progress.dueNow), { mark: 'due', waiting: progress.dueNow > 0 });
+  summaryRow(lines, 'Units started', `${progress.unitsStarted} of ${total}`, {
+    mark: 'started',
+    fraction: total === 0 ? 0 : progress.unitsStarted / total,
+    meterLabel: `${progress.unitsStarted} of ${total} units started.`,
+  });
+  summaryRow(lines, 'Units done', String(progress.unitsDone), {
+    mark: 'done',
+    fraction: total === 0 ? 0 : progress.unitsDone / total,
+    meterLabel: `${progress.unitsDone} of ${total} units are marked done.`,
+  });
   head.append(lines);
-
-  head.append(progressBar(
-    progress.unitsTotal === 0 ? 0 : progress.unitsDone / progress.unitsTotal,
-    `${progress.unitsDone} of ${progress.unitsTotal} units are marked done.`,
-  ));
 
   /* What the session will actually be, said plainly. A day with nothing due is
    * a normal day, not a failure, and BUILD.md section 3 rule 6 rules out any
@@ -94,7 +119,7 @@ export function mountToday({ mount, content, store, go, clock = () => new Date()
     const panel = el('section', 'panel');
     panel.dataset.testid = 'foundation-offer';
     panel.append(
-      el('p', 'section-label', 'Foundation'),
+      sectionHead('Foundation', 'reading'),
       el('h2', 'panel__title', 'Start with the groundwork'),
       el('p', 'prose', 'What the base units are, how the prefixes work as one decimal ladder, and how this course goes about things. It takes under an hour to read, it is not scored, and it makes everything after it shorter.'),
     );
@@ -114,7 +139,7 @@ export function mountToday({ mount, content, store, go, clock = () => new Date()
     const offer = el('section', 'panel');
     offer.dataset.testid = 'export-offer';
     offer.append(
-      el('p', 'section-label', 'Backup'),
+      sectionHead('Backup', 'archive'),
       el('h2', 'panel__title', 'Save a copy of your progress'),
       el('p', 'prose', 'Everything is held in this browser and nothing else has a copy. Clearing site data would take it. Two weeks of work is a reasonable amount to keep somewhere else.'),
     );

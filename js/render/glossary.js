@@ -17,6 +17,7 @@
 
 import { toHash } from '../router.js';
 import { el, link } from './dom.js';
+import { sectionHead } from './chips.js';
 
 /* Sort on the term itself, not on the symbol, and fold case so that "Base
  * unit" and "bar" land where a reader expects rather than in two blocks. */
@@ -58,14 +59,19 @@ function entryRow(entry, content) {
   row.dataset.term = entry.term;
 
   const head = el('div', 'map-unit__head');
-  head.append(el('h3', 'map-unit__title', entry.term));
+  const title = el('h3', 'map-unit__title marked-title');
   /* BUILD.md section 10: every measured value renders in the monospace face,
-   * and a unit symbol is the smallest measured thing on any screen. */
-  if (entry.symbol) {
-    const symbol = el('p', 'map-anchor__value');
-    symbol.append(el('span', 'unit', entry.symbol));
-    head.append(symbol);
-  }
+   * and a unit symbol is the smallest measured thing on any screen. It leads
+   * here rather than trailing the word, because on a page of a hundred terms
+   * the symbol is what the eye is hunting for. */
+  /* The slot is always drawn, empty or not. Half the terms in the course carry
+   * no symbol, and letting those start where the symbol would have been leaves
+   * a column of titles that shuffles left and right down the page. */
+  const symbol = el('span', 'glossary-symbol');
+  if (entry.symbol) symbol.append(el('span', 'value', entry.symbol));
+  title.append(symbol);
+  title.append(el('span', '', entry.term));
+  head.append(title);
   row.append(head);
 
   row.append(el('p', 'prose', entry.definition));
@@ -108,9 +114,28 @@ export function mountGlossary({ mount, content }) {
   const count = el('p', 'action-note', `${terms.length} ${terms.length === 1 ? 'term' : 'terms'}.`);
   head.append(count);
 
+  /* Grouped by first letter, which is the one division a glossary has that
+   * costs nothing to compute and is exactly what a reader scanning for a term
+   * is already doing. The groups are in the same sort as the terms, so the
+   * page still reads as one alphabetical run rather than as sections.
+   *
+   * A term beginning with anything other than a letter, a figure or a symbol,
+   * lands under a group of its own at the end rather than being dropped. */
   const list = el('section', 'map-tier');
   list.dataset.testid = 'glossary-list';
-  for (const entry of terms) list.append(entryRow(entry, content));
+
+  let initial = null;
+  for (const entry of terms) {
+    const first = entry.term.slice(0, 1).toUpperCase();
+    const letter = /[A-Z]/.test(first) ? first : '0 to 9 and symbols';
+    if (letter !== initial) {
+      initial = letter;
+      const head = sectionHead(letter, null, { tag: 'h2', className: 'section-label' });
+      head.dataset.testid = 'glossary-initial';
+      list.append(head);
+    }
+    list.append(entryRow(entry, content));
+  }
   nodes.push(list);
 
   mount.replaceChildren(...nodes);

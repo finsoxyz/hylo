@@ -11,10 +11,17 @@
  * The foundation sequence comes first, because that is the sequence order, and
  * it is labelled as read-once rather than given a lesson count it would be
  * measured against.
+ *
+ * What a unit contains was a sentence of four counts under every title, twenty
+ * four of them down one page, which is the shape nobody reads. It is a row of
+ * marked figures instead: same numbers, scanned rather than parsed, and they
+ * line up down the page so two units can be compared by eye.
  */
 
 import { toHash } from '../router.js';
 import { el, link } from './dom.js';
+import { count } from './chips.js';
+import { glyph, tierGlyphName } from './glyphs.js';
 
 /* Lesson types that count as teaching when this screen says what a unit
  * contains. It matches the split tools/audit-content.mjs enforces, which is
@@ -28,20 +35,23 @@ function countTypes(unit, types) {
   return unit.lessons.filter((lesson) => types.includes(lesson.type)).length;
 }
 
-/** The one line under a unit title saying what is in it. */
-function shapeLine(unit) {
+/** What is in a unit, as a row of marked figures under its title. */
+function shapeRow(unit) {
   const teaching = countTypes(unit, TEACHING_TYPES);
   /* `buildUnit` in js/content.js lifts drills out of `lessons` into their own
    * list, so they are counted from there and `review` from what is left. */
   const practice = countTypes(unit, PRACTICE_TYPES) + unit.drills.length;
   const anchors = unit.anchors.size;
 
-  const parts = [];
-  parts.push(`${teaching} teaching ${teaching === 1 ? 'lesson' : 'lessons'}`);
-  if (anchors > 0) parts.push(`${anchors} ${anchors === 1 ? 'reference' : 'references'}`);
-  if (practice > 0) parts.push(`${practice} ${practice === 1 ? 'question' : 'questions'}`);
-  if (typeof unit.estimatedMinutes === 'number') parts.push(`about ${unit.estimatedMinutes} minutes`);
-  return parts.join(', ');
+  const row = el('div', 'count-row');
+  row.dataset.testid = 'syllabus-shape';
+  row.append(count('book', teaching, `teaching ${teaching === 1 ? 'lesson' : 'lessons'}`));
+  if (anchors > 0) row.append(count('tag', anchors, anchors === 1 ? 'reference' : 'references'));
+  if (practice > 0) row.append(count('drill', practice, practice === 1 ? 'question' : 'questions'));
+  if (typeof unit.estimatedMinutes === 'number') {
+    row.append(count('due', unit.estimatedMinutes, 'minutes or so'));
+  }
+  return row;
 }
 
 function unitEntry(unit) {
@@ -55,7 +65,7 @@ function unitEntry(unit) {
   head.append(title);
   entry.append(head);
 
-  entry.append(el('p', 'action-note', shapeLine(unit)));
+  entry.append(shapeRow(unit));
 
   if ((unit.objectives ?? []).length > 0) {
     const list = el('ul', 'bullets');
@@ -72,7 +82,10 @@ function section({ id, title, note, units }) {
   node.dataset.tier = id;
 
   const head = el('div', 'map-tier__head');
-  head.append(el('h2', 'map-tier__title', title));
+  const heading = el('h2', 'map-tier__title marked-title');
+  heading.append(glyph(tierGlyphName(id)));
+  heading.append(el('span', '', title));
+  head.append(heading);
   head.append(el('p', 'map-tier__status', `${units.length} ${units.length === 1 ? 'unit' : 'units'}`));
   node.append(head);
   if (note) node.append(el('p', 'prose', note));

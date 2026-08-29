@@ -13,6 +13,7 @@ import { progressBar } from '../components/progress-bar.js';
 import { formatValue } from '../estimator.js';
 import { unitProgress } from '../progress.js';
 import { el, link, measured } from './dom.js';
+import { glyph, tierGlyphName, unitMark } from './glyphs.js';
 
 const STATUS_WORD = {
   untouched: 'not started',
@@ -42,7 +43,9 @@ function unitRow(unit, state, now) {
   row.dataset.unit = unit.id;
 
   const head = el('div', 'map-unit__head');
-  const title = el('h3', 'map-unit__title');
+  const title = el('h3', 'map-unit__title marked-title');
+  const { mark, markClass } = unitMark(unit, state, () => progress.status);
+  title.append(glyph(mark, markClass));
   title.append(link(unit.title ?? unit.id, toHash('unit', { unitId: unit.id }), { testid: 'map-unit-link' }));
   head.append(title);
   head.append(el('p', 'map-unit__status', STATUS_WORD[progress.status] ?? progress.status));
@@ -64,7 +67,14 @@ function unitRow(unit, state, now) {
     const item = el('li', 'map-anchor');
     item.append(measured('map-anchor__value', formatValue(anchor.value, anchor.unit)));
     item.append(el('p', 'map-anchor__label', anchor.label));
-    item.append(el('p', 'map-anchor__due', dueWord(state.anchors?.[anchor.id], now)));
+    /* An anchor waiting for the learner is the one thing on this page worth a
+     * colour, so the clock beside it takes the accent and the rest stay
+     * quiet. The word says the same either way. */
+    const word = dueWord(state.anchors?.[anchor.id], now);
+    const due = el('p', 'map-anchor__due');
+    due.append(glyph('due', word === 'due now' ? 'glyph--active' : 'glyph--quiet'));
+    due.append(el('span', '', word));
+    item.append(due);
     anchors.append(item);
   }
   if (anchors.childElementCount > 0) row.append(anchors);
@@ -87,7 +97,9 @@ function foundationRow(unit, state) {
   row.dataset.unit = unit.id;
 
   const head = el('div', 'map-unit__head');
-  const title = el('h3', 'map-unit__title');
+  const title = el('h3', 'map-unit__title marked-title');
+  const { mark, markClass } = unitMark({ ...unit, tier: 'foundation' }, state);
+  title.append(glyph(mark, markClass));
   /* A testid of its own rather than "map-unit-link". The two rows look alike
    * and mean different things: a tier unit has anchors, drills and a status,
    * and a foundation unit has none of them. A test reaching for the first unit
@@ -139,7 +151,10 @@ export function mountRail({ mount, content, store, clock = () => new Date() }) {
     section.dataset.tier = 'foundation';
 
     const foundationHead = el('div', 'map-tier__head');
-    foundationHead.append(el('h2', 'map-tier__title', 'Foundation'));
+    const foundationTitle = el('h2', 'map-tier__title marked-title');
+    foundationTitle.append(glyph(tierGlyphName('foundation')));
+    foundationTitle.append(el('span', '', 'Foundation'));
+    foundationHead.append(foundationTitle);
     foundationHead.append(el('p', 'map-tier__status', 'read once, not scheduled'));
     section.append(foundationHead);
     section.append(el(
@@ -158,7 +173,10 @@ export function mountRail({ mount, content, store, clock = () => new Date() }) {
     section.dataset.tier = tier.id;
 
     const tierHead = el('div', 'map-tier__head');
-    tierHead.append(el('h2', 'map-tier__title', tier.title ?? tier.id));
+    const tierTitle = el('h2', 'map-tier__title marked-title');
+    tierTitle.append(glyph(tierGlyphName(tier.id)));
+    tierTitle.append(el('span', '', tier.title ?? tier.id));
+    tierHead.append(tierTitle);
     const status = state.tiers?.[tier.id] ?? 'active';
     tierHead.append(el('p', 'map-tier__status', status === 'active' ? 'in the rotation' : 'paused'));
     section.append(tierHead);

@@ -14,6 +14,8 @@
 
 import { toHash } from '../router.js';
 import { button, el, link } from './dom.js';
+import { sectionHead } from './chips.js';
+import { glyph, tierGlyphName } from './glyphs.js';
 
 const MODES = [
   { value: 'auto', label: 'Match the device' },
@@ -76,9 +78,12 @@ function change(store, apply) {
   store.flush();
 }
 
-function panel(sectionLabel, title, prose) {
+/* Each section leads with its own mark. Four panels of identical grey label
+ * over serif heading is a screen you have to read before you can navigate it;
+ * a mark per section is one the eye can jump around. */
+function panel(sectionLabel, title, prose, mark) {
   const node = el('section', 'panel');
-  node.append(el('p', 'section-label', sectionLabel));
+  node.append(sectionHead(sectionLabel, mark));
   node.append(el('h2', 'panel__title', title));
   if (prose) node.append(el('p', 'prose', prose));
   return node;
@@ -96,7 +101,7 @@ export function mountSettings({ mount, content, store, go }) {
 
   /* ---- Display ---- */
 
-  const display = panel('Display', 'How the course looks', 'Matching the device follows whatever light or dark setting your phone or laptop is on.');
+  const display = panel('Display', 'How the course looks', 'Matching the device follows whatever light or dark setting your phone or laptop is on.', 'display');
   display.append(chipGroup({
     name: 'mode',
     options: MODES,
@@ -130,6 +135,7 @@ export function mountSettings({ mount, content, store, go }) {
     'Daily target',
     'How long a session runs',
     'The session is built to this length and stops at 14 minutes whatever you pick. It is a target rather than a requirement, and a day you miss carries no penalty.',
+    'due',
   );
   target.append(chipGroup({
     name: 'target',
@@ -148,6 +154,7 @@ export function mountSettings({ mount, content, store, go }) {
     'Tiers',
     'What the course draws from',
     'Core is always included. Anything else can be paused, and pausing leaves its lessons and its anchors out of the sessions the course builds. Nothing already done is lost when a tier is paused, and it comes back where it was.',
+    'layers',
   );
 
   for (const tier of content.tiers) {
@@ -165,7 +172,7 @@ export function mountSettings({ mount, content, store, go }) {
         current.tiers[tier.id] = input.checked ? 'active' : 'locked';
       });
     });
-    label.append(input, el('span', '', tier.title ?? tier.id));
+    label.append(input, glyph(tierGlyphName(tier.id)), el('span', '', tier.title ?? tier.id));
     row.append(label);
     row.append(el('p', 'action-note', tier.id === 'core' ? 'Required.' : `${tier.units.length} unit${tier.units.length === 1 ? '' : 's'}.`));
     tiers.append(row);
@@ -177,6 +184,7 @@ export function mountSettings({ mount, content, store, go }) {
     'Your progress',
     'Backup, transfer, and starting again',
     'Export, import, the restore code and the way to clear this device all sit together on the transfer screen, so an export is always one step from a reset.',
+    'archive',
   );
   const goTransfer = button('Go to transfer', { testid: 'settings-transfer', variant: 'button--secondary' });
   goTransfer.addEventListener('click', () => go('transfer'));

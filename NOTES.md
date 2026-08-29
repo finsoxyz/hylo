@@ -1051,3 +1051,34 @@ the reference size, the pairing `.map-unit__title` already uses. A destination t
 monospace face at the chip size, the same as the top bar. The rails were set entirely in mono
 before this, which is what made every row look like every other row.
 
+**The rail's two type roles were 11px against 17px, which reads as a mistake rather than as a
+distinction.** The face was doing the work already; the six pixel drop was just noise on top of
+it. Destinations moved to the row size, so it is 13 against 17 and the two look like siblings.
+
+**The mark set moved out of the rails into `js/render/glyphs.js`, and that was the whole point of
+the exercise.** A design language that lives in one screen is that screen's habit. `tests/marks.spec.js`
+greps the render modules for `createElementNS` so a second private copy of the table cannot
+quietly appear.
+
+**One CSS rule cost every finished unit its accent, and only a test caught it.** The rails carried
+`.hylo-rail__link:not(.hylo-rail__link--place) .glyph { color: var(--rule) }`, which at three
+classes out-specified `.glyph--done` at two. The fix was not more specificity: it was making
+`unitMark` return `glyph--quiet` for untouched, so a state says what it is rather than being
+inferred from the absence of a class, and deleting the rail's override entirely. No screen
+restates a state colour now.
+
+**The glossary has no marks, on purpose.** A mark carries a state and a definition has none, so a
+hundred and thirty six identical tags would be decoration. It is broken up by grouping terms
+under their initial and by a fixed symbol column instead. `tests/marks.spec.js` asserts every
+screen carries at least one of the three patterns rather than asserting marks everywhere, which
+would have been a test written to fit the code.
+
+**The symbol column is a fixed width, not a minimum.** Half the terms carry no symbol, and a
+`min-width` still let a long symbol push its own term over: 136 entries came back with three
+different left edges. `kg/m3` is the longest symbol the course carries, so the slot is 6ch of the
+monospace face and all 136 now share one edge.
+
+**Today's summary needed baseline alignment once its figures gained bars.** A bar under a figure
+makes that row taller than the term beside it, and a stretched grid left the two drifting apart
+down the column.
+

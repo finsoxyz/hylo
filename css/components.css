@@ -1109,6 +1109,257 @@
   }
 }
 
+/* ---------------------------------------------------------------------- */
+/* The shared marks and the three patterns built on them                   */
+/* ---------------------------------------------------------------------- */
+/*
+ * docs/DESIGN.md section 7a. These started in the desktop rails and are the
+ * part of that work worth having on every screen: a page of counts and lists
+ * is read far faster when its states are marks rather than words.
+ *
+ * Nothing here carries meaning on its own. Every glyph sits beside words
+ * saying the same thing and is aria-hidden in js/render/glyphs.js, which is
+ * what section 6 asks of every non-text mark in the product.
+ *
+ * Colour on a mark means state. The accent is the only colour here that means
+ * anything, so a decorative mark stays at --label and an untouched one at
+ * --rule. If a glyph appears in the accent and nothing about it is under way
+ * or finished, that is a bug.
+ */
+
+.glyph {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  color: var(--label);
+}
+
+.glyph__fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Not started. Quiet on purpose: a fresh course is a column of these. */
+.glyph--quiet {
+  color: var(--rule);
+}
+
+.glyph--active,
+.glyph--done {
+  color: var(--accent);
+}
+
+/* ---- A section head ----
+ *
+ * The label, then a rule running out to the edge of whatever holds it. A row
+ * of uppercase monospace on its own reads as one more line in a column of
+ * lines; the rule is what makes it the top of a group instead. Optionally a
+ * mark in front, for a section whose subject has one.
+ */
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--label);
+}
+
+.section-head::after {
+  content: '';
+  flex: 1 1 auto;
+  height: var(--border-hairline);
+  background: var(--hairline);
+}
+
+.section-head .glyph {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- A count with a mark ----
+ *
+ * A row of these replaces a sentence of the form "3 teaching lessons, 8
+ * references, about 62 minutes". The figure keeps the monospace face and the
+ * tabular figures every measured quantity in the course carries, so a column
+ * of them lines up and can be compared down the page.
+ */
+
+.count-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6) var(--space-16);
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
+  letter-spacing: var(--t-nav-track);
+  color: var(--muted);
+}
+
+.count__value {
+  font-size: var(--t-row-size);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* ---- A term chip ----
+ *
+ * The symbol leads in the monospace face because the symbol is the thing a
+ * learner is trying to recognise; the word follows it in the display face.
+ */
+
+.term-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-6);
+  padding: 3px var(--space-8);
+  background: var(--ground);
+  border: var(--border-hairline) solid var(--hairline);
+  font-family: var(--font-display);
+  font-size: var(--t-row-size);
+  color: var(--muted);
+}
+
+.term-chip__symbol {
+  font-family: var(--font-mono);
+  font-size: var(--t-chip-size);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* On a surface rather than the ground, a chip needs the other of the two. */
+.panel .term-chip {
+  background: var(--ground);
+}
+
+/* ---- Where the shared patterns land on each screen ---- */
+
+/* Today's figures. Still a description list, and still the same four pairs;
+ * the mark and the bar are what stop them reading as a block of text.
+ *
+ * A bar under a figure makes that row taller than the term beside it, and a
+ * grid stretching both leaves the two drifting apart down the column. Aligning
+ * the row to the first baseline pins the term to the figure it belongs to
+ * whatever hangs below it. */
+.summary--marked {
+  align-items: baseline;
+}
+
+.summary--marked .summary__term {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* Something waiting is the one figure on Today worth a colour. A day with
+ * nothing due is a normal day, so a zero stays quiet. */
+.summary--marked .summary__term.is-waiting {
+  color: var(--ink);
+}
+
+.summary__meter {
+  margin-top: var(--space-6);
+  max-width: 260px;
+}
+
+/* The course map and the syllabus. A tier heading and a unit title both carry
+ * a mark, so the eye can run down the marks alone. */
+.map-tier__title .glyph,
+.map-unit__title .glyph {
+  width: 18px;
+  height: 18px;
+}
+
+.map-tier__title .glyph {
+  color: var(--muted);
+}
+
+/* An anchor's due word, with a clock that takes the accent only when the
+ * anchor is actually waiting. */
+.map-anchor__due {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.map-anchor__due .glyph {
+  width: 13px;
+  height: 13px;
+}
+
+/* The glossary. The symbol leads the term, because on a page of a hundred
+ * entries the symbol is what the eye is hunting for. An entry with no symbol
+ * keeps its title where the others have theirs, rather than shuffling left. */
+/* A fixed slot, not a minimum, so every term in the list starts on the same
+ * left edge whatever its symbol is. The width is in the monospace face because
+ * that is what the symbol is set in, and it holds the longest one the course
+ * carries with room to spare: kg/m3 is five characters. A symbol longer than
+ * the slot would push its own term over rather than being cut off, which is
+ * the right failure of the two. */
+.glossary-symbol {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex: none;
+  min-width: 6ch;
+  font-family: var(--font-mono);
+  font-size: var(--t-reference-size);
+}
+
+/* Ink, like every other measured value in the product. The monospace face
+ * against the display face of the term is already the whole distinction, and
+ * the accent is reserved for state. */
+.glossary-symbol .value {
+  color: var(--ink);
+}
+
+/* The initial a run of terms starts with. It is a heading rather than a
+ * divider, so it takes the label face and the rule the other section heads
+ * carry. */
+[data-testid='glossary-initial'] {
+  margin-top: var(--space-24);
+}
+
+[data-testid='glossary-initial']:first-child {
+  margin-top: 0;
+}
+
+/* Settings. A tier row's checkbox, then its mark, then its name, so the list
+ * reads the way the course map does. */
+.toggle .glyph {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+}
+
+/* ---- A titled row that carries a state mark ----
+ *
+ * The course map and the syllabus both put a mark in front of a unit title.
+ * The mark sits outside the link, not inside it: the link's text is the unit's
+ * name and nothing else, which is what lets a screen reader, and the tests,
+ * read one from the other.
+ */
+
+.marked-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-10);
+  min-width: 0;
+}
+
+.marked-title .glyph {
+  /* Baseline aligned rows put a 16px box slightly high against a serif cap. */
+  align-self: center;
+}
+
 /* ---- The three column shell ----
  *
  * docs/DESIGN.md section 7a. Below 1024px this is a plain block and the single
@@ -1191,19 +1442,9 @@
 /* The label, then a rule running out to the edge of the panel. A row of
  * uppercase mono on its own reads as one more line in a column of lines; the
  * rule is what makes it the top of a group instead. */
+/* A .section-head, from the shared set above, with the rail's own spacing. */
 .hylo-rail__label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
   margin-bottom: var(--space-6);
-  color: var(--label);
-}
-
-.hylo-rail__label::after {
-  content: '';
-  flex: 1 1 auto;
-  height: var(--border-hairline);
-  background: var(--hairline);
 }
 
 /* ---- A row in a rail ----
@@ -1261,11 +1502,16 @@
   font-weight: 500;
 }
 
-/* A destination. The monospace face, as in the top bar. */
+/* A destination. The monospace face, as in the top bar.
+ *
+ * At the chip size this sat at 11px against the 17px of a unit title, and a
+ * six pixel drop inside one column reads as a mistake rather than as a
+ * distinction. The row size closes it to 13 and 17, which is near enough that
+ * the face carries the difference on its own. */
 .hylo-rail__link--place .hylo-rail__title {
   font-family: var(--font-mono);
-  font-size: var(--t-chip-size);
-  line-height: 1.5;
+  font-size: var(--t-row-size);
+  line-height: 1.4;
   letter-spacing: var(--t-nav-track);
   color: var(--label);
 }
@@ -1275,37 +1521,20 @@
   color: var(--ink);
 }
 
-.hylo-rail__glyph {
-  width: 16px;
-  height: 16px;
+/* The marks come from the shared set above, and carry their own state colour
+ * with them. A rail adds only where they sit and how they answer the row
+ * around them.
+ *
+ * Nothing here restates a state colour. An earlier version did, with a
+ * :not() that out-specified .glyph--done and quietly took the accent off
+ * every finished unit in the index. */
+.hylo-rail__link .glyph {
   margin-top: 2px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  color: var(--rule);
 }
 
-/* Under way and finished both take the accent, which is the only colour in the
- * product that means something. Not started stays at --rule, so a column of
- * untouched units reads as quiet rather than as a list of marks. */
-.hylo-rail__glyph--active,
-.hylo-rail__glyph--done {
+.hylo-rail__link:hover .glyph,
+.hylo-rail__link[aria-current='page'] .glyph {
   color: var(--accent);
-}
-
-.hylo-rail__glyph--reading,
-.hylo-rail__link--place .hylo-rail__glyph {
-  color: var(--label);
-}
-
-.hylo-rail__link:hover .hylo-rail__glyph,
-.hylo-rail__link[aria-current='page'] .hylo-rail__glyph {
-  color: var(--accent);
-}
-
-.hylo-rail__glyph-fill {
-  fill: currentColor;
-  stroke: none;
 }
 
 /* ---- The right deck ---- */
@@ -1325,10 +1554,8 @@
   color: var(--label);
 }
 
-.hylo-rail__stat .hylo-rail__glyph {
+.hylo-rail__stat .glyph {
   align-self: center;
-  margin-top: 0;
-  color: var(--label);
 }
 
 .hylo-rail__stat-value {
@@ -1339,7 +1566,7 @@
 }
 
 /* Something waiting is the one number on this deck worth a colour. */
-.hylo-rail__stat--waiting .hylo-rail__glyph,
+.hylo-rail__stat--waiting .glyph,
 .hylo-rail__stat--waiting .hylo-rail__stat-value {
   color: var(--accent);
 }
@@ -1389,24 +1616,7 @@
   padding: var(--space-4) var(--space-8);
 }
 
-.hylo-rail__term {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-6);
-  padding: 3px var(--space-8);
-  background: var(--ground);
-  border: var(--border-hairline) solid var(--hairline);
-  font-family: var(--font-display);
-  font-size: var(--t-row-size);
-  color: var(--muted);
-}
 
-.hylo-rail__term-symbol {
-  font-family: var(--font-mono);
-  font-size: var(--t-chip-size);
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
 
 /* ---- The toggles ----
  *
